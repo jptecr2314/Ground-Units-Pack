@@ -2,7 +2,7 @@
 
 Expand the **Nuclear Option Mission Editor** with **16 AI ground vehicles and two strategic structures**. The roster includes mobile air defense, a deployable radar truck, rocket artillery, missile carriers, and armored gun platforms. You can place them alongside stock units in your own missions.
 
-**[Download v0.1 for NOMM](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1/Jp.T-Ground-Units-Pack-0.1.36-NOMM.zip)** · [Browse the vehicles](#vehicle-catalogue) · [Installation](#installation)
+**[Download v0.1 for NOMM](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1/Jp.T-Ground-Units-Pack-0.1-NOMM.zip)** · [Browse the vehicles](#vehicle-catalogue) · [Installation](#installation)
 
 ## Vehicle gallery
 
@@ -52,9 +52,9 @@ Expand the **Nuclear Option Mission Editor** with **16 AI ground vehicles and tw
 
 ## Installation
 
-Requires **Nuclear Option 0.34.6**, **BepInEx**, and **Blueprinter 2.1.2**. The public release is **v0.1** and NOMM lists the build as **0.1.36**. [Blueprinter 2.1.2](https://github.com/nikkorap/NOBlueprinter-Releases/releases/tag/2.1.2)
+Requires **Nuclear Option 0.34.6**, **BepInEx**, and **Blueprinter 2.1.2**. The public release is **v0.1** and NOMM reports version **0.1** on import. [Blueprinter 2.1.2](https://github.com/nikkorap/NOBlueprinter-Releases/releases/tag/2.1.2)
 
-1. Close Nuclear Option and import the [release ZIP](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1/Jp.T-Ground-Units-Pack-0.1.36-NOMM.zip) into NOMM.
+1. Close Nuclear Option and import the [release ZIP](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1/Jp.T-Ground-Units-Pack-0.1-NOMM.zip) into NOMM.
 2. Enable **Jp.T Ground Units Pack**. If you have an earlier **AFV8s Variants** pack or standalone copies of units and effects included here, disable those entries before starting the game.
 3. Start the game and look for **Jp.T Ground Units Pack** on the Blueprinter loading screen.
 4. Open the **Mission Editor** and place the units listed above under their faction and unit category. Availability in a base selector depends on the mission.
@@ -72,3 +72,5 @@ The release was tested in a clean offline profile with all 16 vehicles and both 
 This project is an unofficial community modification and is not affiliated with, sponsored by, or endorsed by Shockfront Studios Pty Ltd. Nuclear Option's original game assets and designs are © 2026 Shockfront Studios Pty Ltd. All rights reserved. The game's and studio's names are their trademarks. Contributors retain the applicable rights to their own mod content. [Nuclear Option EULA](https://store.steampowered.com/eula/2168680_eula_0)
 
 The pack is free and requires a legitimate installation of the game. It was developed with substantial generative AI assistance in code, modeling, textures, integration and testing.
+
+The bundled Unity shaders are credited in [Third-party notices](THIRD-PARTY-NOTICES.md).
