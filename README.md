@@ -73,4 +73,4 @@ This project is an unofficial community modification and is not affiliated with,
 
 The pack is free and requires a legitimate installation of the game. It was developed with substantial generative AI assistance in code, modeling, textures, integration and testing.
 
-The bundled Unity shaders are credited in [Third-party notices](THIRD-PARTY-NOTICES.md).
+[Runtime source and build instructions](runtime/README.md) · [Asset provenance](ASSET-PROVENANCE.md) · [Third-party notices](THIRD-PARTY-NOTICES.md)

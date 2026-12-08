@@ -1,0 +1,111 @@
+{
+  "package": "jpt.groundunits",
+  "version": "0.1",
+  "downloadUrl": "https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1/Jp.T-Ground-Units-Pack-0.1-NOMM.zip",
+  "archiveSha256": "8f0457346c8f605508dd6aedc19a96e36166bd44342b419d204f85f6a562ad44",
+  "gameVersion": "0.34.6",
+  "blueprinterVersion": "2.1.2",
+  "scope": "Rebuilt managed code and embedded resource comparison",
+  "assemblies": [
+    {
+      "file": "Afv8Dual30.dll",
+      "sha256": "0e747f3e35337cb0ebd0c0585a8c66a9a29d17665e75be8227e08e47bbcfafad",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "Afv8Glcm75.dll",
+      "sha256": "38ec1f055b3831e1bf1fa889c11ca82330a3641fcacd674ac15b3269d94b22e5",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "Afv8Gmc.dll",
+      "sha256": "bf591aed10c2363644f60529c14e4331d06e73752ce0cee2e4a7c9e090fd09e3",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "Afv8Mrls.dll",
+      "sha256": "0ce3720f09bb4c6606c6d995b737c76019a614d16bb9ecb5f2d754d19082dede",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "Afv8MrlsLr.dll",
+      "sha256": "ac964ee394e3ac396776891ae3e8c0d2260e93cce32b5473c0bc177bcea492df",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "Afv8NativeChassis.dll",
+      "sha256": "db09dd73e97217dcc51851076e96b34e0d863538babd0de7ac4af0fc58a92c36",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "Afv8Nl98.dll",
+      "sha256": "38541f6716aac747861038a012792aabe991047d29decdd37d4be893562ec392",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "Afv8Pack.dll",
+      "sha256": "3468308272eb21607ab7e6ea6df665fca1622e3fb53cbdae9de7f609dcb4b0e9",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "Afv8Spg127.dll",
+      "sha256": "fda60e641627cd9572a6d4e556f3361bc3be950c0d943991b1e1c75a0729e868",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "AnvilTwin57.dll",
+      "sha256": "d335158565c8f45c1f19337f11a41bbb754e22cc5d522bbc80623382b69bcc6d",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "GroundUnitsNativeMeshFinishes.dll",
+      "sha256": "a346bfbe638adf079c5954aa26730c0220704a7107437a8c578d837966bdcac3",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "Lcv25Aa23.dll",
+      "sha256": "33a827af67515eb19fe79ac42447fa150e5495ffd5653c45e4e3373a4aef5f4c",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "Lcv25Radar.dll",
+      "sha256": "9eff608b01b7c376c87eab4b4c55c39844d1aaf9cf62a391d29cdb83228f8621",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "Lcv45Variants.dll",
+      "sha256": "f4427445513d3a03e053dce0ad0b0520b8bb98f201f22e941925235adb6c8b77",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "Nl98NativeArt.dll",
+      "sha256": "80564c65dd221375fd65abee874137e229dfcc4aa1afa819f45b1c8ee2b208e3",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "Nl98Smoke.dll",
+      "sha256": "700004185ad48cb14c0d9c3a9aaab57247a1a54db39defc385de237782728ece",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "Rgm98.dll",
+      "sha256": "de39304fb42c600f126a60137095999bd772744e8481ec30ecd78d5ba6800e91",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "SamCannonVariants.dll",
+      "sha256": "1d95ec9dde556bda2c4be935ed65d4f06defc4227a3ddf91be0eff7825a1aa22",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "StrategicLaser300M.dll",
+      "sha256": "1ed2027b9cc376521600d96149a51f846796e705a5ce88797e8fa36b4ef23a05",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "GroundUnits.dll",
+      "sha256": "859f9d5cf1dff642f2b2052ca3a8ce12a2b1432c521a957d09caa3c7886255d7",
+      "matchesRebuiltManagedCode": true
+    }
+  ]
+}

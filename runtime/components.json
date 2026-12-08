@@ -1,0 +1,356 @@
+[
+  {
+    "name": "Afv8Dual30",
+    "releaseSha256": "0e747f3e35337cb0ebd0c0585a8c66a9a29d17665e75be8227e08e47bbcfafad",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "Afv8Dual30",
+    "sources": [
+      "src/Afv8Dual30/Dual30Assembly.cs",
+      "src/Afv8Dual30/Dual30Plugin.cs",
+      "src/Afv8Dual30/Dual30FireSafety.cs"
+    ],
+    "resources": [],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "Afv8Glcm75",
+    "releaseSha256": "38ec1f055b3831e1bf1fa889c11ca82330a3641fcacd674ac15b3269d94b22e5",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "Afv8Glcm75",
+    "sources": [
+      "src/Afv8Glcm75/Glcm75Plugin.cs",
+      "src/Afv8Glcm75/Glcm75Assembly.cs",
+      "src/Afv8Glcm75/Glcm75AiLauncher.cs",
+      "src/Afv8Glcm75/Glcm75Ejection.cs",
+      "src/Afv8Glcm75/Glcm75Visual.cs",
+      "src/Afv8Glcm75/Glcm75BodyPaint.cs",
+      "src/Afv8Glcm75/Glcm75Exhaust.cs",
+      "src/Afv8Glcm75/Glcm75GameplayProfile.cs",
+      "src/Afv8Glcm75/Glcm75FlightProfile.cs"
+    ],
+    "resources": [],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "Afv8Gmc",
+    "releaseSha256": "bf591aed10c2363644f60529c14e4331d06e73752ce0cee2e4a7c9e090fd09e3",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "Afv8Gmc",
+    "sources": [
+      "src/Afv8Gmc/GmcAssembly.cs",
+      "src/Afv8Gmc/GmcPlugin.cs",
+      "src/Afv8Gmc/GmcFireSafety.cs"
+    ],
+    "resources": [],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "Afv8Mrls",
+    "releaseSha256": "0ce3720f09bb4c6606c6d995b737c76019a614d16bb9ecb5f2d754d19082dede",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "Afv8Mrls",
+    "sources": [
+      "src/Afv8Mrls/Igr18Definition.cs",
+      "src/Afv8Mrls/MrlsAiLauncher.cs",
+      "src/Afv8Mrls/MrlsAssembly.cs",
+      "src/Afv8Mrls/MrlsDamageVisual.cs",
+      "src/Afv8Mrls/MrlsEjection.cs",
+      "src/Afv8Mrls/MrlsMagazine.cs",
+      "src/Afv8Mrls/MrlsMount.cs",
+      "src/Afv8Mrls/MrlsPlugin.cs",
+      "tools/shared/GroundLaunchStop.cs",
+      "tools/shared/MlrsFireSafety.cs"
+    ],
+    "resources": [],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "Afv8MrlsLr",
+    "releaseSha256": "ac964ee394e3ac396776891ae3e8c0d2260e93cce32b5473c0bc177bcea492df",
+    "status": "normalized-match",
+    "flags": [
+      "/define:MLRS_LR"
+    ],
+    "compiledAs": "Afv8MrlsLr",
+    "sources": [
+      "src/Afv8MrlsLr/LrRuntime.cs",
+      "tools/shared/GroundLaunchStop.cs",
+      "tools/shared/MlrsFireSafety.cs"
+    ],
+    "resources": [],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "Afv8NativeChassis",
+    "releaseSha256": "db09dd73e97217dcc51851076e96b34e0d863538babd0de7ac4af0fc58a92c36",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "Afv8NativeChassis",
+    "sources": [
+      "src/Afv8NativeChassis/Afv8NativeChassisPlugin.cs",
+      "src/Afv8NativeChassis/NativeAfv8Deck.cs",
+      "src/Shared/NativeMeshCopy.cs"
+    ],
+    "resources": [],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "Afv8Nl98",
+    "releaseSha256": "38541f6716aac747861038a012792aabe991047d29decdd37d4be893562ec392",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "Afv8Nl98",
+    "sources": [
+      "src/Afv8Nl98/Afv8Nl98Plugin.cs",
+      "src/Afv8Nl98/IrmSelfDefenseLauncher.cs",
+      "src/Afv8Nl98/LaunchCycle.cs",
+      "src/Afv8Nl98/Nl98DamageVisual.cs",
+      "src/Afv8Nl98/Nl98Launcher.cs"
+    ],
+    "resources": [],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "Afv8Pack",
+    "releaseSha256": "3468308272eb21607ab7e6ea6df665fca1622e3fb53cbdae9de7f609dcb4b0e9",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "Afv8Pack",
+    "sources": [
+      "tools/afv8-pack/PackPlugin.cs",
+      "tools/afv8-pack/ParkedVehicleAvoidance.cs"
+    ],
+    "resources": [],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "Afv8Spg127",
+    "releaseSha256": "fda60e641627cd9572a6d4e556f3361bc3be950c0d943991b1e1c75a0729e868",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "Afv8Spg127",
+    "sources": [
+      "src/Afv8Spg127/Spg127Plugin.cs",
+      "src/Afv8Spg127/Spg127NativeBallistics.cs",
+      "src/Afv8Spg127/Spg127ShotGate.cs",
+      "src/Afv8Spg127/Spg127TriggerIntent.cs",
+      "src/Afv8Spg127/Spg127Deployment.cs"
+    ],
+    "resources": [],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "AnvilTwin57",
+    "releaseSha256": "d335158565c8f45c1f19337f11a41bbb754e22cc5d522bbc80623382b69bcc6d",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "AnvilTwin57",
+    "sources": [
+      "src/AnvilTwin57/AnvilTwin57Plugin.cs",
+      "src/AnvilTwin57/AeroSentryPaint.cs",
+      "src/AnvilTwin57/AnvilNativeArt.cs",
+      "src/Shared/NativeMeshCopy.cs"
+    ],
+    "resources": [
+      "AnvilTwin57.recipe"
+    ],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "GroundUnitsNativeMeshFinishes",
+    "releaseSha256": "a346bfbe638adf079c5954aa26730c0220704a7107437a8c578d837966bdcac3",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "GroundUnitsNativeMeshFinishes",
+    "sources": [
+      "src/GroundUnitsNativeFinishes/NativeBreechFit.cs",
+      "src/GroundUnitsNativeFinishes/NativeMeshFinishesPlugin.cs",
+      "src/Shared/NativeMeshCopy.cs"
+    ],
+    "resources": [
+      "GroundUnits.meshfinishes"
+    ],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "Lcv25Aa23",
+    "releaseSha256": "33a827af67515eb19fe79ac42447fa150e5495ffd5653c45e4e3373a4aef5f4c",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "Lcv25Aa23",
+    "sources": [
+      "src/Lcv25Aa23/Lcv25Aa23.cs"
+    ],
+    "resources": [
+      "BedAdapter"
+    ],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "Lcv25Radar",
+    "releaseSha256": "9eff608b01b7c376c87eab4b4c55c39844d1aaf9cf62a391d29cdb83228f8621",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "Lcv25Radar",
+    "sources": [
+      "src/Lcv25Radar/Lcv25Radar.cs"
+    ],
+    "resources": [],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "Lcv45Variants",
+    "releaseSha256": "f4427445513d3a03e053dce0ad0b0520b8bb98f201f22e941925235adb6c8b77",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "Lcv45Variants",
+    "sources": [
+      "src/Lcv45Variants/Lcv45Art.cs",
+      "src/Lcv45Variants/Lcv45NativeArt.cs",
+      "src/Lcv45Variants/Lcv45Paint.cs",
+      "src/Lcv45Variants/Lcv45Plugin.cs",
+      "src/Shared/NativeMeshCopy.cs"
+    ],
+    "resources": [
+      "Lcv45.layout"
+    ],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "Nl98NativeArt",
+    "releaseSha256": "80564c65dd221375fd65abee874137e229dfcc4aa1afa819f45b1c8ee2b208e3",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "Nl98NativeArt",
+    "sources": [
+      "src/Nl98NativeArt/Nl98NativeArt.cs",
+      "src/Shared/NativeMeshCopy.cs"
+    ],
+    "resources": [
+      "Nl98NativeRecipe.json"
+    ],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "Nl98Smoke",
+    "releaseSha256": "700004185ad48cb14c0d9c3a9aaab57247a1a54db39defc385de237782728ece",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "Nl98Smoke-012",
+    "sources": [
+      "src/Nl98Smoke/Nl98SmokePlugin.cs"
+    ],
+    "resources": [],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "Rgm98",
+    "releaseSha256": "de39304fb42c600f126a60137095999bd772744e8481ec30ecd78d5ba6800e91",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "Rgm98",
+    "sources": [
+      "src/Rgm98/Rgm98Plugin.cs",
+      "src/Rgm98/Rgm98Visual.cs"
+    ],
+    "resources": [],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "SamCannonVariants",
+    "releaseSha256": "1d95ec9dde556bda2c4be935ed65d4f06defc4227a3ddf91be0eff7825a1aa22",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "SamCannonVariants",
+    "sources": [
+      "src/SamCannonVariants/SamCannonVariants.cs",
+      "src/SamCannonVariants/NativeSamSkin.cs",
+      "src/Shared/NativeMeshCopy.cs"
+    ],
+    "resources": [
+      "SamCannons.geometry"
+    ],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "StrategicLaser300M",
+    "releaseSha256": "1ed2027b9cc376521600d96149a51f846796e705a5ce88797e8fa36b4ef23a05",
+    "status": "normalized-match",
+    "flags": [
+      "/deterministic+"
+    ],
+    "compiledAs": "StrategicLaser300M",
+    "sources": [
+      "src/StrategicLaser300M/StrategicBeamAim.cs",
+      "src/StrategicLaser300M/StrategicBeamLayers.cs",
+      "src/StrategicLaser300M/StrategicBodyAim.cs",
+      "src/StrategicLaser300M/StrategicCapacitorDisplay.cs",
+      "src/StrategicLaser300M/StrategicCinematicTiming.cs",
+      "src/StrategicLaser300M/StrategicDisintegration.cs",
+      "src/StrategicLaser300M/StrategicLaserAcquisition.cs",
+      "src/StrategicLaser300M/StrategicLaserGrounding.cs",
+      "src/StrategicLaser300M/StrategicLaserPlugin.cs",
+      "src/StrategicLaser300M/StrategicLaserSequence.cs",
+      "src/StrategicLaser300M/StrategicLaserSound.cs",
+      "src/StrategicLaser300M/StrategicLaserVisual.cs",
+      "src/StrategicLaser300M/StrategicNativeCooling.cs",
+      "src/StrategicLaser300M/StrategicNativeEffects.cs",
+      "src/StrategicLaser300M/StrategicNativeSurfaces.cs",
+      "src/StrategicLaser300M/StrategicOverloadImpact.cs",
+      "src/StrategicLaser300M/StrategicSelectionDiagnostics.cs",
+      "src/StrategicLaser300M/StrategicStationPower.cs",
+      "src/StrategicLaser300M/StrategicThermalNeighbours.cs"
+    ],
+    "resources": [
+      "SL300.audio.beam-loop.wav",
+      "SL300.audio.beam-roar.wav",
+      "SL300.audio.capacitor-loop.wav",
+      "SL300.audio.cooling.wav",
+      "SL300.audio.ignition.wav",
+      "SL300.audio.ready.wav",
+      "SL300.audio.strategic-report.wav",
+      "SL300.audio.vent.wav",
+      "SL300.audio.windup.wav"
+    ],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "GroundUnits",
+    "releaseSha256": "859f9d5cf1dff642f2b2052ca3a8ce12a2b1432c521a957d09caa3c7886255d7",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "GroundUnits",
+    "sources": [
+      "src/GroundUnits/Afv8Rgm98.cs"
+    ],
+    "resources": [],
+    "notes": [],
+    "componentReferences": [
+      "Afv8Nl98",
+      "Rgm98"
+    ]
+  }
+]
