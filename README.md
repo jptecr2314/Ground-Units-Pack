@@ -1,75 +1,74 @@
 # Jp.T Ground Units Pack
 
-Jp.T Ground Units Pack adds 16 AI ground vehicles and two strategic structures to
-Nuclear Option. Build air-defense screens, field artillery batteries and
-armored convoys in the mission editor. The pack shares a single content entry
-in Blueprinter.
+Expand the **Nuclear Option Mission Editor** with **16 AI ground vehicles and two strategic structures**. The roster includes mobile air defense, a deployable radar truck, rocket artillery, missile carriers, and armored gun platforms. You can place them alongside stock units in your own missions.
 
-Download the playable ZIP for NOMM from the [latest release](https://github.com/jptecr2314/Ground-Units-Pack/releases/latest).
-
-| Role | Variants |
-| --- | --- |
-| Air defense | AFV8 MLRADS, AFV8 MADGMS, LCV45 MMR-S3, LCV-25 AA 23 mm, AeroSentry-57-2, Linebreaker SAM-T |
-| Artillery and long-range strike | AFV8 SPG 127, AFV8 MLRS, AFV8 MLRS(LR), AFV8 GLCM-225, AFV8 RGM-98 |
-| Direct fire | AFV8 GMC, AFV8-30 Terminator, LCV45 Anvil 57 mm, FGA-57 Anvil Twin |
-| Ground surveillance | LCV-25 Radar |
-| Strategic sites | Strategic Laser 300 m and its OP variant |
-
-The Anvil Twin and AeroSentry-57-2 alternate barrels from a shared 500-round
-station. The AFV8 MLRS variants stop to fire. The Linebreaker SAM-T combines
-the missile battery with a separate 35 mm cannon and limits cannon traverse
-during missile engagement to clear the launcher.
+**[Download v0.1 for NOMM](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1/Jp.T-Ground-Units-Pack-0.1.36-NOMM.zip)** · [Browse the vehicles](#vehicle-catalogue) · [Installation](#installation)
 
 ## Vehicle gallery
 
-![In-game portraits of all sixteen Jp.T Ground Units Pack vehicles](media/ground-units-gallery.jpg)
-
-<details>
-<summary>Open the individual 1920 × 1200 photos</summary>
-
-- [AFV8 MLRADS](media/vehicles/jp-afv8-nl98.webp)
-- [AFV8 SPG 127](media/vehicles/jp-afv8-spg127.webp)
-- [AFV8 GLCM-225](media/vehicles/afv8-glcm75.webp)
-- [AFV8 MLRS](media/vehicles/jp-afv8-mrls60.webp)
-- [AFV8 MLRS(LR)](media/vehicles/jp-afv8-mlrs-lr.webp)
-- [AFV8 GMC](media/vehicles/jp-afv8-gmc.webp)
-- [AFV8-30 Terminator](media/vehicles/jp-afv8-dual30.webp)
-- [AFV8 RGM-98](media/vehicles/jp-afv8-rgm98.webp)
-- [LCV45 MMR-S3](media/vehicles/jp-lcv45-mmr-s3.webp)
-- [LCV45 Anvil 57 mm](media/vehicles/jp-lcv45-anvil57.webp)
-- [LCV-25 AA 23 mm](media/vehicles/jp-lcv25-aa23.webp)
-- [LCV-25 Radar](media/vehicles/jp-lcv25-radar.webp)
-- [FGA-57 Anvil Twin](media/vehicles/jp-anvil-twin57.webp)
-- [AeroSentry-57-2](media/vehicles/jp-aerosentry-57-2.webp)
-- [AFV8 MADGMS](media/vehicles/jp-afv8-madgms.webp)
-- [Linebreaker SAM-T](media/vehicles/jp-linebreaker-sam-t.webp)
-
-</details>
+![In-game portraits of all 16 Jp.T Ground Units Pack vehicles](media/ground-units-gallery.jpg)
 
 [Rebuilt AFV8 chassis from the rear](media/vehicles/jp-afv8-spg127-deck.webp) and [from above](media/vehicles/jp-afv8-spg127-top.webp).
 
+## Vehicle catalogue
+
+### Air defense and surveillance
+
+| Vehicle | In-game role and equipment | Photo |
+| --- | --- | --- |
+| **AFV8 MLRADS** | Long-range air defense with NL-98 missiles and IRM-S1 self-defense launchers. | [View](media/vehicles/jp-afv8-nl98.webp) |
+| **AFV8 MADGMS** | Wheeled air defense with an IRM-S2 battery and a separate 35 mm autocannon. | [View](media/vehicles/jp-afv8-madgms.webp) |
+| **Linebreaker SAM-T** | Tracked air defense with IRM-S2 missiles and a 35 mm turret. Cannon traverse is restricted while the launcher is engaged. | [View](media/vehicles/jp-linebreaker-sam-t.webp) |
+| **AeroSentry-57-2** | Tracked gun air defense with two alternating 57 mm barrels and a shared 500-round supply. | [View](media/vehicles/jp-aerosentry-57-2.webp) |
+| **LCV45 MMR-S3** | Light point-defense vehicle with two nine-cell MMR-S3 launcher banks. | [View](media/vehicles/jp-lcv45-mmr-s3.webp) |
+| **LCV-25 AA 23 mm** | Light air defense with a twin 23 mm mount on the rear platform. | [View](media/vehicles/jp-lcv25-aa23.webp) |
+| **LCV-25 Radar** | Mobile air surveillance. The rear radar unfolds and shares faction tracks when parked. | [View](media/vehicles/jp-lcv25-radar.webp) |
+
+### Artillery and surface strike
+
+| Vehicle | In-game role and equipment | Photo |
+| --- | --- | --- |
+| **AFV8 SPG 127** | Self-propelled 127 mm artillery. The AI brakes and stops to fire. | [View](media/vehicles/jp-afv8-spg127.webp) |
+| **AFV8 MLRS** | Rocket artillery with 120 IGR-18 rockets in 60 tandem cells. It fires from a stop. | [View](media/vehicles/jp-afv8-mrls60.webp) |
+| **AFV8 MLRS(LR)** | Long-range rocket artillery with 24 rockets. It also fires from a stop. | [View](media/vehicles/jp-afv8-mlrs-lr.webp) |
+| **AFV8 GLCM-225** | Surface-strike vehicle carrying eight GLCM-225 cruise missiles. | [View](media/vehicles/afv8-glcm75.webp) |
+| **AFV8 RGM-98** | Surface-strike variant carrying eight optical RGM-98 missiles in MLRADS-style cells. | [View](media/vehicles/jp-afv8-rgm98.webp) |
+
+### Direct-fire support
+
+| Vehicle | In-game role and equipment | Photo |
+| --- | --- | --- |
+| **AFV8 GMC** | Wheeled gun carrier with the Type-12 130 mm cannon in a compact turret. | [View](media/vehicles/jp-afv8-gmc.webp) |
+| **AFV8-30 Terminator** | Armored support vehicle with twin 30 mm cannon barrels and four AT-145 missiles. | [View](media/vehicles/jp-afv8-dual30.webp) |
+| **LCV45 Anvil 57 mm** | Light wheeled fire support with the FGA-57 Anvil turret and reduced chassis recoil. | [View](media/vehicles/jp-lcv45-anvil57.webp) |
+| **FGA-57 Anvil Twin** | Tracked platform with two alternating 57 mm barrels feeding from a shared 500-round supply. | [View](media/vehicles/jp-anvil-twin57.webp) |
+
+## Strategic structures
+
+| Site | In-game role |
+| --- | --- |
+| **Strategic Laser 300 m** | Fixed AI laser site for large aircraft and ships. It needs a tracked target and a clear line of sight, then recharges between engagements. |
+| **Strategic Laser 300 m (OP)** | A separate scenario variant with an additional impact explosion that can damage nearby units. |
+
 ## Installation
 
-The release ZIP uses base-game assets from your installation and includes the custom unit art.
+Requires **Nuclear Option 0.34.6**, **BepInEx**, and **Blueprinter 2.1.2**. The public release is **v0.1** and NOMM lists the build as **0.1.36**. [Blueprinter 2.1.2](https://github.com/nikkorap/NOBlueprinter-Releases/releases/tag/2.1.2)
 
-1. Start with Nuclear Option 0.34.6, BepInEx and
-   [Blueprinter 2.1.2](https://github.com/nikkorap/NOBlueprinter-Releases/releases).
-2. Close Nuclear Option and import the release ZIP into NOMM.
-3. Enable **Jp.T Ground Units Pack**. If you already installed AFV8s Variants or
-   standalone versions of content included in the pack, disable those entries.
-4. Start Nuclear Option and confirm **Jp.T Ground Units Pack** appears in the
-   Blueprinter loading screen.
-5. Place the vehicles in the mission editor under the factions and categories
-   available in your mission. Base-selector availability depends on the scenario.
+1. Close Nuclear Option and import the [release ZIP](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1/Jp.T-Ground-Units-Pack-0.1.36-NOMM.zip) into NOMM.
+2. Enable **Jp.T Ground Units Pack**. If you have an earlier **AFV8s Variants** pack or standalone copies of units and effects included here, disable those entries before starting the game.
+3. Start the game and look for **Jp.T Ground Units Pack** on the Blueprinter loading screen.
+4. Open the **Mission Editor** and place the units listed above under their faction and unit category. Availability in a base selector depends on the mission.
+
+The release was tested in a clean offline profile with all 16 vehicles and both structures placed in a mission. The pack loads base-game meshes and materials from your installation.
+
+## Highlights in v0.1
+
+- The MLRADS NL-98 uses the native body and separate folding fins for its stored and in-flight models.
+- Persistent smoke is included for the NL-98 in the MLRADS and Argus and for the stock Stratolance R9 on the Dynamo.
+- The open-deck AFV8 chassis has a recessed platform, restored storage details, and visible wear across the top deck.
 
 ## Distribution and credits
 
-This project is an unofficial community modification and is not affiliated with, sponsored by, or endorsed by Shockfront Studios Pty Ltd.
-Nuclear Option's original game assets and designs are © 2026 Shockfront Studios
-Pty Ltd. All rights reserved. The game's and studio's names are their trademarks.
-Contributors retain the applicable rights to their own mod content.
-[Nuclear Option EULA](https://store.steampowered.com/eula/2168680_eula_0).
+This project is an unofficial community modification and is not affiliated with, sponsored by, or endorsed by Shockfront Studios Pty Ltd. Nuclear Option's original game assets and designs are © 2026 Shockfront Studios Pty Ltd. All rights reserved. The game's and studio's names are their trademarks. Contributors retain the applicable rights to their own mod content. [Nuclear Option EULA](https://store.steampowered.com/eula/2168680_eula_0)
 
-The pack is free and requires a legitimate installation of the game. It was
-developed with substantial generative AI assistance in code, modeling, textures,
-integration and testing.
+The pack is free and requires a legitimate installation of the game. It was developed with substantial generative AI assistance in code, modeling, textures, integration and testing.
