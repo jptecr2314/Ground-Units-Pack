@@ -1,6 +1,6 @@
-# Ground Units Pack
+# Jp.T Ground Units Pack
 
-Ground Units Pack adds 16 AI ground vehicles and two strategic structures to
+Jp.T Ground Units Pack adds 16 AI ground vehicles and two strategic structures to
 Nuclear Option. Build air-defense screens, field artillery batteries and
 armored convoys in the mission editor. The pack shares a single content entry
 in Blueprinter.
@@ -22,7 +22,7 @@ during missile engagement to clear the launcher.
 
 ## Vehicle gallery
 
-![In-game portraits of all sixteen Ground Units Pack vehicles](media/ground-units-gallery.jpg)
+![In-game portraits of all sixteen Jp.T Ground Units Pack vehicles](media/ground-units-gallery.jpg)
 
 <details>
 <summary>Open the individual 1920 × 1200 photos</summary>
@@ -55,9 +55,9 @@ The release ZIP uses base-game assets from your installation and includes the cu
 1. Start with Nuclear Option 0.34.6, BepInEx and
    [Blueprinter 2.1.2](https://github.com/nikkorap/NOBlueprinter-Releases/releases).
 2. Close Nuclear Option and import the release ZIP into NOMM.
-3. Enable **Ground Units Pack**. If you already installed AFV8s Variants or
+3. Enable **Jp.T Ground Units Pack**. If you already installed AFV8s Variants or
    standalone versions of content included in the pack, disable those entries.
-4. Start Nuclear Option and confirm **Ground Units Pack** appears in the
+4. Start Nuclear Option and confirm **Jp.T Ground Units Pack** appears in the
    Blueprinter loading screen.
 5. Place the vehicles in the mission editor under the factions and categories
    available in your mission. Base-selector availability depends on the scenario.
