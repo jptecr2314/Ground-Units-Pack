@@ -5,8 +5,7 @@ Nuclear Option. Build air-defense screens, field artillery batteries and
 armored convoys in the mission editor. The pack shares a single content entry
 in Blueprinter.
 
-The first public build is in preparation. This repository currently hosts the
-vehicle catalog and in-game gallery.
+Download the playable ZIP for NOMM from the [latest release](https://github.com/jptecr2314/Ground-Units-Pack/releases/latest).
 
 | Role | Variants |
 | --- | --- |
@@ -47,9 +46,11 @@ during missile engagement to clear the launcher.
 
 </details>
 
+[Rebuilt AFV8 chassis from the rear](media/vehicles/jp-afv8-spg127-deck.webp) and [from above](media/vehicles/jp-afv8-spg127-top.webp).
+
 ## Installation
 
-These steps apply once the ZIP is available under Releases.
+The release ZIP uses base-game assets from your installation and includes the custom unit art.
 
 1. Start with Nuclear Option 0.34.6, BepInEx and
    [Blueprinter 2.1.2](https://github.com/nikkorap/NOBlueprinter-Releases/releases).
