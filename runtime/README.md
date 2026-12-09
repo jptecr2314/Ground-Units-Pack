@@ -1,6 +1,6 @@
-# Runtime source for Jp.T Ground Units Pack 0.1
+# Runtime source for Jp.T Ground Units Pack 0.1.1
 
-This directory contains the source and embedded build inputs for all 20 custom DLLs shipped in [release v0.1](https://github.com/jptecr2314/Ground-Units-Pack/releases/tag/v0.1). See [release verification](verified-release.json) for the public ZIP hash and the corresponding DLL hashes.
+This directory contains the source and embedded build inputs for all 20 custom DLLs shipped in [release v0.1.1](https://github.com/jptecr2314/Ground-Units-Pack/releases/tag/v0.1.1). See [release verification](verified-release.json) for the public ZIP hash and the corresponding DLL hashes.
 
 The source is available for inspection and reproduction of the runtime build. Contributors retain the applicable rights to their work. [Third-party notices](../THIRD-PARTY-NOTICES.md) and [asset provenance](../ASSET-PROVENANCE.md) identify the external components and rights holders.
 

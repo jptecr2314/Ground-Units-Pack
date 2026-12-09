@@ -154,7 +154,7 @@
   },
   {
     "name": "AnvilTwin57",
-    "releaseSha256": "d335158565c8f45c1f19337f11a41bbb754e22cc5d522bbc80623382b69bcc6d",
+    "releaseSha256": "f965a33bd87236fbbcc0d5815bceb0baa2f482cabbda332e187d02b22870ffc0",
     "status": "normalized-match",
     "flags": [],
     "compiledAs": "AnvilTwin57",
@@ -279,12 +279,13 @@
   },
   {
     "name": "SamCannonVariants",
-    "releaseSha256": "1d95ec9dde556bda2c4be935ed65d4f06defc4227a3ddf91be0eff7825a1aa22",
+    "releaseSha256": "06df1eb03ee7198f74194046d64ba7148c638ca38205698fca89b39545ae829d",
     "status": "normalized-match",
     "flags": [],
     "compiledAs": "SamCannonVariants",
     "sources": [
       "src/SamCannonVariants/SamCannonVariants.cs",
+      "src/SamCannonVariants/PlayableVehiclesAim.cs",
       "src/SamCannonVariants/NativeSamSkin.cs",
       "src/Shared/NativeMeshCopy.cs"
     ],

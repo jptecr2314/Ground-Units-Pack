@@ -11,7 +11,7 @@ using UnityEngine.Rendering;
 
 namespace Japensou.NuclearOption.GroundUnits
 {
-    [BepInPlugin(Id, "Anvil Twin 57 mm variants", "0.2.2")]
+    [BepInPlugin(Id, "Anvil Twin 57 mm variants", "0.2.3")]
     [BepInDependency("com.nikkorap.blueprinter")]
     public sealed partial class AnvilTwin57Plugin : BaseUnityPlugin
     {
@@ -200,6 +200,12 @@ namespace Japensou.NuclearOption.GroundUnits
             Set(gun, "muzzles", cycle.Muzzles[0]);
             Set(gun, "muzzleParticles", cycle.Flashes[0]);
             Set(gun, "fireRate", 2f * Read<float>(gun, "fireRate"));
+            // Let Gun time the rounds while the station accepts a held trigger.
+            // A positive interval preserves the game's discrete shot replication.
+            var info = Instantiate(gun.info);
+            info.name = gun.info.name;
+            info.fireInterval = Mathf.Min(info.fireInterval, Time.fixedDeltaTime * .5f);
+            gun.info = info;
             Set(gun, "magazineCapacity", 500);
             Set(gun, "magazines", 0);
             Set(gun, "startLoaded", true);

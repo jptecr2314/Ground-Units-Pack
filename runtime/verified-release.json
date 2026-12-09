@@ -1,8 +1,8 @@
 {
   "package": "jpt.groundunits",
-  "version": "0.1",
-  "downloadUrl": "https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1/Jp.T-Ground-Units-Pack-0.1-NOMM.zip",
-  "archiveSha256": "8f0457346c8f605508dd6aedc19a96e36166bd44342b419d204f85f6a562ad44",
+  "version": "0.1.1",
+  "downloadUrl": "https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.1/Jp.T-Ground-Units-Pack-0.1.1-NOMM.zip",
+  "archiveSha256": "8cf76e89b6de9590306127f4c69c4552f2c38f35f68faa038b21633d9cef5582",
   "gameVersion": "0.34.6",
   "blueprinterVersion": "2.1.2",
   "scope": "Rebuilt managed code and embedded resource comparison",
@@ -54,7 +54,7 @@
     },
     {
       "file": "AnvilTwin57.dll",
-      "sha256": "d335158565c8f45c1f19337f11a41bbb754e22cc5d522bbc80623382b69bcc6d",
+      "sha256": "f965a33bd87236fbbcc0d5815bceb0baa2f482cabbda332e187d02b22870ffc0",
       "matchesRebuiltManagedCode": true
     },
     {
@@ -94,7 +94,7 @@
     },
     {
       "file": "SamCannonVariants.dll",
-      "sha256": "1d95ec9dde556bda2c4be935ed65d4f06defc4227a3ddf91be0eff7825a1aa22",
+      "sha256": "06df1eb03ee7198f74194046d64ba7148c638ca38205698fca89b39545ae829d",
       "matchesRebuiltManagedCode": true
     },
     {

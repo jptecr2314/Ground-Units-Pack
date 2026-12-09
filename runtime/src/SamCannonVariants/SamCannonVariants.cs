@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace Japensou.NuclearOption.GroundUnits
 {
-    [BepInPlugin(Id, "Ground Units SAM cannon variants", "0.1.1")]
+    [BepInPlugin(Id, "Ground Units SAM cannon variants", "0.1.2")]
     [BepInDependency("com.nikkorap.blueprinter")]
     public sealed class SamCannonVariants : BaseUnityPlugin
     {
@@ -52,6 +52,8 @@ namespace Japensou.NuclearOption.GroundUnits
         }
 
         void OnDestroy() => harmony?.UnpatchSelf();
+
+        void Start() => PlayableVehiclesAim.Install(harmony, Logger);
 
         static bool AllowSamAim(Turret __instance, ref bool __result)
         {

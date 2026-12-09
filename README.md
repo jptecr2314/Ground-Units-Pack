@@ -2,7 +2,7 @@
 
 Expand the **Nuclear Option Mission Editor** with **16 AI ground vehicles and two strategic structures**. The roster includes mobile air defense, a deployable radar truck, rocket artillery, missile carriers, and armored gun platforms. You can place them alongside stock units in your own missions.
 
-**[Download v0.1 for NOMM](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1/Jp.T-Ground-Units-Pack-0.1-NOMM.zip)** · [Browse the vehicles](#vehicle-catalogue) · [Installation](#installation)
+**[Download v0.1.1 for NOMM](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.1/Jp.T-Ground-Units-Pack-0.1.1-NOMM.zip)** · [Browse the vehicles](#vehicle-catalogue) · [Installation](#installation)
 
 ## Vehicle gallery
 
@@ -52,14 +52,19 @@ Expand the **Nuclear Option Mission Editor** with **16 AI ground vehicles and tw
 
 ## Installation
 
-Requires **Nuclear Option 0.34.6**, **BepInEx**, and **Blueprinter 2.1.2**. The public release is **v0.1** and NOMM reports version **0.1** on import. [Blueprinter 2.1.2](https://github.com/nikkorap/NOBlueprinter-Releases/releases/tag/2.1.2)
+Requires **Nuclear Option 0.34.6**, **BepInEx**, and **Blueprinter 2.1.2**. NOMM reports version **0.1.1** on import. [Blueprinter 2.1.2](https://github.com/nikkorap/NOBlueprinter-Releases/releases/tag/2.1.2)
 
-1. Close Nuclear Option and import the [release ZIP](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1/Jp.T-Ground-Units-Pack-0.1-NOMM.zip) into NOMM.
+1. Close Nuclear Option and import the [release ZIP](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.1/Jp.T-Ground-Units-Pack-0.1.1-NOMM.zip) into NOMM.
 2. Enable **Jp.T Ground Units Pack**. If you have an earlier **AFV8s Variants** pack or standalone copies of units and effects included here, disable those entries before starting the game.
 3. Start the game and look for **Jp.T Ground Units Pack** on the Blueprinter loading screen.
 4. Open the **Mission Editor** and place the units listed above under their faction and unit category. Availability in a base selector depends on the mission.
 
 The release was tested in a clean offline profile with all 16 vehicles and both structures placed in a mission. The pack loads base-game meshes and materials from your installation.
+
+## What's new in v0.1.1
+
+- The AFV8 MADGMS 35 mm cannon now shares the turret's horizontal tracking when selected in Playable Vehicles.
+- The FGA-57 Anvil Twin and AeroSentry-57-2 now sustain about 240 rounds per minute in total when the trigger is held, with alternating barrels and a shared 500-round supply.
 
 ## Highlights in v0.1
 
