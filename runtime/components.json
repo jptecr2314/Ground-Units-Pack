@@ -356,14 +356,17 @@
   },
   {
     "name": "GroundUnitsCargoProfiles",
-    "releaseSha256": "debcfaada52c25d359db602e3229be0f4b1c6c935cfed3516f871df06f0dca2e",
+    "releaseSha256": "6866364fcc7f5153e5d382785cfaf84bbd28b499b0af25879e6392b4f9052752",
     "status": "normalized-match",
     "flags": [
       "/deterministic+"
     ],
     "compiledAs": "GroundUnitsCargoProfiles",
     "sources": [
+      "src/GroundUnitsCargoProfiles/AircraftCargoStations.cs",
+      "src/GroundUnitsCargoProfiles/AircraftRetroExit.cs",
       "src/GroundUnitsCargoProfiles/CargoProfiles.cs",
+      "src/GroundUnitsCargoProfiles/IbisCargoDelivery.cs",
       "src/GroundUnitsCargoProfiles/PublicCargoMounts.cs"
     ],
     "resources": [

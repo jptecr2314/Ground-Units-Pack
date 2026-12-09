@@ -32,6 +32,8 @@ namespace Japensou.NuclearOption.GroundUnits
             harmony = new Harmony(Id);
             harmony.Patch(AccessTools.Method("Blueprinter.Ops.EncyclopediaLoader:Load"),
                 postfix: new HarmonyMethod(typeof(CargoProfilesPlugin), nameof(CatalogLoaded)) { priority = Priority.Last });
+            IbisCargoDelivery.Install(harmony, Config, this, ParachuteSystem);
+            AircraftRetroExit.Install(harmony);
         }
 
         private static void CatalogLoaded(Encyclopedia __0)
@@ -112,6 +114,7 @@ namespace Japensou.NuclearOption.GroundUnits
                 }
             }
             Logger.LogInfo($"Registered {normalMounts.Count} single-unit parachute mounts.");
+            AircraftCargoStations.Add(catalog, normalMounts);
 
             if (!Chainloader.PluginInfos.TryGetValue(RetroPluginId, out var retroPlugin) || !retroPlugin.Instance)
                 yield break;
@@ -125,6 +128,7 @@ namespace Japensou.NuclearOption.GroundUnits
             }
 
             var pending = new List<WeaponMount>(normalMounts);
+            var retroMounts = new List<WeaponMount>();
             float deadline = Time.realtimeSinceStartup + 12f;
             while (pending.Count != 0 && Time.realtimeSinceStartup < deadline && Encyclopedia.i == catalog)
             {
@@ -156,6 +160,7 @@ namespace Japensou.NuclearOption.GroundUnits
                             equipped.mountName = label;
                             equipped.info.weaponName = cargo.info.weaponName = label;
                             equipped.info.weaponIcon = cargo.info.weaponIcon = normal.info.weaponIcon;
+                            retroMounts.Add(equipped);
                         }
                     }
                     catch (Exception error)
@@ -166,6 +171,8 @@ namespace Japensou.NuclearOption.GroundUnits
                 }
                 if (pending.Count != 0) yield return new WaitForSecondsRealtime(.25f);
             }
+            if (Encyclopedia.i == catalog)
+                AircraftCargoStations.Add(catalog, retroMounts);
             if (pending.Count != 0)
                 Logger.LogWarning($"Retro Kit registration was still pending for {pending.Count} cargo mounts.");
         }

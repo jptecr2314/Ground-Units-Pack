@@ -2,7 +2,7 @@
 
 Expand the **Nuclear Option Mission Editor** with **16 AI ground vehicles and two strategic structures**. The roster includes mobile air defense, a deployable radar truck, rocket artillery, missile carriers, and armored gun platforms. You can place them alongside stock units in your own missions.
 
-**[Download v0.1.2 for NOMM](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.2/Jp.T-Ground-Units-Pack-0.1.2-NOMM.zip)** · [Browse the vehicles](#vehicle-catalogue) · [Installation](#installation)
+**[Download v0.1.3 for NOMM](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.3/Jp.T-Ground-Units-Pack-0.1.3-NOMM.zip)** · [Browse the vehicles](#vehicle-catalogue) · [Installation](#installation)
 
 ## Vehicle gallery
 
@@ -52,16 +52,24 @@ Expand the **Nuclear Option Mission Editor** with **16 AI ground vehicles and tw
 
 ## Installation
 
-Requires **Nuclear Option 0.34.6**, **BepInEx**, and **Blueprinter 2.1.2**. NOMM reports version **0.1.2** on import. [Blueprinter 2.1.2](https://github.com/nikkorap/NOBlueprinter-Releases/releases/tag/2.1.2)
+Requires **Nuclear Option 0.34.6**, **BepInEx**, and **Blueprinter 2.1.2**. NOMM reports version **0.1.3** on import. [Blueprinter 2.1.2](https://github.com/nikkorap/NOBlueprinter-Releases/releases/tag/2.1.2)
 
-1. Close Nuclear Option and import the [release ZIP](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.2/Jp.T-Ground-Units-Pack-0.1.2-NOMM.zip) into NOMM.
+1. Close Nuclear Option and import the [release ZIP](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.3/Jp.T-Ground-Units-Pack-0.1.3-NOMM.zip) into NOMM.
 2. Enable **Jp.T Ground Units Pack**. If you have an earlier **AFV8s Variants** pack or standalone copies of units and effects included here, disable those entries before starting the game.
 3. Start the game and look for **Jp.T Ground Units Pack** on the Blueprinter loading screen.
 4. Open the **Mission Editor** and place the units listed above under their faction and unit category. Availability in a base selector depends on the mission.
 
 The release was tested in a clean offline profile with all 16 vehicles and both structures placed in a mission. The pack loads base-game meshes and materials from your installation.
 
-## Cargo delivery in v0.1.2
+## Aircraft cargo in v0.1.3
+
+- **MC-260 Chimera** — the Mission Bay carries the AFV8 SPG 127, AFV8 GLCM-225, LCV-25 AA 23 mm or LCV-25 Radar. Requires Aryx's separately installed [Chimera add-on](https://github.com/Aryx3D/Aryx-MC260-Chimera). Tested with 1.2.4.
+- **VL-49 Tarantula** — the rear cargo bay carries either LCV-25.
+- **UH-90 Ibis** — the sling hook carries either LCV-25 and displays its silhouette. In offline play, use Fire for a parachute release or hold Left Alt while releasing for the Retro Kit.
+
+[Aircraft instructions, cargo API and silhouettes](CARGO.md)
+
+## Cargo delivery introduced in v0.1.2
 
 All 16 vehicles have their own side-profile cargo icon. Compatible aircraft mods can load one vehicle per mount and select **[Parachute]** for native airdrop or **[RK]** for the included Type-12 Retro Landing Kit. The aircraft mod decides which vehicles fit and controls the release. [Cargo API, vehicle IDs and silhouettes](CARGO.md)
 

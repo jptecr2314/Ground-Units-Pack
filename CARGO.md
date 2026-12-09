@@ -1,6 +1,6 @@
 # Vehicle cargo integration
 
-Jp.T Ground Units Pack v0.1.2 provides a side-profile cargo icon and two single-vehicle mounts for each of its 16 vehicles. The two mounts share the same icon. A compatible aircraft mod selects the loads that fit its hold and controls placement and release.
+Jp.T Ground Units Pack provides a side-profile cargo icon and two single-vehicle mounts for each of its 16 vehicles. The two mounts share the same icon. A compatible aircraft mod selects the loads that fit its hold and controls placement and release.
 
 ![Side profiles for the 16 vehicles](media/cargo-profiles.png)
 
@@ -10,6 +10,18 @@ Jp.T Ground Units Pack v0.1.2 provides a side-profile cargo icon and two single-
 | `[RK]` | `JP_RDK_jp_ground_units_cargo_<vehicle jsonKey in invariant lowercase>` |
 
 For the RGM-98, look up `jp_ground_units_cargo_jp_afv8_rgm98` or `JP_RDK_jp_ground_units_cargo_jp_afv8_rgm98` in `Encyclopedia.WeaponLookup` after the catalogue loads. Each mount carries one vehicle, and `MountedCargo.cargo` points to its original vehicle definition. The pack includes the shared Type-12 Retro Landing Kit 0.5.0 runtime.
+
+## Aircraft integration in v0.1.3
+
+| Aircraft | Station | Compatible vehicles |
+| --- | --- | --- |
+| MC-260 Chimera | Mission Bay | AFV8 SPG 127, AFV8 GLCM-225, LCV-25 AA 23 mm, LCV-25 Radar |
+| VL-49 Tarantula | Rear cargo bay | LCV-25 AA 23 mm, LCV-25 Radar |
+| UH-90 Ibis | Native sling hook | LCV-25 AA 23 mm, LCV-25 Radar |
+
+Select **[Parachute]** or **[RK]** in the Chimera or Tarantula loadout. The Chimera integration uses Aryx's separate add-on and was verified with version 1.2.4.
+
+For the Ibis, pick up the vehicle with the sling hook. Its side profile appears in the hook HUD. In offline play, Fire releases with a parachute from 75 m above ground. Hold Left Alt while releasing to select the Retro Kit. The key is configurable under `Ibis cargo`. The Retro Kit requires a safe touchdown prediction before release. Near the ground, Fire uses the standard sling unload.
 
 ## Choose a cargo icon from an optional dependency
 

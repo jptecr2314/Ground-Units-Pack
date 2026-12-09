@@ -9,3 +9,5 @@
 The local game supplies the model and material references listed in [asset provenance](ASSET-PROVENANCE.md). Jp.T developed the pack with substantial generative AI assistance in code, modeling, textures, integration and testing.
 
 The cargo profile illustrations and the included Type-12 Retro Landing Kit are Jp.T mod content based on the vehicle designs from the installed game. The pack shares the Type-12 runtime with the compatible JFD-28 Courier release. [Cargo integration and source attribution](CARGO.md).
+
+The optional MC-260 Chimera is by Aryx and is installed separately. [Chimera add-on](https://github.com/Aryx3D/Aryx-MC260-Chimera)

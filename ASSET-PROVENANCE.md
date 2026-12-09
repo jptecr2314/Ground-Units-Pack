@@ -1,4 +1,4 @@
-# Asset provenance through v0.1.2
+# Asset provenance through v0.1.3
 
 | Area | Source and distribution |
 | --- | --- |
@@ -15,3 +15,5 @@ The v0.1 ZIP contains one Blueprinter content bundle and 20 project DLLs. BepInE
 The v0.1 bundle was checked against the installed 0.34.6 asset files. The comparison covered 874 mesh payloads, 43 texture payloads, 72 serialized materials and 24 serialized shaders in the bundle. It found eight exact matches, all Unity Core RP fallback shader objects. This fingerprint check establishes exact matches on the compared data. The component descriptions above credit the underlying game designs and derived fits.
 
 The v0.1.2 content bundle retains the same asset objects as v0.1. The additional two DLLs supply the cargo provider and the shared Type-12 Retro Landing Kit.
+
+The v0.1.3 integration changes the cargo provider to add station options, release handling and the Ibis HUD. It uses the existing silhouettes and Type-12 runtime. The Chimera add-on is installed separately.
