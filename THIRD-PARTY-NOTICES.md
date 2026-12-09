@@ -7,3 +7,5 @@
 - **Playable Vehicles** — Rap3. The pack can integrate with this separately installed mod when it is present. Compatibility was tested with [Playable Vehicles 1.2.5](https://github.com/Rap3/NuclearOption-PlayableVehicles/releases/tag/v1.2.5).
 
 The local game supplies the model and material references listed in [asset provenance](ASSET-PROVENANCE.md). Jp.T developed the pack with substantial generative AI assistance in code, modeling, textures, integration and testing.
+
+The cargo profile illustrations and the included Type-12 Retro Landing Kit are Jp.T mod content based on the vehicle designs from the installed game. The pack shares the Type-12 runtime with the compatible JFD-28 Courier release. [Cargo integration and source attribution](CARGO.md).

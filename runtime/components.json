@@ -353,5 +353,68 @@
       "Afv8Nl98",
       "Rgm98"
     ]
+  },
+  {
+    "name": "GroundUnitsCargoProfiles",
+    "releaseSha256": "debcfaada52c25d359db602e3229be0f4b1c6c935cfed3516f871df06f0dca2e",
+    "status": "normalized-match",
+    "flags": [
+      "/deterministic+"
+    ],
+    "compiledAs": "GroundUnitsCargoProfiles",
+    "sources": [
+      "src/GroundUnitsCargoProfiles/CargoProfiles.cs",
+      "src/GroundUnitsCargoProfiles/PublicCargoMounts.cs"
+    ],
+    "resources": [
+      "GroundUnits.CargoProfiles.afv8_glcm75.png",
+      "GroundUnits.CargoProfiles.jp_aerosentry_57_2.png",
+      "GroundUnits.CargoProfiles.jp_afv8_dual30.png",
+      "GroundUnits.CargoProfiles.jp_afv8_gmc.png",
+      "GroundUnits.CargoProfiles.jp_afv8_madgms.png",
+      "GroundUnits.CargoProfiles.jp_afv8_mlrs_lr.png",
+      "GroundUnits.CargoProfiles.jp_afv8_mrls60.png",
+      "GroundUnits.CargoProfiles.jp_afv8_nl98.png",
+      "GroundUnits.CargoProfiles.jp_afv8_rgm98.png",
+      "GroundUnits.CargoProfiles.jp_afv8_spg127.png",
+      "GroundUnits.CargoProfiles.jp_anvil_twin57.png",
+      "GroundUnits.CargoProfiles.jp_lcv25_aa23.png",
+      "GroundUnits.CargoProfiles.jp_lcv25_radar.png",
+      "GroundUnits.CargoProfiles.jp_lcv45_anvil57.png",
+      "GroundUnits.CargoProfiles.jp_lcv45_mmr_s3.png",
+      "GroundUnits.CargoProfiles.jp_linebreaker_sam_t.png"
+    ],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "Type12RetroKit",
+    "releaseSha256": "faaeaf960943da731dd7c55a688729d6035e85b65cc92f346f27db6730e1f6d1",
+    "status": "normalized-match",
+    "flags": [],
+    "compiledAs": "Type12RetroKit",
+    "sources": [
+      "src/Type12RetroKit/Type12RetroKitPlugin.cs",
+      "src/Type12RetroKit/OptionalTypeCache.cs",
+      "src/Type12RetroKit/RetroLandingController.cs",
+      "src/Type12RetroKit/RetroGuidancePolicy.cs",
+      "src/Type12RetroKit/RetroKitSizing.cs",
+      "src/Type12RetroKit/RetroIgnitionPolicy.cs",
+      "src/Type12RetroKit/RetroTouchdownPolicy.cs",
+      "src/Type12RetroKit/RetroKitRelease.cs",
+      "src/Type12RetroKit/RetroKitVisual.cs",
+      "src/Type12RetroKit/RetroKitModel.cs",
+      "src/Type12RetroKit/RetroDescentLaw.cs",
+      "src/Type12RetroKit/RetroKitEffects.cs",
+      "src/Type12RetroKit/RetroEffectEnvelope.cs",
+      "src/Type12RetroKit/RetroKitAudio.cs"
+    ],
+    "resources": [
+      "Type12RetroKit.model.mesh",
+      "Type12RetroKit.atlas.albedo.png",
+      "Type12RetroKit.atlas.normal.png"
+    ],
+    "notes": [],
+    "componentReferences": null
   }
 ]

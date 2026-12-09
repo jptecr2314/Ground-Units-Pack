@@ -1,8 +1,8 @@
 {
   "package": "jpt.groundunits",
-  "version": "0.1.1",
-  "downloadUrl": "https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.1/Jp.T-Ground-Units-Pack-0.1.1-NOMM.zip",
-  "archiveSha256": "8cf76e89b6de9590306127f4c69c4552f2c38f35f68faa038b21633d9cef5582",
+  "version": "0.1.2",
+  "downloadUrl": "https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.2/Jp.T-Ground-Units-Pack-0.1.2-NOMM.zip",
+  "archiveSha256": "3d2d87a2cf0aac6d04cbf5abccc9bccac538cb31edcab3114eb8181731013f7a",
   "gameVersion": "0.34.6",
   "blueprinterVersion": "2.1.2",
   "scope": "Rebuilt managed code and embedded resource comparison",
@@ -58,6 +58,16 @@
       "matchesRebuiltManagedCode": true
     },
     {
+      "file": "GroundUnits.dll",
+      "sha256": "859f9d5cf1dff642f2b2052ca3a8ce12a2b1432c521a957d09caa3c7886255d7",
+      "matchesRebuiltManagedCode": true
+    },
+    {
+      "file": "GroundUnitsCargoProfiles.dll",
+      "sha256": "debcfaada52c25d359db602e3229be0f4b1c6c935cfed3516f871df06f0dca2e",
+      "matchesRebuiltManagedCode": true
+    },
+    {
       "file": "GroundUnitsNativeMeshFinishes.dll",
       "sha256": "a346bfbe638adf079c5954aa26730c0220704a7107437a8c578d837966bdcac3",
       "matchesRebuiltManagedCode": true
@@ -103,8 +113,8 @@
       "matchesRebuiltManagedCode": true
     },
     {
-      "file": "GroundUnits.dll",
-      "sha256": "859f9d5cf1dff642f2b2052ca3a8ce12a2b1432c521a957d09caa3c7886255d7",
+      "file": "Type12RetroKit.dll",
+      "sha256": "faaeaf960943da731dd7c55a688729d6035e85b65cc92f346f27db6730e1f6d1",
       "matchesRebuiltManagedCode": true
     }
   ]
