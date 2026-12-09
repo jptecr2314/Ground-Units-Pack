@@ -356,7 +356,7 @@
   },
   {
     "name": "GroundUnitsCargoProfiles",
-    "releaseSha256": "6866364fcc7f5153e5d382785cfaf84bbd28b499b0af25879e6392b4f9052752",
+    "releaseSha256": "06c12b01193eaf9819a51aa27f684716d439ebb747deeec6bc3e9e5295fb4b5a",
     "status": "normalized-match",
     "flags": [
       "/deterministic+"

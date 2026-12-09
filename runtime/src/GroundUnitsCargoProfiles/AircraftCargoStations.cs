@@ -8,20 +8,32 @@ namespace Japensou.NuclearOption.GroundUnits
 {
     internal static class AircraftCargoStations
     {
-        private const string Chimera = "Aryx_CargoPlane1";
-        private const string Tarantula = "QuadVTOL1";
+        internal const string Chimera = "Aryx_CargoPlane1";
+        internal const string ChimeraRearBay = "CargoBay_Rear";
+        internal const string ChimeraFrontBay = "CargoBay_Front";
+        internal const string Tarantula = "QuadVTOL1";
+        internal const string TarantulaRearBay = "cargoBayRearMount";
+        internal const string TarantulaFrontBay = "cargoBayFrontMount";
 
         internal static void Add(Encyclopedia catalog, List<WeaponMount> mounts)
         {
-            // Measured envelopes relative to the native floor attachment. Only the
-            // single full-length Chimera position and the Tarantula's rear position
-            // are used, so an added load never needs to cross another occupied bay.
-            AddToStation(catalog, Chimera, "MissionBay", new Vector3(1.88f, 3.51f, 5.25f), 59000f, mounts);
-            AddToStation(catalog, Tarantula, "cargoBayRearMount", new Vector3(1.47f, 3.56f, 3.05f), 10000f, mounts);
+            // The LCV-25 uses the stock light truck's footprint. The short stations
+            // are 7.44 m apart and the loaded LCV-25 envelope is 5.45 m long.
+            var shortBayClearance = new Vector3(1.88f, 3.51f, 3.05f);
+            AddToStation(catalog, Chimera, ChimeraRearBay, shortBayClearance, 10000f, mounts, IsShortBayCargo);
+            AddToStation(catalog, Chimera, ChimeraFrontBay, shortBayClearance, 10000f, mounts, IsShortBayCargo);
+            AddToStation(catalog, Chimera, "MissionBay", new Vector3(1.88f, 3.51f, 5.25f), 59000f, mounts,
+                unit => !IsShortBayCargo(unit));
+            var tarantulaClearance = new Vector3(1.47f, 3.56f, 3.05f);
+            AddToStation(catalog, Tarantula, TarantulaRearBay, tarantulaClearance, 10000f, mounts);
+            AddToStation(catalog, Tarantula, TarantulaFrontBay, tarantulaClearance, 10000f, mounts, IsShortBayCargo);
         }
 
+        internal static bool IsShortBayCargo(UnitDefinition unit) =>
+            unit?.jsonKey is "jp_lcv25_aa23" or "jp_lcv25_radar";
+
         private static void AddToStation(Encyclopedia catalog, string key, string anchor, Vector3 clearance,
-            float massLimit, List<WeaponMount> mounts)
+            float massLimit, List<WeaponMount> mounts, Func<UnitDefinition, bool> allowedCargo = null)
         {
             var definition = catalog.aircraft.FirstOrDefault(item => item && item.jsonKey == key);
             if (!definition || !definition.unitPrefab.TryGetComponent<Aircraft>(out var aircraft)) return;
@@ -39,6 +51,7 @@ namespace Japensou.NuclearOption.GroundUnits
                     continue;
                 var cargo = mount.prefab.GetComponentInChildren<MountedCargo>(true);
                 if (!cargo || !(cargo.cargo is VehicleDefinition unit) || !unit.unitPrefab ||
+                    (allowedCargo != null && !allowedCargo(unit)) ||
                     !unit.unitPrefab.TryGetComponent<GroundVehicle>(out var ground) ||
                     !unit.unitPrefab.TryGetComponent<BoxCollider>(out var releaseShape) ||
                     Mathf.Max(ground.GetPrefabMass(), mount.mass) > massLimit ||

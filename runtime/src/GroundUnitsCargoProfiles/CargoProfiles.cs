@@ -6,7 +6,7 @@ using Object = UnityEngine.Object;
 
 namespace Japensou.NuclearOption.GroundUnits
 {
-    [BepInPlugin(Id, "Jp.T Ground Units Pack Cargo Profiles", "1.1.0")]
+    [BepInPlugin(Id, "Jp.T Ground Units Pack Cargo Profiles", "1.1.1")]
     [BepInDependency("com.nikkorap.blueprinter")]
     [BepInDependency("br.japensou.nuclearoption.type12retro", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed partial class CargoProfilesPlugin : BaseUnityPlugin

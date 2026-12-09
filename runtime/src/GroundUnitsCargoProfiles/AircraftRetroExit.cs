@@ -10,6 +10,8 @@ namespace Japensou.NuclearOption.GroundUnits
         private const string CargoPrefix = "JP_RDK_jp_ground_units_cargo_";
         private static readonly ConditionalWeakTable<Aircraft, Release> Leaving = new();
         private static readonly ConditionalWeakTable<GroundVehicle, Release> RetroVehicles = new();
+        private static readonly AccessTools.FieldRef<Weapon, Hardpoint> CargoHardpoint =
+            AccessTools.FieldRefAccess<Weapon, Hardpoint>("hardpoint");
 
         private sealed class Release
         {
@@ -27,16 +29,52 @@ namespace Japensou.NuclearOption.GroundUnits
                 prefix: new HarmonyMethod(typeof(AircraftRetroExit), nameof(SuppressPrematureParachutes)));
         }
 
-        private static void QueueRelease(MountedCargo __instance, Unit __0)
+        private static bool QueueRelease(MountedCargo __instance, Unit __0)
         {
-            if (__0 is not Aircraft aircraft || !aircraft.IsServer ||
-                (aircraft.definition?.jsonKey != "Aryx_CargoPlane1" && aircraft.definition?.jsonKey != "QuadVTOL1") ||
+            if (__0 is not Aircraft aircraft) return true;
+            string aircraftId = aircraft.definition?.jsonKey;
+            bool blocked = aircraftId switch
+            {
+                AircraftCargoStations.Chimera => RearBayObstructs(aircraft, __instance,
+                    AircraftCargoStations.ChimeraFrontBay, AircraftCargoStations.ChimeraRearBay),
+                AircraftCargoStations.Tarantula => RearBayObstructs(aircraft, __instance,
+                    AircraftCargoStations.TarantulaFrontBay, AircraftCargoStations.TarantulaRearBay),
+                _ => false
+            };
+            if (blocked)
+            {
+                if (GameManager.IsLocalAircraft(aircraft) && SceneSingleton<AircraftActionsReport>.i)
+                    SceneSingleton<AircraftActionsReport>.i.ReportText("Release the rear cargo first", 4f);
+                return false;
+            }
+            if (!aircraft.IsServer ||
+                (aircraftId != AircraftCargoStations.Chimera && aircraftId != AircraftCargoStations.Tarantula) ||
                 !__instance.info || !__instance.cargo || __instance.GetAmmoLoaded() != 1 ||
                 !__instance.info.name.StartsWith(CargoPrefix, StringComparison.Ordinal))
-                return;
+                return true;
             var release = Leaving.GetOrCreateValue(aircraft);
             release.Definition = __instance.cargo;
             release.Expires = Time.time + 30f;
+            return true;
+        }
+
+        private static bool RearBayObstructs(Aircraft aircraft, MountedCargo frontCargo, string frontBay, string rearBay)
+        {
+            if (!IsAt(frontCargo, frontBay)) return false;
+            bool frontIsLcv = AircraftCargoStations.IsShortBayCargo(frontCargo.cargo);
+            foreach (var station in aircraft.weaponStations)
+                foreach (var weapon in station.Weapons)
+                    if (weapon is MountedCargo rearCargo && rearCargo && rearCargo.gameObject.activeInHierarchy &&
+                        IsAt(rearCargo, rearBay) &&
+                        (frontIsLcv || AircraftCargoStations.IsShortBayCargo(rearCargo.cargo)))
+                        return true;
+            return false;
+        }
+
+        private static bool IsAt(MountedCargo cargo, string bay)
+        {
+            var anchor = CargoHardpoint(cargo)?.transform;
+            return anchor && anchor.name == bay;
         }
 
         private static void FindVehicle(UnitDefinition __0, Unit __4, Unit __result)

@@ -15,11 +15,12 @@ For the RGM-98, look up `jp_ground_units_cargo_jp_afv8_rgm98` or `JP_RDK_jp_grou
 
 | Aircraft | Station | Compatible vehicles |
 | --- | --- | --- |
-| MC-260 Chimera | Mission Bay | AFV8 SPG 127, AFV8 GLCM-225, LCV-25 AA 23 mm, LCV-25 Radar |
-| VL-49 Tarantula | Rear cargo bay | LCV-25 AA 23 mm, LCV-25 Radar |
+| MC-260 Chimera | Front or rear cargo bay | LCV-25 AA 23 mm, LCV-25 Radar |
+| MC-260 Chimera | Mission Bay | AFV8 SPG 127, AFV8 GLCM-225 |
+| VL-49 Tarantula | Front or rear cargo bay | LCV-25 AA 23 mm, LCV-25 Radar |
 | UH-90 Ibis | Native sling hook | LCV-25 AA 23 mm, LCV-25 Radar |
 
-Select **[Parachute]** or **[RK]** in the Chimera or Tarantula loadout. The Chimera integration uses Aryx's separate add-on and was verified with version 1.2.4.
+Select **[Parachute]** or **[RK]** in the Chimera or Tarantula loadout. A single LCV-25 occupies one bay. When carrying an LCV-25 with another load behind it, use the rear station first and wait for the load to clear the ramp. The Chimera integration uses Aryx's separate add-on and was verified with version 1.2.4.
 
 For the Ibis, pick up the vehicle with the sling hook. Its side profile appears in the hook HUD. In offline play, Fire releases with a parachute from 75 m above ground. Hold Left Alt while releasing to select the Retro Kit. The key is configurable under `Ibis cargo`. The Retro Kit requires a safe touchdown prediction before release. Near the ground, Fire uses the standard sling unload.
 

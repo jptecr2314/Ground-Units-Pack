@@ -63,11 +63,11 @@ The release was tested in a clean offline profile with all 16 vehicles and both 
 
 ## Aircraft cargo in v0.1.3
 
-- **MC-260 Chimera** — the Mission Bay carries the AFV8 SPG 127, AFV8 GLCM-225, LCV-25 AA 23 mm or LCV-25 Radar. Requires Aryx's separately installed [Chimera add-on](https://github.com/Aryx3D/Aryx-MC260-Chimera). Tested with 1.2.4.
-- **VL-49 Tarantula** — the rear cargo bay carries either LCV-25.
+- **MC-260 Chimera** — either LCV-25 fits in the front or rear cargo bay. The Mission Bay carries the AFV8 SPG 127 or AFV8 GLCM-225. Requires Aryx's separately installed [Chimera add-on](https://github.com/Aryx3D/Aryx-MC260-Chimera). Tested with 1.2.4.
+- **VL-49 Tarantula** — either LCV-25 fits in the front or rear cargo bay.
 - **UH-90 Ibis** — the sling hook carries either LCV-25 and displays its silhouette. In offline play, use Fire for a parachute release or hold Left Alt while releasing for the Retro Kit.
 
-[Aircraft instructions, cargo API and silhouettes](CARGO.md)
+When both bays are loaded, release the rear cargo first to clear the exit. [Aircraft instructions, cargo API and silhouettes](CARGO.md)
 
 ## Cargo delivery introduced in v0.1.2
 
