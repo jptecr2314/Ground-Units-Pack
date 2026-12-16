@@ -245,7 +245,8 @@ namespace Japensou.NuclearOption.Lcv45
                     if (!materials.TryGetValue(m,out var burned))
                     {
                         materials[m]=burned=new Material(m);
-                        if (burned.HasProperty("_BaseColor"))
+                        // Some native Shader Graphs use this name for the atlas itself.
+                        if (burned.HasColor("_BaseColor"))
                             burned.SetColor("_BaseColor",burned.GetColor("_BaseColor")*.30f);
                     }
                     return burned;

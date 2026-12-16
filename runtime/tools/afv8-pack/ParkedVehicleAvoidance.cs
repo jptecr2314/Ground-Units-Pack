@@ -10,8 +10,18 @@ namespace Japensou.NuclearOption.Afv8Pack {
   static readonly System.Reflection.MethodInfo Refresh=AccessTools.Method(typeof(GroundVehicle),"UpdateObstacles");
   static readonly Dictionary<GroundVehicle,float> next=new Dictionary<GroundVehicle,float>();
   static readonly List<GridSquare> squares=new List<GridSquare>(9);
-  static readonly HashSet<Transform> seen=new HashSet<Transform>();
-  public static bool Own(Unit u){if(!u||!u.definition)return false;switch(u.definition.jsonKey){case "JP_AFV8_NL98":case "JP_AFV8_SPG127":case "afv8_glcm75":case "jp_afv8_mrls60":case "jp_afv8_mlrs_lr":case "jp_afv8_gmc":case "jp_afv8_dual30":return true;default:return false;}}
+  static readonly Dictionary<Transform,int> seen=new Dictionary<Transform,int>();
+  public static bool Own(Unit u){if(!u||!u.definition)return false;switch(u.definition.jsonKey){case "JP_AFV8_NL98":case "JP_AFV8_SPG127":case "afv8_glcm75":case "jp_afv8_mrls60":case "jp_afv8_mlrs_lr":case "jp_afv8_gmc":case "jp_afv8_dual30":
+   case "jp_afv8_rgm98":
+   case "jp_lcv45_mmr_s3":
+   case "jp_lcv45_anvil57":
+   case "jp_lcv25_aa23":
+   case "jp_lcv25_radar":
+   case "jp_anvil_twin57":
+   case "jp_aerosentry_57_2":
+   case "jp_afv8_madgms":
+   case "jp_linebreaker_sam_t":
+    return true;default:return false;}}
   internal static bool installed;
   public static void Install(Harmony h){
    // Avoid detouring methods with GroundVehicleFields/Ptr<T> locals: their
@@ -29,14 +39,24 @@ namespace Japensou.NuclearOption.Afv8Pack {
   public static void Append(GroundVehicle __instance){
    if(!Own(__instance)||!__instance.LocalSim)return;
    var obstacles=Obstacles.GetValue(__instance)as List<Obstacle>;if(obstacles==null)return;
-   seen.Clear();foreach(var o in obstacles)if(o.Transform)seen.Add(o.Transform);
+   seen.Clear();for(int i=0;i<obstacles.Count;i++)if(obstacles[i].Transform)seen[obstacles[i].Transform]=i;
    squares.Clear();BattlefieldGrid.GetGridSquaresInRangeNonAlloc(__instance.GlobalPosition(),120,squares);
    foreach(var square in squares)foreach(var unit in square.units){
     var parked=unit as GroundVehicle;
-    if(!parked||parked==__instance||parked.disabled||!parked.rb||parked.rb.velocity.sqrMagnitude>1||seen.Contains(parked.transform))continue;
+    if(!parked||parked==__instance||parked.disabled||!parked.rb||parked.rb.velocity.sqrMagnitude>1)continue;
     var d=parked.transform.position-__instance.transform.position;if(d.sqrMagnitude>14400)continue;
     float radius=parked.definition?Mathf.Sqrt(parked.definition.width*parked.definition.width+parked.definition.length*parked.definition.length)*.5f+1f:5f;
-    radius=Mathf.Clamp(radius,2,12);obstacles.Add(new Obstacle(parked.transform,radius,parked.obstacleTop));seen.Add(parked.transform);
+    // In 0.34.6, smaller obstacles only repel along the line of centres.
+    // Select the native lateral bypass branch even for a parked light vehicle.
+    radius=Mathf.Clamp(radius,8.1f,12);
+    var tr=parked.transform;
+    var entry=new Obstacle(tr,radius,Mathf.Max(parked.obstacleTop,3f));
+    if(seen.TryGetValue(tr,out int index)){
+     if(obstacles[index].Radius<radius)obstacles[index]=entry;
+    }else{
+     seen[tr]=obstacles.Count;
+     obstacles.Add(entry);
+    }
    }
   }
   public static void Removed(GroundVehicle __instance){if(!ReferenceEquals(__instance,null))next.Remove(__instance);}

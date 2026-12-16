@@ -91,7 +91,7 @@
   },
   {
     "name": "Afv8NativeChassis",
-    "releaseSha256": "db09dd73e97217dcc51851076e96b34e0d863538babd0de7ac4af0fc58a92c36",
+    "releaseSha256": "d9a6ac89fcebf12319aa28ca0105ebb65a6b23edd7cedf2aebb78a9462fa090a",
     "status": "normalized-match",
     "flags": [],
     "compiledAs": "Afv8NativeChassis",
@@ -123,9 +123,9 @@
   },
   {
     "name": "Afv8Pack",
-    "releaseSha256": "3468308272eb21607ab7e6ea6df665fca1622e3fb53cbdae9de7f609dcb4b0e9",
+    "releaseSha256": "af2435e8b6c5f44bc9bf38a7d7f798107f1cf830b2011dc3592246bbe5332520",
     "status": "normalized-match",
-    "flags": [],
+    "flags": ["/deterministic+"],
     "compiledAs": "Afv8Pack",
     "sources": [
       "tools/afv8-pack/PackPlugin.cs",
@@ -217,7 +217,7 @@
   },
   {
     "name": "Lcv45Variants",
-    "releaseSha256": "f4427445513d3a03e053dce0ad0b0520b8bb98f201f22e941925235adb6c8b77",
+    "releaseSha256": "e193f3168fff66b56e85acdab7a4ce7998221024d4c8a6bd381ef0a57c28f522",
     "status": "normalized-match",
     "flags": [],
     "compiledAs": "Lcv45Variants",

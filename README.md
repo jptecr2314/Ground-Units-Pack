@@ -2,7 +2,11 @@
 
 Expand the **Nuclear Option Mission Editor** with **16 AI ground vehicles and two strategic structures**. The roster includes mobile air defense, a deployable radar truck, rocket artillery, missile carriers, and armored gun platforms. You can place them alongside stock units in your own missions.
 
-**[Download v0.1.3 for NOMM](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.3/Jp.T-Ground-Units-Pack-0.1.3-NOMM.zip)** · [Browse the vehicles](#vehicle-catalogue) · [Installation](#installation)
+**[Download v0.1.4 for NOMM](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.4/Jp.T-Ground-Units-Pack-0.1.4-NOMM.zip)** · [Browse the vehicles](#vehicle-catalogue) · [Installation](#installation)
+
+## Changes in v0.1.4
+
+All 16 vehicles now steer around parked traffic on open ground. This update also closes the gap behind the cab on six AFV8 variants and fixes a material check for LCV45 wrecks. [Test results and known issues](https://github.com/jptecr2314/Ground-Units-Pack/releases/tag/v0.1.4)
 
 ## Vehicle gallery
 
@@ -52,16 +56,16 @@ Expand the **Nuclear Option Mission Editor** with **16 AI ground vehicles and tw
 
 ## Installation
 
-Requires **Nuclear Option 0.34.6**, **BepInEx**, and **Blueprinter 2.1.2**. NOMM reports version **0.1.3** on import. [Blueprinter 2.1.2](https://github.com/nikkorap/NOBlueprinter-Releases/releases/tag/2.1.2)
+Requires **Nuclear Option 0.34.6**, **BepInEx**, and **Blueprinter 2.1.2**. NOMM reports version **0.1.4** on import. [Blueprinter 2.1.2](https://github.com/nikkorap/NOBlueprinter-Releases/releases/tag/2.1.2)
 
-1. Close Nuclear Option and import the [release ZIP](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.3/Jp.T-Ground-Units-Pack-0.1.3-NOMM.zip) into NOMM.
+1. Close Nuclear Option and import the [release ZIP](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.4/Jp.T-Ground-Units-Pack-0.1.4-NOMM.zip) into NOMM.
 2. Enable **Jp.T Ground Units Pack**. If you have an earlier **AFV8s Variants** pack or standalone copies of units and effects included here, disable those entries before starting the game.
 3. Start the game and look for **Jp.T Ground Units Pack** on the Blueprinter loading screen.
 4. Open the **Mission Editor** and place the units listed above under their faction and unit category. Availability in a base selector depends on the mission.
 
 The release was tested in a clean offline profile with all 16 vehicles and both structures placed in a mission. The pack loads base-game meshes and materials from your installation.
 
-## Aircraft cargo in v0.1.3
+## Aircraft cargo since v0.1.3
 
 - **MC-260 Chimera** — either LCV-25 fits in the front or rear cargo bay. The Mission Bay carries the AFV8 SPG 127 or AFV8 GLCM-225. Requires Aryx's separately installed [Chimera add-on](https://github.com/Aryx3D/Aryx-MC260-Chimera). Tested with 1.2.4.
 - **VL-49 Tarantula** — either LCV-25 fits in the front or rear cargo bay.

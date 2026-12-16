@@ -1,4 +1,4 @@
-# Asset provenance through v0.1.3
+# Asset provenance through v0.1.4
 
 | Area | Source and distribution |
 | --- | --- |
@@ -17,3 +17,5 @@ The v0.1 bundle was checked against the installed 0.34.6 asset files. The compar
 The v0.1.2 content bundle retains the same asset objects as v0.1. The additional two DLLs supply the cargo provider and the shared Type-12 Retro Landing Kit.
 
 The v0.1.3 integration changes the cargo provider to add station options, release handling and the Ibis HUD. It uses the existing silhouettes and Type-12 runtime. The Chimera add-on is installed separately.
+
+The v0.1.4 update changes runtime navigation, AFV8 chassis geometry and LCV45 material handling. It introduces no new third-party assets.

@@ -12,6 +12,8 @@ namespace Japensou.NuclearOption.Assets
         const float ShelfEnd = -1.037f;
         const float ShelfTop = .371f;
         const float RailBase = -.081f;
+        const float Shoulder = 1.50f;
+        const float RailInner = .97f;
         const float WellHalfWidth = .788f;
         static float Floor(float z) => -.529f + .0075f * z;
 
@@ -158,25 +160,25 @@ namespace Japensou.NuclearOption.Assets
                 }
                 if (hits.Count == 2) edges.Add((hits[0], hits[1]));
             }
-            float Roof(float x)
+            // Use only the outer cut of the stock cab. Edges from internal panels below
+            // the shelf must not create extra strips along the silhouette.
+            var cut = edges.SelectMany(e => new[]{e.a, e.b}).ToArray();
+            float roofY = cut.Max(v => v.y);
+            Vector3 At(Vector2 v) => new Vector3(v.x, v.y, Cabin);
+            (Vector3 roof, Vector3 ledge) Profile(int side)
             {
-                float y = ShelfTop;
-                foreach (var (a, b) in edges)
-                {
-                    if (x < Mathf.Min(a.x, b.x) || x > Mathf.Max(a.x, b.x) || Mathf.Abs(b.x - a.x) < .0001f) continue;
-                    y = Mathf.Max(y, Mathf.LerpUnclamped(a.y, b.y, (x - a.x) / (b.x - a.x)));
-                }
-                return Mathf.Min(y + .002f, .96f);
+                var roof = cut.Where(v => Mathf.Abs(v.y - roofY) < .0001f)
+                    .OrderByDescending(v => side * v.x).First();
+                var shoulder = cut.Where(v => Mathf.Abs(v.x - side * Shoulder) < .00005f)
+                    .OrderByDescending(v => v.y).First();
+                var ledge = Vector2.Lerp(shoulder, roof, Mathf.InverseLerp(shoulder.y, roof.y, ShelfTop));
+                // A small forward-facing triangle closes each exposed shelf corner.
+                skin.Face(Vector3.forward, At(shoulder), new Vector3(side * Shoulder, ShelfTop, Cabin), At(ledge));
+                return (At(roof), At(ledge));
             }
-            var breaks = edges.SelectMany(e => new[]{e.a.x, e.b.x})
-                .Where(x => Mathf.Abs(x) < 1.49f).Select(x => Mathf.Round(x * 10000) / 10000)
-                .Concat(new[]{-1.49f, 1.49f}).Distinct().OrderBy(x => x).ToArray();
-            for (int i = 1; i < breaks.Length; i++)
-            {
-                float a = breaks[i - 1], b = breaks[i];
-                skin.Face(Vector3.back, new Vector3(a, ShelfTop - .005f, Cabin), new Vector3(a, Roof(a), Cabin),
-                    new Vector3(b, Roof(b), Cabin), new Vector3(b, ShelfTop - .005f, Cabin));
-            }
+            var left = Profile(-1);
+            var right = Profile(1);
+            skin.Face(Vector3.back, left.ledge, left.roof, right.roof, right.ledge);
         }
 
         static void MakeDeck(Surface skin)
@@ -187,18 +189,26 @@ namespace Japensou.NuclearOption.Assets
             Vector2 FloorPaint(Vector3 p) => AtlasPixel(
                 Mathf.Lerp(7f, 175f, Mathf.InverseLerp(-WellHalfWidth, WellHalfWidth, p.x)),
                 Mathf.Lerp(1016f, 753f, Mathf.InverseLerp(Rear, ShelfEnd, p.z)));
-            Quad(skin, Vector3.up, -1.499f, 1.499f, ShelfTop, ShelfEnd, Cabin + .007f, ShelfPaint);
+            Quad(skin, Vector3.up, -Shoulder, Shoulder, ShelfTop, ShelfEnd, Cabin, ShelfPaint);
             skin.Face(Vector3.up, FloorPaint, new Vector3(-WellHalfWidth, Floor(Rear), Rear), new Vector3(WellHalfWidth, Floor(Rear), Rear),
                 new Vector3(WellHalfWidth, Floor(ShelfEnd), ShelfEnd), new Vector3(-WellHalfWidth, Floor(ShelfEnd), ShelfEnd));
-            skin.Face(Vector3.back, new Vector3(-WellHalfWidth, Floor(ShelfEnd), ShelfEnd), new Vector3(-1.499f, ShelfTop, ShelfEnd),
-                new Vector3(1.499f, ShelfTop, ShelfEnd), new Vector3(WellHalfWidth, Floor(ShelfEnd), ShelfEnd));
+            // The ledge spans both rails. Only the section below the rails tapers into the well.
+            Vector3 End(float x, float y) => new Vector3(x, y, ShelfEnd);
+            Vector2 EndPaint(Vector3 p) => AtlasPixel(
+                Mathf.Lerp(338f, 507f, Mathf.InverseLerp(-Shoulder, Shoulder, p.x)),
+                Mathf.Lerp(1009f, 958f, Mathf.InverseLerp(Floor(ShelfEnd), ShelfTop, p.y)));
+            skin.Face(Vector3.back, EndPaint,
+                End(-Shoulder, ShelfTop), End(-Shoulder, RailBase), End(-RailInner, RailBase),
+                End(RailInner, RailBase), End(Shoulder, RailBase), End(Shoulder, ShelfTop));
+            skin.Face(Vector3.back, EndPaint, End(-RailInner, RailBase), End(-WellHalfWidth, Floor(ShelfEnd)),
+                End(WellHalfWidth, Floor(ShelfEnd)), End(RailInner, RailBase));
             skin.Face(Vector3.back, new Vector3(-WellHalfWidth, Floor(Rear) - .02f, Rear), new Vector3(WellHalfWidth, Floor(Rear) - .02f, Rear),
                 new Vector3(WellHalfWidth, Floor(Rear), Rear), new Vector3(-WellHalfWidth, Floor(Rear), Rear));
             foreach (int side in new[]{-1, 1})
             {
-                float x = side * 1.499f;
-                skin.Face(Vector3.right * side, new Vector3(x, RailBase - .016f, ShelfEnd), new Vector3(x, ShelfTop, ShelfEnd),
-                    new Vector3(x, ShelfTop, Cabin), new Vector3(x, RailBase - .016f, Cabin));
+                float x = side * Shoulder;
+                skin.Face(Vector3.right * side, new Vector3(x, RailBase, ShelfEnd), new Vector3(x, ShelfTop, ShelfEnd),
+                    new Vector3(x, ShelfTop, Cabin), new Vector3(x, RailBase, Cabin));
                 StowageCabinet(skin, side);
                 Rail(skin, side);
                 AccessCover(skin, side * .48f, -.27f, ShelfTop, .33f, .40f, .013f, new Rect(662, 363, 58, 58));
@@ -229,7 +239,7 @@ namespace Japensou.NuclearOption.Assets
         static void Rail(Surface skin, int side)
         {
             Vector3 P(float x, float y, float z) => new Vector3(side * x, y, z);
-            float shoulder = side * 1.50f, inner = side * .97f;
+            float shoulder = side * Shoulder, inner = side * RailInner;
             Vector2 GuidePaint(Vector3 p)
             {
                 float across = Mathf.InverseLerp(.97f, 1.50f, Mathf.Abs(p.x));
@@ -239,8 +249,8 @@ namespace Japensou.NuclearOption.Assets
                     : AtlasPixel(Mathf.Lerp(228f, 473f, along), Mathf.Lerp(702f, 727f, across));
             }
             Quad(skin, Vector3.up, Mathf.Min(shoulder, inner), Mathf.Max(shoulder, inner), RailBase, Rear, ShelfEnd, GuidePaint);
-            skin.Face(Vector3.up, P(WellHalfWidth, Floor(Rear), Rear), P(.97f, RailBase, Rear),
-                P(.97f, RailBase, ShelfEnd), P(WellHalfWidth, Floor(ShelfEnd), ShelfEnd));
+            skin.Face(Vector3.up, P(WellHalfWidth, Floor(Rear), Rear), P(RailInner, RailBase, Rear),
+                P(RailInner, RailBase, ShelfEnd), P(WellHalfWidth, Floor(ShelfEnd), ShelfEnd));
             skin.Face(Vector3.back, P(WellHalfWidth, Floor(Rear), Rear), P(.97f, RailBase, Rear),
                 P(.97f, -.119f, Rear));
             // The lower mudguard panel and both lamp lenses are part of the
