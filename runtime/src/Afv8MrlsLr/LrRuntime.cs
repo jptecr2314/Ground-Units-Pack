@@ -49,9 +49,23 @@ namespace Japensou.NuclearOption.MrlsLr {
    var w=a.pitch.gameObject.AddComponent<LrLauncher>();w.assembly=a;w.structuralPart=part;w.info=info;w.missile=rocket;w.ammo=24;var bounds=Bounds(preview);if(bounds.size.x>.36f||bounds.size.y>.36f||bounds.size.z>3.94f)throw new InvalidOperationException("Native rocket exceeds LR cell");w.visualCenter=bounds.center;float door=a.hatches[0].localPosition.z,origin=a.launchPoints[0].localPosition.z;w.centerOffset=door-2f-origin;w.guideTravel=door+bounds.extents.z+.12f-(origin+w.centerOffset)+1.2f;Set(w,"fireInterval",1.2f);Set(w,"reloadTime",45f);Set(w,"ejectionVelocity",new Vector3(0,0,20));Set(w,"launchTransforms",a.launchPoints);Set(w,"maxAmmo",24);var station=JsonUtility.FromJson<WeaponStation>("{}");station.Weapons=new List<Weapon>{w};station.WeaponInfo=info;station.Ammo=station.FullAmmo=24;Set(turret,"weaponStations",new[]{station});Set(turret,"currentWeaponStation",station);
    var prefab=Instantiate(donor.unitPrefab,holder.transform,false);prefab.name=Key;var ground=prefab.GetComponent<GroundVehicle>();foreach(var t in prefab.GetComponentsInChildren<Turret>(true))DestroyImmediate(t.gameObject);var wheels=(GameObject[])AccessTools.Field(typeof(GroundVehicle),"wheels").GetValue(ground);if(wheels==null||wheels.Length!=4)throw new InvalidOperationException("Native wheels missing");foreach(var wheel in wheels)wheel.transform.SetParent(prefab.transform,true);var upfit=prefab.transform.Find("AFV8_APCUpfit");if(upfit)DestroyImmediate(upfit.gameObject);foreach(var setter in prefab.GetComponentsInChildren<SetGlobalParticles>(true)){var f=AccessTools.Field(typeof(SetGlobalParticles),"systems");f.SetValue(setter,((List<ParticleSystem>)f.GetValue(setter)).Where(p=>p).ToList());}prefab.GetComponent<MeshFilter>().sharedMesh=a.chassisMesh;prefab.GetComponent<MeshRenderer>().sharedMaterials=a.chassisMaterials;var module=Instantiate(mount.prefab,prefab.transform,false);foreach(var p in module.GetComponentsInChildren<UnitPart>(true))p.parentUnit=ground;foreach(var weapon in module.GetComponentsInChildren<Weapon>(true))weapon.attachedUnit=ground;foreach(var t in module.GetComponentsInChildren<Turret>(true))Set(t,"attachedUnit",ground);foreach(var col in module.GetComponentsInChildren<Collider>(true))col.gameObject.layer=prefab.layer;
    BuildWreck(ground,holder.transform);var def=Instantiate(donor);def.name=def.jsonKey=Key;def.unitName=ground.unitName="AFV8 MLRS(LR)";def.code="MLRS(LR)";def.description="24 native-size long-range artillery rockets. Native ballistic aim and INS to launch coordinates; no laser or datalink.";def.roleIdentity=rocket.roleIdentity;def.vehicleType=source.vehicleType;def.unitPrefab=prefab;ground.definition=def;prefab.GetComponent<NetworkIdentity>().PrefabHash=0x6A086025;Add(e,def);e.vehicles.Add(def);prefab.SetActive(true);instance.Logger.LogInfo("MLRS_LR_REGISTERED native ballistic aim; 24 rockets; independent identity; cached bindings");return def;}
-  static Bounds Bounds(GameObject root){bool first=true;var b=new Bounds();foreach(var f in root.GetComponentsInChildren<MeshFilter>(true))foreach(var v in f.sharedMesh.vertices){var p=root.transform.InverseTransformPoint(f.transform.TransformPoint(v));if(first){b=new Bounds(p,Vector3.zero);first=false;}else b.Encapsulate(p);}return b;}
+  static Bounds Bounds(GameObject root){
+   bool first=true;var b=new Bounds();
+   // Cold Front strips CPU vertices. Transform the eight local bounds corners instead.
+   foreach(var f in root.GetComponentsInChildren<MeshFilter>(true)){
+    if(!f.sharedMesh)continue;
+    var box=f.sharedMesh.bounds;
+    var local=root.transform.worldToLocalMatrix*f.transform.localToWorldMatrix;
+    for(int i=0;i<8;i++){
+     var p=local.MultiplyPoint3x4(new Vector3((i&1)==0?box.min.x:box.max.x,(i&2)==0?box.min.y:box.max.y,(i&4)==0?box.min.z:box.max.z));
+     if(first){b=new Bounds(p,Vector3.zero);first=false;}else b.Encapsulate(p);
+    }
+   }
+   if(first)throw new InvalidOperationException("Missing LR preview mesh");
+   return b;
+  }
   static void BuildWreck(GroundVehicle ground,Transform holder){
-   var field=AccessTools.Field(typeof(Unit),"wreckage");if(field==null)field=AccessTools.Field(typeof(GroundVehicle),"wreckage");
+   var field=AccessTools.Field(typeof(GroundVehicle),"wreckage");
    var source=(GameObject)field.GetValue(ground);if(!source)throw new InvalidOperationException("Native wreck missing");
    var wreck=Instantiate(source,holder,false);wreck.name="AFV8 MLRS LR wreck";
    foreach(var r in wreck.GetComponentsInChildren<Renderer>(true).Where(r=>!(r is ParticleSystemRenderer)))DestroyImmediate(r);

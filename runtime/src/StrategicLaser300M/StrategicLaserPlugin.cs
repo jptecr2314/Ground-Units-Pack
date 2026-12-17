@@ -101,9 +101,6 @@ namespace Japensou.NuclearOption.StrategicLaser300M
     public static class StrategicWeatherRange
     {
         public const float MaxSupportedRangeMetres = 120000f;
-        static readonly FieldInfo LevelCloudLayer = AccessTools.Field(typeof(LevelInfo), "cloudLayer");
-        static readonly FieldInfo WeatherSets = AccessTools.Field(typeof(CloudLayer), "weatherSets");
-
         // Verified native presets: clear=0, scattered=.25, moderate=.75,
         // overcast=.9, thunderstorm=1 with lightning. These thresholds separate
         // those actual presets; they do not estimate rain/fog or laser physics.
@@ -124,15 +121,11 @@ namespace Japensou.NuclearOption.StrategicLaser300M
         }
         public static StrategicWeatherSample ReadNative()
         {
-            // CloudLayer.UpdateWeatherSets uses this exact lookup from the
-            // replicated LevelInfo.conditions value. Reading the preset array
-            // avoids camera-dependent GetCloudOcclusion and stale renderer state.
+            // Same preset table and index as CloudLayer.UpdateWeatherSets in 0.35.
             var level = LevelInfo.i;
-            if (!level || LevelCloudLayer == null || WeatherSets == null || float.IsNaN(level.conditions) || float.IsInfinity(level.conditions))
+            if (!level || !level.volumetricCloudSettings || float.IsNaN(level.conditions) || float.IsInfinity(level.conditions))
                 return default(StrategicWeatherSample);
-            var layer = LevelCloudLayer.GetValue(level) as CloudLayer;
-            if (!layer) return default(StrategicWeatherSample);
-            var sets = WeatherSets.GetValue(layer) as WeatherSet[];
+            var sets = level.volumetricCloudSettings.weatherSets;
             if (sets == null || sets.Length == 0) return default(StrategicWeatherSample);
             int index = Mathf.Clamp(Mathf.FloorToInt(level.conditions * sets.Length), 0, sets.Length - 1);
             var set = sets[index];
@@ -563,29 +556,10 @@ namespace Japensou.NuclearOption.StrategicLaser300M
         public void TakeDamage(float a, float b, float c, float d, float e, PersistentID source) { if (part) ((IDamageable)part).TakeDamage(a, b, c, d, e, source); }
         public void ApplyDamage(float a, float b, float c, float d) { if (part) ((IDamageable)part).ApplyDamage(a, b, c, d); }
         public void TakeShockwave(Vector3 a, float b, float c) { if (part) ((IDamageable)part).TakeShockwave(a, b, c); }
-        public void Detach(Vector3 a, Vector3 b) { if (part) ((IDamageable)part).Detach(a, b); }
+        public void Break(Vector3 a, Vector3 b) { if (part) ((IDamageable)part).Break(a, b); }
         public ArmorProperties GetArmorProperties() { return part ? ((IDamageable)part).GetArmorProperties() : default(ArmorProperties); }
         public Unit GetUnit() { return part ? ((IDamageable)part).GetUnit() : null; }
         public float GetMass() { return part ? ((IDamageable)part).GetMass() : 0; }
         public Transform GetTransform() { return part ? ((IDamageable)part).GetTransform() : transform; }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

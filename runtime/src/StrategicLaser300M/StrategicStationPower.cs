@@ -9,7 +9,7 @@ namespace Japensou.NuclearOption.StrategicLaser300M {
   public event Action OnEngineDisable {add{} remove{}} public event Action OnEngineDamage {add{} remove{}}
   public float GetThrust()=>0;public float GetMaxThrust()=>0;
   public float GetRPM()=>controller&&controller.owner&&!controller.owner.disabled&&controller.FireState!=StrategicPulseState.Firing?1:0;
-  public float GetRPMRatio()=>GetRPM();public void SetInteriorSounds(bool interior){}
+  public float GetRPMRatio()=>GetRPM();public void SetCockpitSounds(bool interior){}
   static FieldInfo F(string name)=>AccessTools.Field(typeof(PowerSupply),name);
   public static void Install(Harmony h){h.Patch(AccessTools.Method(typeof(PowerSupply),"Awake"),prefix:new HarmonyMethod(typeof(StrategicStationPower),nameof(NativeAwake)));h.Patch(AccessTools.Method(typeof(Unit),"GetPowerSupply"),prefix:new HarmonyMethod(typeof(StrategicStationPower),nameof(BuildingSupply)));h.Patch(AccessTools.Method(typeof(Laser),"FixedUpdate"),prefix:new HarmonyMethod(typeof(StrategicStationPower),nameof(NativeLaserPhase)));}
   public static bool NativeAwake(PowerSupply __instance)=>!__instance.GetComponent<StrategicStationPower>();

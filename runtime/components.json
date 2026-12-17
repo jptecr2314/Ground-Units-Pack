@@ -1,8 +1,8 @@
 [
   {
     "name": "Afv8Dual30",
-    "releaseSha256": "0e747f3e35337cb0ebd0c0585a8c66a9a29d17665e75be8227e08e47bbcfafad",
-    "status": "normalized-match",
+    "releaseSha256": "2e3d72cb6f07f30b3439099b6fd3d960f28ed19b3d045496b3539fa2880538a1",
+    "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "Afv8Dual30",
     "sources": [
@@ -16,8 +16,8 @@
   },
   {
     "name": "Afv8Glcm75",
-    "releaseSha256": "38ec1f055b3831e1bf1fa889c11ca82330a3641fcacd674ac15b3269d94b22e5",
-    "status": "normalized-match",
+    "releaseSha256": "52a508e8ff7919fbc3b6951f09085e4663202410db04b91cf7a2eee0020bb0f1",
+    "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "Afv8Glcm75",
     "sources": [
@@ -37,8 +37,8 @@
   },
   {
     "name": "Afv8Gmc",
-    "releaseSha256": "bf591aed10c2363644f60529c14e4331d06e73752ce0cee2e4a7c9e090fd09e3",
-    "status": "normalized-match",
+    "releaseSha256": "0275e2a7e733d784d7c10791909c4a492166546b5b2d5461860ee279db3139bd",
+    "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "Afv8Gmc",
     "sources": [
@@ -52,8 +52,8 @@
   },
   {
     "name": "Afv8Mrls",
-    "releaseSha256": "0ce3720f09bb4c6606c6d995b737c76019a614d16bb9ecb5f2d754d19082dede",
-    "status": "normalized-match",
+    "releaseSha256": "793862b30a93664ea8fccb730b311c7a49745b77bfd686207bd8203aa1658464",
+    "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "Afv8Mrls",
     "sources": [
@@ -74,8 +74,8 @@
   },
   {
     "name": "Afv8MrlsLr",
-    "releaseSha256": "ac964ee394e3ac396776891ae3e8c0d2260e93cce32b5473c0bc177bcea492df",
-    "status": "normalized-match",
+    "releaseSha256": "6099498214074e413635bac91decce375907f34817571effdb4db2c0e9851d25",
+    "status": "compiled-from-source",
     "flags": [
       "/define:MLRS_LR"
     ],
@@ -91,8 +91,8 @@
   },
   {
     "name": "Afv8NativeChassis",
-    "releaseSha256": "d9a6ac89fcebf12319aa28ca0105ebb65a6b23edd7cedf2aebb78a9462fa090a",
-    "status": "normalized-match",
+    "releaseSha256": "becd4508fb0d6e3cc08f7d64070168ec0a7ee8b476d9853827cda7f5571a5067",
+    "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "Afv8NativeChassis",
     "sources": [
@@ -106,8 +106,8 @@
   },
   {
     "name": "Afv8Nl98",
-    "releaseSha256": "38541f6716aac747861038a012792aabe991047d29decdd37d4be893562ec392",
-    "status": "normalized-match",
+    "releaseSha256": "a2ebc55dc6c99acd6fe5a8a7874ff8b389755aebd0340538e08e8a7c26e5b547",
+    "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "Afv8Nl98",
     "sources": [
@@ -123,9 +123,11 @@
   },
   {
     "name": "Afv8Pack",
-    "releaseSha256": "af2435e8b6c5f44bc9bf38a7d7f798107f1cf830b2011dc3592246bbe5332520",
-    "status": "normalized-match",
-    "flags": ["/deterministic+"],
+    "releaseSha256": "75c186f45517468efc933ae5240067ff1891288d1bf39669cee0dd114f36505c",
+    "status": "compiled-from-source",
+    "flags": [
+      "/deterministic+"
+    ],
     "compiledAs": "Afv8Pack",
     "sources": [
       "tools/afv8-pack/PackPlugin.cs",
@@ -137,8 +139,8 @@
   },
   {
     "name": "Afv8Spg127",
-    "releaseSha256": "fda60e641627cd9572a6d4e556f3361bc3be950c0d943991b1e1c75a0729e868",
-    "status": "normalized-match",
+    "releaseSha256": "db6783df06cccc75f7a14cfb0f0d0cd9bf8df28757bb9bb165793164adc59358",
+    "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "Afv8Spg127",
     "sources": [
@@ -154,8 +156,8 @@
   },
   {
     "name": "AnvilTwin57",
-    "releaseSha256": "f965a33bd87236fbbcc0d5815bceb0baa2f482cabbda332e187d02b22870ffc0",
-    "status": "normalized-match",
+    "releaseSha256": "ccbad26f5ef36e6b3896c9459d48837f17dc2cca50ee3cd11736ddbda2a4ee1e",
+    "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "AnvilTwin57",
     "sources": [
@@ -172,8 +174,8 @@
   },
   {
     "name": "GroundUnitsNativeMeshFinishes",
-    "releaseSha256": "a346bfbe638adf079c5954aa26730c0220704a7107437a8c578d837966bdcac3",
-    "status": "normalized-match",
+    "releaseSha256": "f32715b2db17e4edc53f30ae227109d08113ae8ce89ad5bb193ae67396d61ba2",
+    "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "GroundUnitsNativeMeshFinishes",
     "sources": [
@@ -189,8 +191,8 @@
   },
   {
     "name": "Lcv25Aa23",
-    "releaseSha256": "33a827af67515eb19fe79ac42447fa150e5495ffd5653c45e4e3373a4aef5f4c",
-    "status": "normalized-match",
+    "releaseSha256": "492e545d98e424acea85b57c0175ffb7a66a57e76765cbe56835fb953a65d8da",
+    "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "Lcv25Aa23",
     "sources": [
@@ -204,8 +206,8 @@
   },
   {
     "name": "Lcv25Radar",
-    "releaseSha256": "9eff608b01b7c376c87eab4b4c55c39844d1aaf9cf62a391d29cdb83228f8621",
-    "status": "normalized-match",
+    "releaseSha256": "0c9e1e82caf44fc825425a4411dc5e7802d714915cba4dec150a79df5cd92384",
+    "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "Lcv25Radar",
     "sources": [
@@ -217,8 +219,8 @@
   },
   {
     "name": "Lcv45Variants",
-    "releaseSha256": "e193f3168fff66b56e85acdab7a4ce7998221024d4c8a6bd381ef0a57c28f522",
-    "status": "normalized-match",
+    "releaseSha256": "c85f2b2cefe4952c57f555e32471a0ae1d9a0321f2d1594eeeb77f5268a0abd4",
+    "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "Lcv45Variants",
     "sources": [
@@ -236,8 +238,8 @@
   },
   {
     "name": "Nl98NativeArt",
-    "releaseSha256": "80564c65dd221375fd65abee874137e229dfcc4aa1afa819f45b1c8ee2b208e3",
-    "status": "normalized-match",
+    "releaseSha256": "b9a7657875878482907887918d4defccd03f5eb38de84162be6e12ebb9729b5c",
+    "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "Nl98NativeArt",
     "sources": [
@@ -252,8 +254,8 @@
   },
   {
     "name": "Nl98Smoke",
-    "releaseSha256": "700004185ad48cb14c0d9c3a9aaab57247a1a54db39defc385de237782728ece",
-    "status": "normalized-match",
+    "releaseSha256": "8aed9cf7450675d41edde2761101054bd48f1f33ed172ee8a0cf6042e54953d8",
+    "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "Nl98Smoke-012",
     "sources": [
@@ -265,8 +267,8 @@
   },
   {
     "name": "Rgm98",
-    "releaseSha256": "de39304fb42c600f126a60137095999bd772744e8481ec30ecd78d5ba6800e91",
-    "status": "normalized-match",
+    "releaseSha256": "54982863e3b78086221a1a17731ab3323867a8bfe3455d972db6d6a7c0486926",
+    "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "Rgm98",
     "sources": [
@@ -279,8 +281,8 @@
   },
   {
     "name": "SamCannonVariants",
-    "releaseSha256": "06df1eb03ee7198f74194046d64ba7148c638ca38205698fca89b39545ae829d",
-    "status": "normalized-match",
+    "releaseSha256": "c1bb930fdaf1bffadc93c04276487e848bd30e6a264f0432a55e6282a9c223f7",
+    "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "SamCannonVariants",
     "sources": [
@@ -297,8 +299,8 @@
   },
   {
     "name": "StrategicLaser300M",
-    "releaseSha256": "1ed2027b9cc376521600d96149a51f846796e705a5ce88797e8fa36b4ef23a05",
-    "status": "normalized-match",
+    "releaseSha256": "70838494b9243a8ce9069cb1152cab52eb0047d61d6e6fc28221428931c220d3",
+    "status": "compiled-from-source",
     "flags": [
       "/deterministic+"
     ],
@@ -340,8 +342,8 @@
   },
   {
     "name": "GroundUnits",
-    "releaseSha256": "859f9d5cf1dff642f2b2052ca3a8ce12a2b1432c521a957d09caa3c7886255d7",
-    "status": "normalized-match",
+    "releaseSha256": "e739f52d56629666785ecfb11d3cdf5642644c3218c8cd0a5b2af10eec53df92",
+    "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "GroundUnits",
     "sources": [
@@ -355,9 +357,40 @@
     ]
   },
   {
+    "name": "Type12RetroKit",
+    "releaseSha256": "866b16d8875e4618c595354ae0e60df8d6e30244dc0119d956b072f25d75524a",
+    "status": "shared-runtime",
+    "flags": [],
+    "compiledAs": "Type12RetroKit",
+    "sources": [
+      "src/Type12RetroKit/Type12RetroKitPlugin.cs",
+      "src/Type12RetroKit/OptionalTypeCache.cs",
+      "src/Type12RetroKit/RetroLandingController.cs",
+      "src/Type12RetroKit/RetroGuidancePolicy.cs",
+      "src/Type12RetroKit/RetroKitSizing.cs",
+      "src/Type12RetroKit/RetroIgnitionPolicy.cs",
+      "src/Type12RetroKit/RetroTouchdownPolicy.cs",
+      "src/Type12RetroKit/RetroKitRelease.cs",
+      "src/Type12RetroKit/RetroKitVisual.cs",
+      "src/Type12RetroKit/RetroKitModel.cs",
+      "src/Type12RetroKit/RetroDescentLaw.cs",
+      "src/Type12RetroKit/RetroKitEffects.cs",
+      "src/Type12RetroKit/RetroEffectEnvelope.cs",
+      "src/Type12RetroKit/RetroKitAudio.cs",
+      "src/Type12RetroKit/MountedCargo.cs"
+    ],
+    "resources": [
+      "Type12RetroKit.model.mesh",
+      "Type12RetroKit.atlas.albedo.png",
+      "Type12RetroKit.atlas.normal.png"
+    ],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
     "name": "GroundUnitsCargoProfiles",
-    "releaseSha256": "06c12b01193eaf9819a51aa27f684716d439ebb747deeec6bc3e9e5295fb4b5a",
-    "status": "normalized-match",
+    "releaseSha256": "6ddb518858a8a0c84a82a7762b7c51430359e96ac398acb1039db268bd2aa0d4",
+    "status": "compiled-from-source",
     "flags": [
       "/deterministic+"
     ],
@@ -388,36 +421,8 @@
       "GroundUnits.CargoProfiles.jp_linebreaker_sam_t.png"
     ],
     "notes": [],
-    "componentReferences": null
-  },
-  {
-    "name": "Type12RetroKit",
-    "releaseSha256": "faaeaf960943da731dd7c55a688729d6035e85b65cc92f346f27db6730e1f6d1",
-    "status": "normalized-match",
-    "flags": [],
-    "compiledAs": "Type12RetroKit",
-    "sources": [
-      "src/Type12RetroKit/Type12RetroKitPlugin.cs",
-      "src/Type12RetroKit/OptionalTypeCache.cs",
-      "src/Type12RetroKit/RetroLandingController.cs",
-      "src/Type12RetroKit/RetroGuidancePolicy.cs",
-      "src/Type12RetroKit/RetroKitSizing.cs",
-      "src/Type12RetroKit/RetroIgnitionPolicy.cs",
-      "src/Type12RetroKit/RetroTouchdownPolicy.cs",
-      "src/Type12RetroKit/RetroKitRelease.cs",
-      "src/Type12RetroKit/RetroKitVisual.cs",
-      "src/Type12RetroKit/RetroKitModel.cs",
-      "src/Type12RetroKit/RetroDescentLaw.cs",
-      "src/Type12RetroKit/RetroKitEffects.cs",
-      "src/Type12RetroKit/RetroEffectEnvelope.cs",
-      "src/Type12RetroKit/RetroKitAudio.cs"
-    ],
-    "resources": [
-      "Type12RetroKit.model.mesh",
-      "Type12RetroKit.atlas.albedo.png",
-      "Type12RetroKit.atlas.normal.png"
-    ],
-    "notes": [],
-    "componentReferences": null
+    "componentReferences": [
+      "Type12RetroKit"
+    ]
   }
 ]

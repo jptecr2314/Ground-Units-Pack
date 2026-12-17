@@ -36,7 +36,7 @@ namespace Japensou.NuclearOption.Spg127 {
   // list. The native solver owns closest-approach detection and aimCorrection.
   public sealed class Spg127ShotObservation:MonoBehaviour {
    Missile missile;AimSolver solver;Unit target;BulletSim.Bullet record;
-   public void Bind(Missile projectile,AimSolver aim,Unit unit){missile=projectile;solver=aim;target=unit;var randomState=UnityEngine.Random.state;record=new BulletSim.Bullet(projectile.rb.velocity,null,0,false,false,null){position=projectile.GlobalPosition()};UnityEngine.Random.state=randomState;solver.SetObservedBullet(record);UpdateRecord(false);}
+   public void Bind(Missile projectile,AimSolver aim,Unit unit){missile=projectile;solver=aim;target=unit;var randomState=UnityEngine.Random.state;record=new BulletSim.Bullet(projectile.rb.velocity,null,0,false,false,null,default(PersistentID)){position=projectile.GlobalPosition()};UnityEngine.Random.state=randomState;solver.SetObservedBullet(record);UpdateRecord(false);}
    void UpdateRecord(bool done){if(record==null||!missile)return;record.position=missile.GlobalPosition();record.velocity=missile.rb.velocity;record.active=!done&&!missile.disabled;record.impacted=done;}
    void FixedUpdate(){if(!missile||!target||target.disabled){Cancel();return;}UpdateRecord(missile.disabled);if(!ReferenceEquals(Observed.GetValue(solver),record))enabled=false;}
    public void Complete(){UpdateRecord(true);enabled=false;}

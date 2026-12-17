@@ -50,7 +50,7 @@ namespace Japensou.NuclearOption.Afv8Pack {
     // Select the native lateral bypass branch even for a parked light vehicle.
     radius=Mathf.Clamp(radius,8.1f,12);
     var tr=parked.transform;
-    var entry=new Obstacle(tr,radius,Mathf.Max(parked.obstacleTop,3f));
+    var entry=new Obstacle(tr,radius,Mathf.Max(parked.obstacleTop,3f),0,parked);
     if(seen.TryGetValue(tr,out int index)){
      if(obstacles[index].Radius<radius)obstacles[index]=entry;
     }else{

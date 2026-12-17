@@ -34,6 +34,53 @@ namespace Japensou.NuclearOption.GroundUnits
                 postfix: new HarmonyMethod(typeof(CargoProfilesPlugin), nameof(CatalogLoaded)) { priority = Priority.Last });
             IbisCargoDelivery.Install(harmony, Config, this, ParachuteSystem);
             AircraftRetroExit.Install(harmony);
+            harmony.Patch(AccessTools.Method(typeof(CargoDeploymentSystem), "Initialize"),
+                postfix: new HarmonyMethod(typeof(CargoProfilesPlugin), nameof(BalanceHeavyChutes)));
+            harmony.Patch(AccessTools.Method(typeof(CarriedUnit), "Initialize"),
+                postfix: new HarmonyMethod(typeof(CargoProfilesPlugin), nameof(ApplyTransportPose)));
+        }
+
+        private static readonly AccessTools.FieldRef<Parachute, float> CanopyMass =
+            AccessTools.FieldRefAccess<Parachute, float>("canopyMass");
+        private static readonly AccessTools.FieldRef<Parachute, float> LineSpring =
+            AccessTools.FieldRefAccess<Parachute, float>("lineSpring");
+
+        // Native drag scales with cargo mass but canopy inertia does not. Preserve
+        // the light rig's response on heavy loads without changing the shared asset.
+        private static void BalanceHeavyChutes(CargoDeploymentSystem __instance, Unit __0)
+        {
+            if (__0 is not GroundVehicle vehicle || !vehicle.definition ||
+                vehicle.definition.mass <= 10000f ||
+                !CargoProfiles.VehicleIds.Contains(vehicle.definition.jsonKey, StringComparer.OrdinalIgnoreCase)) return;
+            var chutes = Parachutes(__instance);
+            if (chutes == null || chutes.Count != 6) return;
+            float scale = vehicle.definition.mass / 10000f;
+            foreach (var chute in chutes)
+            {
+                if (!chute) continue;
+                CanopyMass(chute) *= scale;
+                LineSpring(chute) *= scale;
+            }
+        }
+
+        // UnitCargo flattens the prefab into individual renderers, losing the arm hinges.
+        // Copy the folded local transforms only to the carried visual, never the live vehicle.
+        private static void ApplyTransportPose(CarriedUnit __instance, UnitDefinition __0)
+        {
+            if (!__0 || (__0.jsonKey != "JP_AFV8_NL98" && __0.jsonKey != "jp_afv8_rgm98")) return;
+            if (!Encyclopedia.WeaponLookup.TryGetValue(CargoPrefix + __0.jsonKey.ToLowerInvariant(), out var mount) ||
+                !mount || !mount.prefab) return;
+
+            var poses = mount.prefab.GetComponentsInChildren<MeshFilter>(true)
+                .GroupBy(m => (m.name, m.sharedMesh))
+                .ToDictionary(g => g.Key, g => new Queue<MeshFilter>(g));
+            foreach (var mesh in __instance.GetComponentsInChildren<MeshFilter>(true))
+            {
+                if (mesh.transform.parent != __instance.transform ||
+                    !poses.TryGetValue((mesh.name, mesh.sharedMesh), out var matches) || matches.Count == 0) continue;
+                var source = matches.Dequeue().transform;
+                mesh.transform.SetLocalPositionAndRotation(source.localPosition, source.localRotation);
+            }
         }
 
         private static void CatalogLoaded(Encyclopedia __0)
@@ -65,17 +112,14 @@ namespace Japensou.NuclearOption.GroundUnits
                 yield break;
             }
 
-            var donor = Encyclopedia.WeaponLookup.Values
-                .Where(mount => mount && mount.Cargo && mount.ammo == 1 && mount.info && mount.prefab)
-                .OrderBy(mount => mount.jsonKey, StringComparer.Ordinal)
-                .Select(mount => new { mount, cargo = mount.prefab.GetComponentsInChildren<MountedCargo>(true) })
-                .FirstOrDefault(entry => entry.cargo.Length == 1 && entry.cargo[0].cargo == baseVehicle);
-            if (donor == null)
+            // 0.35 uses a multi-unit bay. Clone only its metadata for individual rails.
+            var donor = catalog.weaponMounts.FirstOrDefault(m => m && m.info &&
+                (m.name == "UnitCargo" || (m.prefab && m.prefab.GetComponentInChildren<UnitCargo>(true))));
+            if (!donor)
             {
-                Logger.LogWarning("The native single-unit APC cargo mounting was not registered.");
+                Logger.LogWarning("Native UnitCargo template unavailable.");
                 yield break;
             }
-
             var normalMounts = new List<WeaponMount>();
             foreach (string key in CargoProfiles.VehicleIds.OrderBy(id => id, StringComparer.OrdinalIgnoreCase))
             {
@@ -100,7 +144,7 @@ namespace Japensou.NuclearOption.GroundUnits
 
                 try
                 {
-                    var mount = BuildCargo(donor.mount, donor.cargo[0], definition, mountKey);
+                    var mount = BuildCargo(donor, definition, mountKey);
                     var lookup = catalog.IndexLookup;
                     ((INetworkDefinition)mount).LookupIndex = lookup.Count;
                     lookup.Add(mount);
@@ -183,7 +227,7 @@ namespace Japensou.NuclearOption.GroundUnits
                 Parachutes(deployment)?.Any(chute => chute) == true;
         }
 
-        private WeaponMount BuildCargo(WeaponMount donor, MountedCargo donorCargo, VehicleDefinition vehicle, string key)
+        private WeaponMount BuildCargo(WeaponMount donor, VehicleDefinition vehicle, string key)
         {
             if (!templates)
             {
@@ -216,11 +260,13 @@ namespace Japensou.NuclearOption.GroundUnits
                 info.costPerRound = vehicle.value;
 
                 var cargo = visual.AddComponent<MountedCargo>();
-                JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(donorCargo), cargo);
+
                 cargo.cargo = vehicle;
                 cargo.info = info;
 
                 mount = Instantiate(donor);
+                mount.ammo = 1;
+                mount.Cargo = true;
                 mount.name = mount.jsonKey = key;
                 mount.mountName = info.weaponName;
                 mount.prefab = visual;

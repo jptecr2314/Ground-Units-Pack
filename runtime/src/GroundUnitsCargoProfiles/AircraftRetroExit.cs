@@ -64,14 +64,14 @@ namespace Japensou.NuclearOption.GroundUnits
             bool frontIsLcv = AircraftCargoStations.IsShortBayCargo(frontCargo.cargo);
             foreach (var station in aircraft.weaponStations)
                 foreach (var weapon in station.Weapons)
-                    if (weapon is MountedCargo rearCargo && rearCargo && rearCargo.gameObject.activeInHierarchy &&
-                        IsAt(rearCargo, rearBay) &&
-                        (frontIsLcv || AircraftCargoStations.IsShortBayCargo(rearCargo.cargo)))
+                    if (weapon && weapon.gameObject.activeInHierarchy && IsAt(weapon, rearBay) &&
+                        ((weapon is UnitCargo bay && bay.GetAmmoLoaded() > 0) ||
+                         (weapon is MountedCargo rearCargo && (frontIsLcv || AircraftCargoStations.IsShortBayCargo(rearCargo.cargo)))))
                         return true;
             return false;
         }
 
-        private static bool IsAt(MountedCargo cargo, string bay)
+        private static bool IsAt(Weapon cargo, string bay)
         {
             var anchor = CargoHardpoint(cargo)?.transform;
             return anchor && anchor.name == bay;

@@ -74,7 +74,7 @@ namespace Japensou.NuclearOption.Mrls {
   static void Add(Encyclopedia e,UnitDefinition d){Encyclopedia.Lookup.Add(d.jsonKey,d);((INetworkDefinition)d).LookupIndex=e.IndexLookup.Count;e.IndexLookup.Add(d);}
   static void Set(object obj,string field,object value){AccessTools.Field(obj.GetType(),field).SetValue(obj,value);}
   static void BuildWreck(GroundVehicle ground,Transform holder){
-   var field=AccessTools.Field(typeof(Unit),"wreckage");if(field==null)field=AccessTools.Field(typeof(GroundVehicle),"wreckage");
+   var field=AccessTools.Field(typeof(GroundVehicle),"wreckage");
    var source=(GameObject)field.GetValue(ground);if(!source)throw new InvalidOperationException("Native wreck missing");
    var wreck=Instantiate(source,holder,false);wreck.name="AFV8 MRLS wreck";
    foreach(var r in wreck.GetComponentsInChildren<Renderer>(true).Where(r=>!(r is ParticleSystemRenderer)))DestroyImmediate(r);

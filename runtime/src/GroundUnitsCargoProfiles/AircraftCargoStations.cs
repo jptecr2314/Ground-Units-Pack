@@ -42,6 +42,9 @@ namespace Japensou.NuclearOption.GroundUnits
                 candidate.hardpoints[0].transform.name == anchor &&
                 candidate.hardpoints[0].bayDoors.Any(door => door is CargoRamp));
             if (set == null) return;
+            // 0.35 already lists the vehicle in Manage Cargo; keep only the explicit retro option here.
+            if (set.weaponOptions.Any(o => o && o.prefab && o.prefab.GetComponentInChildren<UnitCargo>(true)) &&
+                !mounts.Any(m => m && m.jsonKey.StartsWith("JP_RDK_", StringComparison.Ordinal))) return;
             foreach (var mount in mounts)
             {
                 if (!mount || !mount.Cargo || !mount.prefab || !mount.info || mount.info.sling ||

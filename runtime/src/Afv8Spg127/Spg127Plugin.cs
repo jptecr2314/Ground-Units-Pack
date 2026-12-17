@@ -73,7 +73,7 @@ namespace Japensou.NuclearOption.Spg127 {
   }
   public static IEnumerable<CodeInstruction> Transpile(IEnumerable<CodeInstruction> source){
    var native=AccessTools.Method(typeof(TargetCalc),"GetAngleOnAxis");var codes=new List<CodeInstruction>(source);int count=0;foreach(var c in codes)if(c.Calls(native))count++;
-   if(count!=2)throw new InvalidOperationException("SPG127 precise angles: expected two native axis-angle calls, found "+count);
+   if(count!=4)throw new InvalidOperationException("SPG127 precise angles: expected four native axis-angle calls, found "+count);
    foreach(var c in codes){if(!c.Calls(native)){yield return c;continue;}var load=new CodeInstruction(OpCodes.Ldarg_0);load.labels.AddRange(c.labels);load.blocks.AddRange(c.blocks);yield return load;yield return new CodeInstruction(OpCodes.Call,AccessTools.Method(typeof(Spg127PreciseAngles),nameof(Angle)));}
   }
  }
@@ -117,11 +117,10 @@ namespace Japensou.NuclearOption.Spg127 {
   public void TakeDamage(float a,float b,float c,float d,float e,PersistentID source){if(part)((IDamageable)part).TakeDamage(a,b,c,d,e,source);}
   public void ApplyDamage(float a,float b,float c,float d){if(part)((IDamageable)part).ApplyDamage(a,b,c,d);}
   public void TakeShockwave(Vector3 a,float b,float c){if(part)((IDamageable)part).TakeShockwave(a,b,c);}
-  public void Detach(Vector3 a,Vector3 b){if(part)((IDamageable)part).Detach(a,b);}
+  public void Break(Vector3 a,Vector3 b){if(part)((IDamageable)part).Break(a,b);}
   public ArmorProperties GetArmorProperties(){return part?((IDamageable)part).GetArmorProperties():default(ArmorProperties);}
   public Unit GetUnit(){return part?((IDamageable)part).GetUnit():null;}
   public float GetMass(){return part?((IDamageable)part).GetMass():0;}
   public Transform GetTransform(){return part?((IDamageable)part).GetTransform():transform;}
  }
 }
-

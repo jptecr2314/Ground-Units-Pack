@@ -13,7 +13,7 @@ namespace Japensou.NuclearOption.Type12Retro
     public sealed class Type12RetroKitPlugin : BaseUnityPlugin
     {
         public const string Guid = "br.japensou.nuclearoption.type12retro";
-        public const string Version = "0.5.0";
+        public const string Version = "0.5.1";
         internal const string ProvidedCargoPrefix = "jp_ground_units_cargo_";
         private const string RetroPrefix = "JP_RDK_";
         private const string ParachuteLabel = " [Parachute]";
@@ -34,7 +34,7 @@ namespace Japensou.NuclearOption.Type12Retro
         internal static Type12RetroKitPlugin Instance;
         internal static readonly FieldInfo Chutes = AccessTools.Field(typeof(CargoDeploymentSystem), "listParachutes");
         internal static readonly FieldInfo Attached = AccessTools.Field(typeof(CargoDeploymentSystem), "attachedUnit");
-        internal static readonly MethodInfo Landed = AccessTools.Method(typeof(CargoDeploymentSystem), "CargoDeploymentSystem_OnUnitLanded");
+        internal static readonly MethodInfo Landed = AccessTools.Method(typeof(CargoDeploymentSystem), "LandSequence");
         private static GameObject templates;
         private readonly Dictionary<WeaponMount, WeaponMount> variants = new Dictionary<WeaponMount, WeaponMount>();
         private Harmony patches;
@@ -57,7 +57,7 @@ namespace Japensou.NuclearOption.Type12Retro
             patches = new Harmony(Guid);
             patches.Patch(AccessTools.Method(AccessTools.TypeByName("Blueprinter.PatchRunner"), "ApplyAllOps"),
                 postfix: new HarmonyMethod(typeof(Type12RetroKitPlugin), nameof(Loaded)));
-            patches.PatchAll(typeof(MountAttach)); patches.PatchAll(typeof(MountRemove));
+            patches.PatchAll(typeof(SingleRail)); patches.PatchAll(typeof(CargoHud)); patches.PatchAll(typeof(MountAttach)); patches.PatchAll(typeof(MountRemove));
             patches.PatchAll(typeof(MountMass)); patches.PatchAll(typeof(CargoActivate));
             patches.PatchAll(typeof(DeploymentInitialize));
             patches.PatchAll(typeof(CourierLoadout));
@@ -196,13 +196,13 @@ namespace Japensou.NuclearOption.Type12Retro
 
         private int UpgradeCourierLoadout(Loadout loadout)
         {
-            if (loadout?.weapons == null) return 0;
+            if (loadout?.mounts == null) return 0;
             int upgraded = 0;
-            for (int i = 0; i < loadout.weapons.Count; i++)
-                if (loadout.weapons[i] != null && CourierBaseCargo.Contains(loadout.weapons[i].jsonKey) &&
-                    variants.TryGetValue(loadout.weapons[i], out var retro))
+            for (int i = 0; i < loadout.mounts.Count; i++)
+                if (loadout.mounts[i].WeaponMount != null && CourierBaseCargo.Contains(loadout.mounts[i].WeaponMount.jsonKey) &&
+                    variants.TryGetValue(loadout.mounts[i].WeaponMount, out var retro))
                 {
-                    loadout.weapons[i] = retro;
+                    loadout.mounts[i] = new Loadout.Mount(retro,new CargoLoad());
                     upgraded++;
                 }
             return upgraded;
@@ -245,11 +245,11 @@ namespace Japensou.NuclearOption.Type12Retro
                 if (__instance.Selected == null) return;
                 for (int i = 0; i < __instance.Selected.Count; i++)
                 {
-                    var selected = __instance.Selected[i];
+                    if (!(__instance.Selected[i] is SavedWeaponMount selected)) continue;
                     if (!string.IsNullOrEmpty(selected.Key) && Encyclopedia.WeaponLookup.TryGetValue(selected.Key, out var source) &&
                         CourierBaseCargo.Contains(source.jsonKey) && Instance.variants.TryGetValue(source, out var retro))
                     {
-                        selected.Key = retro.jsonKey;
+                        selected = new SavedWeaponMount(retro.jsonKey);
                         __instance.Selected[i] = selected;
                     }
                 }
@@ -460,6 +460,42 @@ namespace Japensou.NuclearOption.Type12Retro
                 values[i] = courierItemFields[i].GetValue(item);
             values[5] = mass * 0.001f;
             courierMeasurementItem.SetValue(__result, courierItemConstructor.Invoke(values));
+        }
+
+        [HarmonyPatch(typeof(Hardpoint),nameof(Hardpoint.SpawnMount))]
+        static class SingleRail
+        {
+            static MountType Kind(Loadout.Mount m) =>
+                m.MountType==MountType.Cargo && m.WeaponMount && m.WeaponMount.prefab &&
+                m.WeaponMount.prefab.GetComponentInChildren<MountedCargo>(true) ? MountType.Weapon : m.MountType;
+            static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> code)
+            {
+                var field=AccessTools.Field(typeof(Loadout.Mount),"MountType");
+                foreach(var i in code) {
+                    if(i.LoadsField(field)) {
+                        i.opcode=System.Reflection.Emit.OpCodes.Call;
+                        i.operand=AccessTools.Method(typeof(SingleRail),nameof(Kind));
+                    }
+                    yield return i;
+                }
+            }
+        }
+
+        [HarmonyPatch(typeof(WeaponStation), "GetNextCargo")]
+        static class CargoHud
+        {
+            static bool Prefix(WeaponStation __instance, ref UnitCargo __result)
+            {
+                if (!__instance.Cargo || __instance.Weapons == null) return true;
+                foreach (var w in __instance.Weapons)
+                    if (w is MountedCargo) {
+                        __result = null;
+                        foreach (var entry in __instance.Weapons)
+                            if (entry is UnitCargo native && native.GetAmmoLoaded()>0 && native.IsAttached()) { __result=native; break; }
+                        return false;
+                    }
+                return true;
+            }
         }
 
         [HarmonyPatch(typeof(MountedCargo), "AttachToHardpoint")]

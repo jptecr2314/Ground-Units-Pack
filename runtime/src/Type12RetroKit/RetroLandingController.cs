@@ -33,6 +33,11 @@ namespace Japensou.NuclearOption.Type12Retro
             if (!Armed) sizing = profile;
         }
 
+        public static float NativeKitMass(UnitDefinition d) => RetroKitSizing.ForMass(d.mass,Type12RetroKitPlugin.IsType12(d)).KitMass;
+        public void ArmNative(GroundVehicle unit) {
+            SetSizing(RetroKitSizing.ForMass(unit.rb.mass,Type12RetroKitPlugin.IsType12(unit.definition)));
+            Arm(unit);
+        }
         public void Arm(GroundVehicle unit) { ArmUnit(unit); }
 
         public void ArmUnit(Unit unit)
@@ -49,7 +54,7 @@ namespace Japensou.NuclearOption.Type12Retro
             if (!Guided) heading = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
             if (heading.sqrMagnitude < 0.1f) heading = Vector3.forward;
             Vector3 groundNormal;bool water;
-            float launchHeight=RetroKitApi.Height(unit.startPosition.ToLocalPosition(),unit.definition.spawnOffset.y,
+            float launchHeight=RetroKitApi.Height(unit.transform.position,unit.definition.spawnOffset.y,
                 out groundNormal,out water);
             // The native spawn position is the predictor's release reference.
             // PushCargoOut may already have let the body fall before activation;
@@ -188,7 +193,7 @@ namespace Japensou.NuclearOption.Type12Retro
                         landingEventSent=true;
                         // Preserve the public callback: Native Logistics hooks
                         // it to deliver the operation's existing ground order.
-                        deployment.CargoDeploymentSystem_OnUnitLanded();
+                        Type12RetroKitPlugin.Landed.Invoke(deployment,null);
                     }
                     else Destroy(deployment.gameObject);
                 }

@@ -4,14 +4,26 @@ Jp.T Ground Units Pack provides a side-profile cargo icon and two single-vehicle
 
 ![Side profiles for the 16 vehicles](media/cargo-profiles.png)
 
+## Native cargo in Nuclear Option 0.35
+
+On the C-75 Mercator, choose **Unit Cargo** and open **Manage Cargo**. The game reads all 16 original vehicle definitions from the encyclopedia. It checks the remaining space, payload, mission permissions, vehicle depot and faction inventory. A mission with no stock can have an empty vehicle list. Assign vehicles to the faction in the mission editor or use a scenario with unrestricted supply.
+
+On the VL-49 Tarantula, use the native cargo selector for parachute delivery. The front and rear short bays also offer separate **[RK]** loads for the LCV-25 Radar and AA 23. Unload the rear bay first. The single-load retro rails are for offline play. The pack leaves the native bay, other vehicles and supply rules intact.
+
+Aircraft authors can use the same definitions with UnitCargo.TryAddUnit. Use the original case for Encyclopedia.Lookup and let CargoManagerUI check supply before loading. The Courier owns its cargo controls and delivery selection. The public mounts below are also available to aircraft using single-load rails.
+
+## Single-load integrations
+
 | Option | Mount key |
 | --- | --- |
 | `[Parachute]` | `jp_ground_units_cargo_<vehicle jsonKey in invariant lowercase>` |
 | `[RK]` | `JP_RDK_jp_ground_units_cargo_<vehicle jsonKey in invariant lowercase>` |
 
-For the RGM-98, look up `jp_ground_units_cargo_jp_afv8_rgm98` or `JP_RDK_jp_ground_units_cargo_jp_afv8_rgm98` in `Encyclopedia.WeaponLookup` after the catalogue loads. Each mount carries one vehicle, and `MountedCargo.cargo` points to its original vehicle definition. The pack includes the shared Type-12 Retro Landing Kit 0.5.0 runtime.
+For the RGM-98, look up `jp_ground_units_cargo_jp_afv8_rgm98` or `JP_RDK_jp_ground_units_cargo_jp_afv8_rgm98` in `Encyclopedia.WeaponLookup` after the catalogue loads. Each mount carries one vehicle, and `MountedCargo.cargo` points to its original vehicle definition. The pack includes the shared Type-12 Retro Landing Kit 0.5.1 runtime.
 
-## Aircraft integration in v0.1.3
+On 0.35, reference Type12RetroKit.dll for the single-load MountedCargo component. Native UnitCargo bays use a separate system. Test cargo offline. Multiplayer release is unsupported.
+
+## Aircraft integration in v0.1.3 (historical flight checks)
 
 | Aircraft | Station | Compatible vehicles |
 | --- | --- | --- |
