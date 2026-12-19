@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Japensou.NuclearOption.Nl98Smoke
 {
-    [BepInPlugin(PluginId, "NL-98 Persistent Smoke", "0.1.2")]
+    [BepInPlugin(PluginId, "NL-98 Persistent Smoke", "0.1.2.1")]
     public sealed class Nl98SmokePlugin : BaseUnityPlugin
     {
         public const string PluginId = "br.japensou.nuclearoption.nl98smoke";
@@ -65,6 +65,34 @@ namespace Japensou.NuclearOption.Nl98Smoke
             var nozzle = Nozzle(trail);
             if (!particles || !renderer || !renderer.sharedMaterial || !nozzle)
                 return;
+
+            if (stratolance)
+            {
+                if (!Datum.origin)
+                    return;
+                // Cold Front's R9 can feed particles with native velocity into
+                // the stock system. Keep the native start/stop trigger and use
+                // a separate system exclusively for the persistent billows.
+                var stockParticles = particles;
+                var stockRenderer = renderer;
+                var cloud = new GameObject("R9 persistent billows") { layer = trail.gameObject.layer };
+                cloud.transform.SetParent(trail.transform, false);
+                particles = cloud.AddComponent<ParticleSystem>();
+                particles.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+                var cloudSettings = particles.main;
+                cloudSettings.playOnAwake = false;
+                cloudSettings.simulationSpace = ParticleSystemSimulationSpace.Custom;
+                cloudSettings.customSimulationSpace = Datum.origin;
+                renderer = cloud.GetComponent<ParticleSystemRenderer>();
+                renderer.sharedMaterial = stockRenderer.sharedMaterial;
+                renderer.shadowCastingMode = stockRenderer.shadowCastingMode;
+                renderer.receiveShadows = stockRenderer.receiveShadows;
+
+                var stockEmission = stockParticles.emission;
+                stockEmission.enabled = false;
+                stockParticles.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+                stockRenderer.enabled = false;
+            }
 
             if (nozzle.IsChildOf(trail.transform))
             {
@@ -131,6 +159,8 @@ namespace Japensou.NuclearOption.Nl98Smoke
             trail.transform.SetParent(null, true);
             var hold = trail.gameObject.AddComponent<Nl98SmokeLifetime>();
             hold.Bind(owner, trail, nozzle, particles, lifetime, NativeDelay(trail), NativeEmissionTime(trail), booster);
+            if (stratolance)
+                particles.Play(false);
         }
 
         private void OnDestroy() => harmony?.UnpatchSelf();

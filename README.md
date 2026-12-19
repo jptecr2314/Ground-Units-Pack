@@ -2,11 +2,11 @@
 
 Expand the **Nuclear Option Mission Editor** with **16 AI ground vehicles and two strategic structures**. The roster includes mobile air defense, a deployable radar truck, rocket artillery, missile carriers, and armored gun platforms. You can place them alongside stock units in your own missions.
 
-**[Download v0.1.5 for NOMM](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.5/Jp.T-Ground-Units-Pack-0.1.5-NOMM.zip)** · [Browse the vehicles](#vehicle-catalogue) · [Installation](#installation)
+**[Download v0.1.6 for NOMM](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.6/Jp.T-Ground-Units-Pack-0.1.6-NOMM.zip)** · [Browse the vehicles](#vehicle-catalogue) · [Installation](#installation)
 
-## Changes in v0.1.5
+## Changes in v0.1.6
 
-This release updates the pack for Nuclear Option 0.35 and Unity 6. It restores SPG 127 startup, vehicle obstacle handling, damage callbacks, physics material references and laser weather presets. The C-75 Mercator can carry all 16 vehicle types through Manage Cargo. The Tarantula uses its native cargo list for parachutes and offers separate retro loads for both LCV-25s. [Test results and known issues](https://github.com/jptecr2314/Ground-Units-Pack/releases/tag/v0.1.5)
+The LCV-25 Radar now handles the loss of its sensor without throwing repeated errors. Its antenna still folds while moving and deploys again when parked. NL-98 missiles leave separate boost and cruise trails, while the R9 keeps a single plume. [Test results and known issues](https://github.com/jptecr2314/Ground-Units-Pack/releases/tag/v0.1.6)
 
 ## Vehicle gallery
 
@@ -56,9 +56,9 @@ This release updates the pack for Nuclear Option 0.35 and Unity 6. It restores S
 
 ## Installation
 
-Requires **Nuclear Option 0.35**, **BepInEx**, and **Blueprinter 2.2.0**. The NOMM manifest declares version **0.1.5** on import. [Blueprinter 2.2.0](https://github.com/nikkorap/NOBlueprinter-Releases/releases/tag/2.2.0)
+Requires **Nuclear Option 0.35.2**, **BepInEx**, and **Blueprinter 2.2.0**. The NOMM manifest declares version **0.1.6** on import. [Blueprinter 2.2.0](https://github.com/nikkorap/NOBlueprinter-Releases/releases/tag/2.2.0)
 
-1. Close Nuclear Option and import the [release ZIP](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.5/Jp.T-Ground-Units-Pack-0.1.5-NOMM.zip) into NOMM.
+1. Close Nuclear Option and import the [release ZIP](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.6/Jp.T-Ground-Units-Pack-0.1.6-NOMM.zip) into NOMM.
 2. Enable **Jp.T Ground Units Pack**. If you have an earlier **AFV8s Variants** pack or standalone copies of units and effects included here, disable those entries before starting the game.
 3. Start the game and look for **Jp.T Ground Units Pack** on the Blueprinter loading screen.
 4. Open the **Mission Editor** and place the units listed above under their faction and unit category. Availability in a base selector depends on the mission.

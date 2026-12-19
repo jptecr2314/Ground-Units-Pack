@@ -206,7 +206,7 @@
   },
   {
     "name": "Lcv25Radar",
-    "releaseSha256": "0c9e1e82caf44fc825425a4411dc5e7802d714915cba4dec150a79df5cd92384",
+    "releaseSha256": "2aeedea6b240219c4254edafc85baa089dd191f76659a2f0640c56ed8dec29e6",
     "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "Lcv25Radar",
@@ -254,7 +254,7 @@
   },
   {
     "name": "Nl98Smoke",
-    "releaseSha256": "8aed9cf7450675d41edde2761101054bd48f1f33ed172ee8a0cf6042e54953d8",
+    "releaseSha256": "f6c7ec3fb064b0f80485a34a52d46b1c25a6436da448a391aff3b0e361b9dbfd",
     "status": "compiled-from-source",
     "flags": [],
     "compiledAs": "Nl98Smoke-012",

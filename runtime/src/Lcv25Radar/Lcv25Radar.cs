@@ -162,19 +162,51 @@ namespace Japensou.NuclearOption.Lcv25RadarMod
         public Radar Sensor;
         public Transform Antenna;
 
+        // TargetDetector is destroyed independently of its holder on unit loss.
+        // Only accept a replacement installed on this holder by the native unit.
+        float nextLookup;
         void Start()
         {
+            if (!Sensor) return;
             Sensor.enabled = false;
             Sensor.activated = false;
         }
 
+        void OnDisable()
+        {
+            if (Sensor) Sensor.activated = false;
+        }
+
         void Update()
         {
-            // The stock deploy sequence stops the motor between end stops.
-            // The stock scan loop independently checks activated.
-            bool scanning = Unit.NetworknetworkStationary && Sensor.enabled &&
-                Antenna.localEulerAngles.z > 275f && Antenna.localEulerAngles.z < 285f &&
-                !Unit.disabled && Sensor.IsOperational();
+            var unit = Unit;
+            if (!unit || unit.disabled || !unit.isActiveAndEnabled)
+            {
+                if (Sensor) Sensor.activated = false;
+                return;
+            }
+
+            if (!Sensor || !Antenna)
+            {
+                if (Sensor) Sensor.activated = false;
+                if (Time.time < nextLookup) return;
+                nextLookup = Time.time + .5f;
+                var replacement = unit.radar as Radar;
+                if (!replacement || replacement.gameObject != gameObject) return;
+                Sensor = replacement;
+                Sensor.activated = false;
+                Antenna = (Transform)AccessTools.Field(typeof(TargetDetector), "scanner").GetValue(replacement);
+                if (!Antenna) return;
+            }
+
+            // Deployment owns enabled. Only gate scanning once fully extended.
+            bool scanning = false;
+            if (unit.NetworknetworkStationary && Sensor.isActiveAndEnabled &&
+                Sensor.IsOperational() && Antenna.gameObject.activeInHierarchy)
+            {
+                float angle = Antenna.localEulerAngles.z;
+                scanning = angle > 275f && angle < 285f;
+            }
             if (Sensor.activated != scanning) Sensor.activated = scanning;
         }
     }
