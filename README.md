@@ -1,16 +1,25 @@
 # Jp.T Ground Units Pack
 
-Expand the **Nuclear Option Mission Editor** with **16 AI ground vehicles and two strategic structures**. The roster includes mobile air defense, a deployable radar truck, rocket artillery, missile carriers, and armored gun platforms. You can place them alongside stock units in your own missions.
+Expand the **Nuclear Option Mission Editor** with **20 AI ground vehicles and two strategic structures**. The roster includes mobile air defense, a deployable radar truck, rocket artillery, missile carriers, and armored gun platforms. You can place them alongside stock units in your own missions.
 
-**[Download v0.1.6 for NOMM](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.6/Jp.T-Ground-Units-Pack-0.1.6-NOMM.zip)** · [Browse the vehicles](#vehicle-catalogue) · [Installation](#installation)
+**[Download v0.1.7 for NOMM](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.7/Jp.T-Ground-Units-Pack-0.1.7-NOMM.zip)** · [Browse the vehicles](#vehicle-catalogue) · [Installation](#installation)
 
-## Changes in v0.1.6
+## Changes in v0.1.7
 
-The LCV-25 Radar now handles the loss of its sensor without throwing repeated errors. Its antenna still folds while moving and deploys again when parked. NL-98 missiles leave separate boost and cruise trails, while the R9 keeps a single plume. [Test results and known issues](https://github.com/jptecr2314/Ground-Units-Pack/releases/tag/v0.1.6)
+Use the **AFV8 LSV** to rearm a column, park the **Recon** to watch the approach and deploy the **EW** to jam an emitting radar. The tracked **FGA-30 Anvil** combines four weapon stations with a telescopic laser designator. [Flight checks and limitations](https://github.com/jptecr2314/Ground-Units-Pack/releases/tag/v0.1.7)
+
+![FGA-30 Anvil with its sight raised in Nuclear Option](media/vehicles/jp-anvil-30.png)
+
+| New vehicle | How to use it | In game |
+| --- | --- | --- |
+| **AFV8 LSV** | Park near friendly units to resupply them from a 4,000 kg reserve. | [View](media/vehicles/jp-afv8-lsv.png) |
+| **AFV8 Recon** | Stop to extend the optical mast. The sight scans and follows contacts, then folds when the vehicle moves. | [View](media/vehicles/jp-afv8-recon.png) |
+| **AFV8 EW** | Park within sight of an emitting radar tracked by your faction. The antenna array jams one contact at a time. | [View](media/vehicles/jp-afv8-ew.png) |
+| **FGA-30 Anvil** | A 30 mm cannon, eight AT-145s, four IRM-S1s and 42 AGR-18s. Stop for two seconds to deploy the sight. AGR-18 launch waits for laser designation. | [Parked](media/vehicles/jp-anvil-30.png) · [Moving](media/vehicles/jp-anvil-30-moving.png) |
 
 ## Vehicle gallery
 
-![In-game portraits of all 16 Jp.T Ground Units Pack vehicles](media/ground-units-gallery.jpg)
+![In-game portraits of the original 16 Jp.T Ground Units Pack vehicles](media/ground-units-gallery.jpg)
 
 [Rebuilt AFV8 chassis from the rear](media/vehicles/jp-afv8-spg127-deck.webp) and [from above](media/vehicles/jp-afv8-spg127-top.webp).
 
@@ -56,14 +65,14 @@ The LCV-25 Radar now handles the loss of its sensor without throwing repeated er
 
 ## Installation
 
-Requires **Nuclear Option 0.35.2**, **BepInEx**, and **Blueprinter 2.2.0**. The NOMM manifest declares version **0.1.6** on import. [Blueprinter 2.2.0](https://github.com/nikkorap/NOBlueprinter-Releases/releases/tag/2.2.0)
+Requires **Nuclear Option 0.35.3**, **BepInEx**, and **Blueprinter 2.2.1**. The NOMM manifest declares version **0.1.7** on import. [Blueprinter 2.2.1](https://github.com/nikkorap/NOBlueprinter-Releases/releases/tag/2.2.1)
 
-1. Close Nuclear Option and import the [release ZIP](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.6/Jp.T-Ground-Units-Pack-0.1.6-NOMM.zip) into NOMM.
+1. Close Nuclear Option and import the [release ZIP](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.7/Jp.T-Ground-Units-Pack-0.1.7-NOMM.zip) into NOMM.
 2. Enable **Jp.T Ground Units Pack**. If you have an earlier **AFV8s Variants** pack or standalone copies of units and effects included here, disable those entries before starting the game.
 3. Start the game and look for **Jp.T Ground Units Pack** on the Blueprinter loading screen.
 4. Open the **Mission Editor** and place the units listed above under their faction and unit category. Availability in a base selector depends on the mission.
 
-The release was tested in a clean offline profile with all 16 vehicles and both structures placed in a mission. The pack loads base-game meshes and materials from your installation.
+The release was tested in a clean offline profile with all 20 vehicles and both structures placed in a mission. The pack loads base-game meshes and materials from your installation.
 
 ## Aircraft cargo since v0.1.3
 
@@ -77,7 +86,7 @@ When both bays are loaded, release the rear cargo first to clear the exit. [Airc
 
 ## Cargo delivery introduced in v0.1.2
 
-All 16 vehicles have their own side-profile cargo icon. Compatible aircraft mods can load one vehicle per mount and select **[Parachute]** for native airdrop or **[RK]** for the included Type-12 Retro Landing Kit. The aircraft mod decides which vehicles fit and controls the release. [Cargo API, vehicle IDs and silhouettes](CARGO.md)
+All 20 vehicles have their own side-profile cargo icon. Compatible aircraft mods can load one vehicle per mount and select **[Parachute]** for native airdrop or **[RK]** for the included Type-12 Retro Landing Kit. The aircraft mod decides which vehicles fit and controls the release. [Cargo API, vehicle IDs and silhouettes](CARGO.md)
 
 ## Playable Vehicles fixes from v0.1.1
 

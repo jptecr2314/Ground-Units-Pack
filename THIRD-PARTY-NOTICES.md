@@ -2,7 +2,7 @@
 
 - **Nuclear Option** — Shockfront Studios Pty Ltd. This is an unofficial community modification. Original game assets, vehicle designs, audio and code belong to Shockfront Studios and the applicable licensors. The mod requires a legitimate game installation and is distributed free of charge. [Nuclear Option EULA](https://store.steampowered.com/eula/2168680_eula_0).
 - **Unity Core Render Pipeline Library and Universal Render Pipeline 14.0.12** — © 2020 Unity Technologies ApS. The Blueprinter content bundle contains compiled Lit and fallback shaders from these Unity packages. [Core RP notice](https://docs.unity3d.com/Packages/com.unity.render-pipelines.core@14.0/license/LICENSE.html) · [URP notice](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@14.0/license/LICENSE.html) · [Unity Companion License](https://unity.com/legal/licenses/unity-companion-license).
-- **Blueprinter 2.2.0** — nikkorap, MIT. Installed separately. [Blueprinter license](https://github.com/nikkorap/NOBlueprinter-Releases/blob/main/LICENSE).
+- **Blueprinter 2.2.1** — nikkorap, MIT. Installed separately. [Blueprinter license](https://github.com/nikkorap/NOBlueprinter-Releases/blob/main/LICENSE).
 - **BepInEx 5** — BepInEx contributors, LGPL-2.1. **HarmonyX** — HarmonyX contributors, MIT. The runtime uses the separately installed loader and its patching library. [BepInEx license](https://github.com/BepInEx/BepInEx/blob/master/LICENSE) · [HarmonyX](https://github.com/BepInEx/HarmonyX).
 - **Playable Vehicles** — Rap3. The pack can integrate with this separately installed mod when it is present. Compatibility was tested with [Playable Vehicles 1.2.5](https://github.com/Rap3/NuclearOption-PlayableVehicles/releases/tag/v1.2.5).
 

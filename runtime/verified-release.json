@@ -1,11 +1,11 @@
 {
   "package": "jpt.groundunits",
-  "version": "0.1.6",
-  "downloadUrl": "https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.6/Jp.T-Ground-Units-Pack-0.1.6-NOMM.zip",
-  "archiveSha256": "22468b1d1d0933a137e7686550d2120a92319a96e2addec0dc5150f8c045de8e",
-  "gameVersion": "0.35.2",
-  "blueprinterVersion": "2.2.0",
-  "scope": "ZIP and tested plugin bytes, 21 local builds and one shared runtime",
+  "version": "0.1.7",
+  "downloadUrl": "https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.7/Jp.T-Ground-Units-Pack-0.1.7-NOMM.zip",
+  "archiveSha256": "d458bac4f9a9d84d84e5e227828fdc141ec678c7e5ca55c1d98624177c1dbb19",
+  "gameVersion": "0.35.3",
+  "blueprinterVersion": "2.2.1",
+  "scope": "ZIP and tested plugin bytes, 23 local builds and one shared runtime",
   "assemblies": [
     {
       "file": "Afv8Dual30.dll",
@@ -114,7 +114,17 @@
     },
     {
       "file": "GroundUnitsCargoProfiles.dll",
-      "sha256": "6ddb518858a8a0c84a82a7762b7c51430359e96ac398acb1039db268bd2aa0d4",
+      "sha256": "22bf52af5053db850e78cf004c889b91b4133efbc358a25588b7aef6e12e80c6",
+      "origin": "compiled-from-source"
+    },
+    {
+      "file": "Afv8Support.dll",
+      "sha256": "e30d60b28f2d3a1de3c1fd48db38765f2f2276ce7cb05adbc9afac94a67928ad",
+      "origin": "compiled-from-source"
+    },
+    {
+      "file": "Anvil30.dll",
+      "sha256": "5cc5f5b3317722593d29c71b77ac4d330d807e095a115b5d7d9b9e6999ec137d",
       "origin": "compiled-from-source"
     }
   ]

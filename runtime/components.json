@@ -389,7 +389,7 @@
   },
   {
     "name": "GroundUnitsCargoProfiles",
-    "releaseSha256": "6ddb518858a8a0c84a82a7762b7c51430359e96ac398acb1039db268bd2aa0d4",
+    "releaseSha256": "22bf52af5053db850e78cf004c889b91b4133efbc358a25588b7aef6e12e80c6",
     "status": "compiled-from-source",
     "flags": [
       "/deterministic+"
@@ -418,11 +418,57 @@
       "GroundUnits.CargoProfiles.jp_lcv25_radar.png",
       "GroundUnits.CargoProfiles.jp_lcv45_anvil57.png",
       "GroundUnits.CargoProfiles.jp_lcv45_mmr_s3.png",
-      "GroundUnits.CargoProfiles.jp_linebreaker_sam_t.png"
+      "GroundUnits.CargoProfiles.jp_linebreaker_sam_t.png",
+      "GroundUnits.CargoProfiles.jp_anvil_30.png",
+      "GroundUnits.CargoProfiles.jp_afv8_ew.png",
+      "GroundUnits.CargoProfiles.jp_afv8_lsv.png",
+      "GroundUnits.CargoProfiles.jp_afv8_recon.png"
     ],
     "notes": [],
     "componentReferences": [
       "Type12RetroKit"
     ]
+  },
+  {
+    "name": "Afv8Support",
+    "releaseSha256": "e30d60b28f2d3a1de3c1fd48db38765f2f2276ce7cb05adbc9afac94a67928ad",
+    "status": "compiled-from-source",
+    "flags": [
+      "/deterministic+"
+    ],
+    "compiledAs": "Afv8Support",
+    "sources": [
+      "src/Afv8Support/Support.cs",
+      "src/Afv8Support/Body.cs",
+      "src/Afv8Support/EquipmentFinish.cs",
+      "src/Afv8Support/Islands.cs"
+    ],
+    "resources": [
+      "support.albedo",
+      "support.normal",
+      "support.mask"
+    ],
+    "notes": [],
+    "componentReferences": null
+  },
+  {
+    "name": "Anvil30",
+    "releaseSha256": "5cc5f5b3317722593d29c71b77ac4d330d807e095a115b5d7d9b9e6999ec137d",
+    "status": "compiled-from-source",
+    "flags": [
+      "/deterministic+"
+    ],
+    "compiledAs": "Anvil30",
+    "sources": [
+      "src/Shared/NativeMeshCopy.cs",
+      "src/Anvil30/Vehicle.cs",
+      "src/Anvil30/Art.cs",
+      "src/Anvil30/Optics.cs"
+    ],
+    "resources": [
+      "anvil30.layout"
+    ],
+    "notes": [],
+    "componentReferences": null
   }
 ]
