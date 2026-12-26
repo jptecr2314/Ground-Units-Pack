@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace Jpt.GroundUnits.Support
 {
-    [BepInPlugin("jpt.groundunits.support", "Jp.T Ground Units Support", "0.1.8")]
+    [BepInPlugin("jpt.groundunits.support", "Jp.T Ground Units Support", "0.1.8.1")]
     [BepInDependency("com.nikkorap.blueprinter")]
     [BepInDependency("br.jpt.mods.nuclearoption.groundunits.nativechassis")]
     public class Support : BaseUnityPlugin
@@ -26,10 +26,91 @@ namespace Jpt.GroundUnits.Support
             var driver=AccessTools.TypeByName("PlayableVehicles.VehicleDriver");
             if(driver==null || !typeof(MonoBehaviour).IsAssignableFrom(driver))return;
             OpticalMast.DriverType=driver;
+            RegisterWheelProfiles(driver);
             var deploy=AccessTools.TypeByName("PlayableVehicles.VehicleDeploy");
             var toggle=deploy==null?null:AccessTools.Method(deploy,"Toggle",new[]{typeof(GroundVehicle),driver});
             if(toggle==null){Logger.LogWarning("Recon: Playable Vehicles deploy action unavailable");return;}
             patches.Patch(toggle,prefix:new HarmonyMethod(typeof(Support),nameof(DeployRecon)));
+        }
+        // Several pack prefabs share the name "Vehicle". Match by definition,
+        // never by GameObject name. Let PV own the pivots and the driving model.
+        static readonly Dictionary<string,object> wheelProfiles=new Dictionary<string,object>();
+        static System.Reflection.FieldInfo automatic;
+        void RegisterWheelProfiles(Type driver)
+        {
+            try
+            {
+                var spec=driver.Assembly.GetType("PlayableVehicles.DriveSpec");
+                var lookup=spec==null?null:AccessTools.Method(spec,"For",new[]{typeof(Unit)});
+                var manual=spec==null?null:AccessTools.Method(spec,"Manual",new[]{typeof(string)});
+                if(lookup==null || manual==null || lookup.ReturnType!=spec || !manual.IsStatic)
+                {
+                    Logger.LogWarning("Playable Vehicles wheel profiles unavailable");
+                    return;
+                }
+                var pv=driver.Assembly.GetType("PlayableVehicles.PvVehicle");
+                if(pv!=null)automatic=AccessTools.Field(pv,"AutomaticDrive");
+                void Borrow(string donor,params string[] names)
+                {
+                    var profile=manual.Invoke(null,new object[]{donor});
+                    if(profile==null){Logger.LogWarning("Missing wheel profile: "+donor);return;}
+                    foreach(var name in names)wheelProfiles[name]=profile;
+                }
+                Borrow("AFV8_APC","jp_afv8_lsv","jp_afv8_recon","jp_afv8_ew","jp_afv8_dual30",
+                    "afv8_glcm75","jp_afv8_gmc","jp_afv8_mrls60","jp_afv8_mlrs_lr","JP_AFV8_SPG127");
+                Borrow("AFV8_SAM","jp_afv8_madgms","JP_AFV8_NL98","jp_afv8_rgm98");
+                Borrow("LightTruck1_AA","jp_lcv25_aa23","jp_lcv25_radar");
+                Borrow("LCV45","jp_lcv45_mmr_s3","jp_lcv45_anvil57");
+                patches.Patch(lookup,postfix:new HarmonyMethod(typeof(Support),nameof(WheelProfile)));
+                var animator=driver.Assembly.GetType("PlayableVehicles.WheelAnimator");
+                var steer=driver.Assembly.GetType("PlayableVehicles.IWheelSteer");
+                var attach=animator==null || steer==null?null:AccessTools.Method(animator,"Attach",new[]{typeof(GroundVehicle),steer,typeof(bool)});
+                if(attach!=null && axles?.FieldType==typeof(GameObject[]))
+                    patches.Patch(attach,prefix:new HarmonyMethod(typeof(Support),nameof(UseWheelMeshes)),
+                        finalizer:new HarmonyMethod(typeof(Support),nameof(RestoreAxles)));
+            }
+            catch(Exception ex){Logger.LogWarning("Optional wheel profile integration failed: "+ex);}
+        }
+        static void WheelProfile(Unit __0,ref object __result)
+        {
+            if(!__0 || !__0.definition || !__0.definition.unitPrefab ||
+                string.IsNullOrEmpty(__0.definition.jsonKey) ||
+                !wheelProfiles.TryGetValue(__0.definition.jsonKey,out var donor))return;
+            if(__result!=null)
+            {
+                if(automatic==null)return;
+                var pv=__0.definition.unitPrefab.GetComponent(automatic.DeclaringType);
+                if(!pv || !ReferenceEquals(__result,automatic.GetValue(pv)))return;
+            }
+            __result=donor;
+        }
+        // SAM variants keep the visible axle one level below its rotation root.
+        // Supply those meshes only for Attach, including cleanup on exceptions.
+        static readonly System.Reflection.FieldInfo axles=AccessTools.Field(typeof(GroundVehicle),"wheels");
+        static void UseWheelMeshes(GroundVehicle __0,out GameObject[] __state)
+        {
+            __state=null;
+            if(!__0 || !__0.definition)return;
+            var key=__0.definition.jsonKey;
+            if(key!="JP_AFV8_NL98" && key!="jp_afv8_rgm98")return;
+            var roots=axles.GetValue(__0) as GameObject[];
+            if(roots==null || roots.Length!=4)return;
+            var meshes=new GameObject[roots.Length];
+            for(int i=0;i<roots.Length;i++)
+            {
+                var root=roots[i];
+                if(!root || root.GetComponent<MeshFilter>())return;
+                var filter=root.GetComponentInChildren<MeshFilter>();
+                if(!filter || !filter.sharedMesh || filter.sharedMesh.name!="AFV8_axle" ||
+                    !filter.GetComponent<MeshRenderer>())return;
+                meshes[i]=filter.gameObject;
+            }
+            __state=roots;
+            axles.SetValue(__0,meshes);
+        }
+        static void RestoreAxles(GroundVehicle __0,GameObject[] __state)
+        {
+            if(__state!=null && __0)axles.SetValue(__0,__state);
         }
         static bool DeployRecon(GroundVehicle __0,MonoBehaviour __1)
         {
@@ -37,7 +118,12 @@ namespace Jpt.GroundUnits.Support
             mast.ToggleMast();
             return false;
         }
-        void OnDestroy() => patches?.UnpatchSelf();
+        void OnDestroy()
+        {
+            patches?.UnpatchSelf();
+            wheelProfiles.Clear();
+            automatic=null;
+        }
         static void Set(object obj,string name,object value) => AccessTools.Field(obj.GetType(),name).SetValue(obj,value);
         // Keep the complete APC sides, rear door, native paint and tangents. Remove
         // only the external bins, whip and bracket under the conformal cabinets.
@@ -356,4 +442,3 @@ namespace Jpt.GroundUnits.Support
         void OnDisable(){contact=null;heading=0;}
     }
 }
-

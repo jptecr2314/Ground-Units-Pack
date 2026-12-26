@@ -1,4 +1,6 @@
-# Jp.T Ground Units Pack 0.1.8
+# Jp.T Ground Units Pack 0.1.8.1
+
+With the optional Playable Vehicles mod, all 16 wheeled variants now steer and roll under player control.
 
 Build a mobile air defense network, escort an armored column or keep a rocket battery supplied. Jp.T Ground Units Pack adds 20 vehicles and two strategic laser sites to the Nuclear Option Mission Editor.
 
@@ -69,10 +71,10 @@ With the optional Playable Vehicles 1.2.7 add-on, stop the AFV8 Recon for one se
 ## Installation
 
 1. Close Nuclear Option. Install BepInEx 5 and Blueprinter 2.2.1 or later.
-2. In NOMM, update **Jp.T Ground Units Pack** or import `Jp.T-Ground-Units-Pack-0.1.8-NOMM.zip` and enable it. Keep only one copy active. Disable any separate AFV8 pack or standalone copies of included units.
+2. In NOMM, update **Jp.T Ground Units Pack** or import `Jp.T-Ground-Units-Pack-0.1.8.1-NOMM.zip` and enable it. Keep only one copy active. Disable any separate AFV8 pack or standalone copies of included units.
 3. Start the game. Open **Mission Editor** and look under **Vehicles** for mobile units and **Buildings** for the two laser sites.
 
-The pack targets Nuclear Option 0.35.3. The vehicle roster and laser sites were also checked in the 0.35.4 editor with BepInEx 5.4.23.6 and Blueprinter 2.2.2.
+The pack targets Nuclear Option 0.35.4. The vehicle roster and laser sites were also checked in the 0.35.4 editor with BepInEx 5.4.23.6 and Blueprinter 2.2.2.
 
 ## Cargo
 
