@@ -1,5 +1,5 @@
 using System;using System.Linq;using UnityEngine;
-namespace Japensou.NuclearOption.StrategicLaser300M {
+namespace JpT.Mods.NuclearOption.StrategicLaser300M {
  // OP-only cooling reuses the native naval barrel-steam donor. The four outlets
  // follow the moving emitter. No changes to donor materials or normal vents.
  public sealed class StrategicNativeCooling:IDisposable {

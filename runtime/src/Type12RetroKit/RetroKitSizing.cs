@@ -1,6 +1,6 @@
 using System;
 
-namespace Japensou.NuclearOption.Type12Retro
+namespace JpT.Mods.NuclearOption.Type12Retro
 {
     internal readonly struct RetroKitSizing
     {

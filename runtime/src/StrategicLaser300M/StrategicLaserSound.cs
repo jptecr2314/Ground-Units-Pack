@@ -3,7 +3,7 @@ using System;
 using UnityEngine;
 using HarmonyLib;
 #endif
-namespace Japensou.NuclearOption.StrategicLaser300M {
+namespace JpT.Mods.NuclearOption.StrategicLaser300M {
  // Original authored PCM, embedded so NOMM needs no external sound paths.
  public static class StrategicSoundSynth {
   public const int Rate=44100;

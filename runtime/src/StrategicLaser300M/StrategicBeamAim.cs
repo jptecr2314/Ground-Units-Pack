@@ -4,7 +4,7 @@ using System.Reflection.Emit;
 using HarmonyLib;
 using UnityEngine;
 
-namespace Japensou.NuclearOption.StrategicLaser300M {
+namespace JpT.Mods.NuclearOption.StrategicLaser300M {
  // A continuous ray has no ballistic flight time or gravity correction.
  // Use the same native selected part as Laser.FixedUpdate, not a different
  // point at the unit origin. All other weapons retain the native solver.

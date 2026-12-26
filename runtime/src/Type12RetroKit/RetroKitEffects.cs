@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Japensou.NuclearOption.Type12Retro
+namespace JpT.Mods.NuclearOption.Type12Retro
 {
     // Created only on a released frame. Cargo preview templates stay silent
     // and never instantiate particle systems or start native rocket audio.

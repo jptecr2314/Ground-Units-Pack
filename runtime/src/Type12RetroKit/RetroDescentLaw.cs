@@ -1,5 +1,5 @@
 using System;
-namespace Japensou.NuclearOption.Type12Retro
+namespace JpT.Mods.NuclearOption.Type12Retro
 {
     // Shared by the live thrusters and their trajectory predictor. SI units.
     public static class RetroDescentLaw

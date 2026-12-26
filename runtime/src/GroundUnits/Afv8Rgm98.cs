@@ -2,20 +2,20 @@ using System;
 using System.Linq;
 using BepInEx;
 using HarmonyLib;
-using Japensou.NuclearOption.Nl98;
-using Japensou.NuclearOption.Rgm98;
+using JpT.Mods.NuclearOption.Nl98;
+using JpT.Mods.NuclearOption.Rgm98;
 using Mirage;
 using UnityEngine;
 
-namespace Japensou.NuclearOption.GroundUnits
+namespace JpT.Mods.NuclearOption.GroundUnits
 {
     [BepInPlugin(Id, "Ground Units Pack integration", "0.1.0")]
     [BepInDependency("com.nikkorap.blueprinter")]
-    [BepInDependency("br.japensou.nuclearoption.afv8nl98")]
+    [BepInDependency("br.jpt.mods.nuclearoption.afv8nl98")]
     [BepInDependency(Rgm98Plugin.PluginId)]
     public sealed class Afv8Rgm98 : BaseUnityPlugin
     {
-        public const string Id = "br.japensou.nuclearoption.groundunits.rgm98";
+        public const string Id = "br.jpt.mods.nuclearoption.groundunits.rgm98";
         public const string VehicleKey = "jp_afv8_rgm98";
         const string DonorKey = "JP_AFV8_NL98";
         static Afv8Rgm98 instance;

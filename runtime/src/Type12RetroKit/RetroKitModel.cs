@@ -5,7 +5,7 @@ using System.IO;
 using System.Reflection;
 using UnityEngine;
 
-namespace Japensou.NuclearOption.Type12Retro
+namespace JpT.Mods.NuclearOption.Type12Retro
 {
     internal sealed class RetroKitModelTag : MonoBehaviour
     {

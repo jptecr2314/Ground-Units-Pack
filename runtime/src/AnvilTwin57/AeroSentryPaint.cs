@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
 
-namespace Japensou.NuclearOption.GroundUnits
+namespace JpT.Mods.NuclearOption.GroundUnits
 {
     internal sealed class AeroSentryPaint
     {

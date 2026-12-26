@@ -1,7 +1,7 @@
 using System.Linq;
 using UnityEngine;
 using HarmonyLib;
-namespace Japensou.NuclearOption.Glcm75 {
+namespace JpT.Mods.NuclearOption.Glcm75 {
  [DefaultExecutionOrder(-2000)]
  public sealed class Glcm75Assembly:MonoBehaviour {
   public Transform yaw,pitch,ramAxis,ramBase,ramTip,ramRod;

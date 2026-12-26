@@ -7,13 +7,13 @@ using Mirage;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace Japensou.NuclearOption.Lcv45
+namespace JpT.Mods.NuclearOption.Lcv45
 {
     [BepInPlugin(Id, "LCV45 Variants", Version)]
     [BepInDependency("com.nikkorap.blueprinter")]
     public sealed partial class Lcv45Plugin : BaseUnityPlugin
     {
-        public const string Id = "br.japensou.nuclearoption.lcv45variants";
+        public const string Id = "br.jpt.mods.nuclearoption.lcv45variants";
         public const string Version = "0.1.4";
         public const string MmrKey = "jp_lcv45_mmr_s3";
         public const string AnvilKey = "jp_lcv45_anvil57";

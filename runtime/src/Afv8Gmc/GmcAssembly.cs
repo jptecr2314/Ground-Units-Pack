@@ -1,5 +1,5 @@
 using System.Linq;using UnityEngine;using HarmonyLib;
-namespace Japensou.NuclearOption.Gmc {
+namespace JpT.Mods.NuclearOption.Gmc {
  public sealed class GmcMount:WeaponMount{}
  [DefaultExecutionOrder(-2000)] public sealed class GmcAssembly:MonoBehaviour {
   public Transform yaw,pitch,recoil,muzzle;public Mesh chassisMesh;public Material[] chassisMaterials;

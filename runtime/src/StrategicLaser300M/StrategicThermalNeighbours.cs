@@ -1,5 +1,5 @@
 using System.Collections.Generic;using UnityEngine;
-namespace Japensou.NuclearOption.StrategicLaser300M {
+namespace JpT.Mods.NuclearOption.StrategicLaser300M {
  // A local fallback for missing native compartment links. Cached for one target,
  // bounded to four touching/nearby structural sections; never crosses unit ownership.
  public sealed class StrategicThermalNeighbours {

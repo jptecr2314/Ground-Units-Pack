@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-namespace Japensou.NuclearOption.Mrls {
+namespace JpT.Mods.NuclearOption.Mrls {
  public static class MrlsMagazine {
   public const int Cells=60,Capacity=120;
   public const float TubeLength=4f,EndClearance=.02f,ExitClearance=.12f;

@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
 
-namespace Japensou.NuclearOption.StrategicLaser300M
+namespace JpT.Mods.NuclearOption.StrategicLaser300M
 {
     internal static class StrategicNativeSurfaces
     {

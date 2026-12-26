@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Japensou.NuclearOption.Assets;
+using JpT.Mods.NuclearOption.Assets;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace Japensou.NuclearOption.Lcv45
+namespace JpT.Mods.NuclearOption.Lcv45
 {
     // Repaint the installed UV atlas while retaining its normal, gloss and occlusion inputs.
     internal sealed class Lcv45Paint

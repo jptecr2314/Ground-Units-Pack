@@ -4,12 +4,12 @@ using System;
 using System.Reflection;
 using UnityEngine;
 
-namespace Japensou.NuclearOption.Nl98Smoke
+namespace JpT.Mods.NuclearOption.Nl98Smoke
 {
     [BepInPlugin(PluginId, "NL-98 Persistent Smoke", "0.1.2.1")]
     public sealed class Nl98SmokePlugin : BaseUnityPlugin
     {
-        public const string PluginId = "br.japensou.nuclearoption.nl98smoke";
+        public const string PluginId = "br.jpt.mods.nuclearoption.nl98smoke";
         private Harmony harmony;
         private static FieldInfo motorTrails;
 

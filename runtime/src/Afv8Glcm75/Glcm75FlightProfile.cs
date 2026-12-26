@@ -4,7 +4,7 @@ using System.Reflection.Emit;
 using HarmonyLib;
 using UnityEngine;
 
-namespace Japensou.NuclearOption.Glcm75 {
+namespace JpT.Mods.NuclearOption.Glcm75 {
  // Fictional game tuning using native cruise/terrain and terminal-boost behavior.
  // No custom trajectory, terrain predictor, or physical weapon model.
  public static class Glcm75FlightProfile {

@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 #if MLRS_LR
-namespace Japensou.NuclearOption.MrlsLr {
+namespace JpT.Mods.NuclearOption.MrlsLr {
 #else
-namespace Japensou.NuclearOption.Mrls {
+namespace JpT.Mods.NuclearOption.Mrls {
 #endif
  // INS area artillery, not an anti-ship seeker. Keep this local to the two
  // launchers; no changes to native ships, target identities or other weapons.

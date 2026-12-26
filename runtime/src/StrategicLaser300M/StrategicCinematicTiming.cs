@@ -1,5 +1,5 @@
 using System;
-namespace Japensou.NuclearOption.StrategicLaser300M {
+namespace JpT.Mods.NuclearOption.StrategicLaser300M {
  public static class StrategicCinematicTiming {
   public static float Preparation(float power,float full){power=Math.Max(0,Math.Min(1,power));return 3+(Math.Max(3,full)-3)*(float)Math.Sqrt(power);}
   public static float Residual(float power){return .7f+1.1f*Math.Max(0,Math.Min(1,power));}

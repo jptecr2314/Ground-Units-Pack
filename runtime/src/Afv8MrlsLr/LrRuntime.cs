@@ -1,5 +1,5 @@
 using System;using System.Linq;using System.Collections;using System.Collections.Generic;using BepInEx;using HarmonyLib;using UnityEngine;using Mirage;
-namespace Japensou.NuclearOption.MrlsLr {
+namespace JpT.Mods.NuclearOption.MrlsLr {
  public sealed class LrMount:WeaponMount{}
  public sealed class LrAssembly:MonoBehaviour {
   public Transform yaw,pitch,ramAxis,ramBase,ramTip,ramRod;public Transform[] hatches,launchPoints;public Mesh chassisMesh;public Material[] chassisMaterials;public GameObject previewPrefab;
@@ -31,7 +31,7 @@ namespace Japensou.NuclearOption.MrlsLr {
   void Restore(){if(body){body.useGravity=gravity;body.drag=drag;}if(contacts!=null)for(int i=0;i<contacts.Length;i++)if(contacts[i])contacts[i].enabled=enabledBefore[i];}
   void OnDisable(){if(configured&&!Released)Restore();configured=false;LrPlugin.RemoveGuide(missile,this);ownerContacts=null;carrier=null;ownerBody=null;contacts=null;enabledBefore=null;}void OnDestroy(){LrPlugin.RemoveGuide(missile,this);}
  }
- [BepInPlugin("br.japensou.nuclearoption.afv8mrlslr","AFV8 MLRS(LR)","0.1.2")][BepInDependency("com.nikkorap.blueprinter")]
+ [BepInPlugin("br.jpt.mods.nuclearoption.afv8mrlslr","AFV8 MLRS(LR)","0.1.2")][BepInDependency("com.nikkorap.blueprinter")]
  public sealed class LrPlugin:BaseUnityPlugin {
   public const string Key="jp_afv8_mlrs_lr",MountKey="jp_afv8_mlrs_lr_mount",RocketKey="jp_afv8_mlrs_lr_rocket";static LrPlugin instance;Harmony harmony;
   static readonly Dictionary<Turret,LrLauncher> bindings=new Dictionary<Turret,LrLauncher>();static readonly Dictionary<Missile,LrEjection> guides=new Dictionary<Missile,LrEjection>();

@@ -1,5 +1,5 @@
 using System;
-namespace Japensou.NuclearOption.Nl98 {
+namespace JpT.Mods.NuclearOption.Nl98 {
     // Pure timing gate: gameplay resources and native ammunition stay with the launcher.
     public sealed class LaunchCycle {
         public const double Delay=.075, Opening=.350;

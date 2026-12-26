@@ -3,7 +3,7 @@ using System.Collections;
 using System.Linq;
 using HarmonyLib;
 using UnityEngine;
-namespace Japensou.NuclearOption.Mrls {
+namespace JpT.Mods.NuclearOption.Mrls {
  // Native ground WeaponStation/Turret chooses targets and initiates every shot.
  // This class only sequences the already-approved moving launcher and hatch.
  public sealed class MrlsAiLauncher:MissileLauncher {

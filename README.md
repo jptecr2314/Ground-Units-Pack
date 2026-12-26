@@ -1,16 +1,18 @@
-# Jp.T Ground Units Pack
+# Jp.T Ground Units Pack 0.1.8
 
-Expand the **Nuclear Option Mission Editor** with **20 AI ground vehicles and two strategic structures**. The roster includes mobile air defense, a deployable radar truck, rocket artillery, missile carriers, and armored gun platforms. You can place them alongside stock units in your own missions.
+Build a mobile air defense network, escort an armored column or keep a rocket battery supplied. Jp.T Ground Units Pack adds 20 vehicles and two strategic laser sites to the Nuclear Option Mission Editor.
 
-**[Download v0.1.7 for NOMM](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.7/Jp.T-Ground-Units-Pack-0.1.7-NOMM.zip)** · [Browse the vehicles](#vehicle-catalogue) · [Installation](#installation)
+[Vehicle catalogue](#vehicle-catalogue) · [Installation](#installation) · [Cargo](#cargo)
 
-## Changes in v0.1.7
+## AFV8 Recon controls
 
-Use the **AFV8 LSV** to rearm a column, park the **Recon** to watch the approach and deploy the **EW** to jam an emitting radar. The tracked **FGA-30 Anvil** combines four weapon stations with a telescopic laser designator. [Flight checks and limitations](https://github.com/jptecr2314/Ground-Units-Pack/releases/tag/v0.1.7)
+With the optional Playable Vehicles 1.2.7 add-on, stop the AFV8 Recon for one second to start raising its optical mast. Once fully extended, the sight scans for contacts and shares them with your faction. Use **Deploy** (default **X**) while parked to lower or raise it. Moving retracts the mast and resets the manual choice. Hand control back to the AI while parked and the Recon resumes automatic observation.
+
+## Support vehicles and the FGA-30
 
 ![FGA-30 Anvil with its sight raised in Nuclear Option](media/vehicles/jp-anvil-30.png)
 
-| New vehicle | How to use it | In game |
+| Vehicle | How to use it | In game |
 | --- | --- | --- |
 | **AFV8 LSV** | Park near friendly units to resupply them from a 4,000 kg reserve. | [View](media/vehicles/jp-afv8-lsv.png) |
 | **AFV8 Recon** | Stop to extend the optical mast. The sight scans and follows contacts, then folds when the vehicle moves. | [View](media/vehicles/jp-afv8-recon.png) |
@@ -63,48 +65,25 @@ Use the **AFV8 LSV** to rearm a column, park the **Recon** to watch the approach
 | **Strategic Laser 300 m** | Fixed AI laser site for large aircraft and ships. It needs a tracked target and a clear line of sight, then recharges between engagements. |
 | **Strategic Laser 300 m (OP)** | A separate scenario variant with an additional impact explosion that can damage nearby units. |
 
+
 ## Installation
 
-Requires **Nuclear Option 0.35.3**, **BepInEx**, and **Blueprinter 2.2.1**. The NOMM manifest declares version **0.1.7** on import. [Blueprinter 2.2.1](https://github.com/nikkorap/NOBlueprinter-Releases/releases/tag/2.2.1)
+1. Close Nuclear Option. Install BepInEx 5 and Blueprinter 2.2.1 or later.
+2. In NOMM, update **Jp.T Ground Units Pack** or import `Jp.T-Ground-Units-Pack-0.1.8-NOMM.zip` and enable it. Keep only one copy active. Disable any separate AFV8 pack or standalone copies of included units.
+3. Start the game. Open **Mission Editor** and look under **Vehicles** for mobile units and **Buildings** for the two laser sites.
 
-1. Close Nuclear Option and import the [release ZIP](https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.7/Jp.T-Ground-Units-Pack-0.1.7-NOMM.zip) into NOMM.
-2. Enable **Jp.T Ground Units Pack**. If you have an earlier **AFV8s Variants** pack or standalone copies of units and effects included here, disable those entries before starting the game.
-3. Start the game and look for **Jp.T Ground Units Pack** on the Blueprinter loading screen.
-4. Open the **Mission Editor** and place the units listed above under their faction and unit category. Availability in a base selector depends on the mission.
+The pack targets Nuclear Option 0.35.3. The vehicle roster and laser sites were also checked in the 0.35.4 editor with BepInEx 5.4.23.6 and Blueprinter 2.2.2.
 
-The release was tested in a clean offline profile with all 20 vehicles and both structures placed in a mission. The pack loads base-game meshes and materials from your installation.
+## Cargo
 
-## Aircraft cargo since v0.1.3
+All 20 vehicles have side-profile cargo icons. In the C-75 Mercator, choose **Unit Cargo** and open **Manage Cargo**. The list depends on bay space, mass limits, mission permissions and available stock. If a vehicle is missing, check the faction depot in the Mission Editor.
 
-The following flight checks were made on 0.34.6. On 0.35 use **Manage Cargo** on the Mercator and Tarantula. Vehicle availability depends on depot stock and mission rules. Aircraft compatibility and delivery depend on each aircraft mod.
+The pack includes Type-12 Retro Landing Kit 0.5.2. No separate kit download is needed. Compatible aircraft determine which loads and delivery modes are available. Use retro drops in single-player.
 
-- **MC-260 Chimera** — either LCV-25 fits in the front or rear cargo bay. The Mission Bay carries the AFV8 SPG 127 or AFV8 GLCM-225. Requires Aryx's separately installed [Chimera add-on](https://github.com/Aryx3D/Aryx-MC260-Chimera). Tested with 1.2.4.
-- **VL-49 Tarantula** — either LCV-25 fits in the front or rear cargo bay.
-- **UH-90 Ibis** — the sling hook carries either LCV-25 and displays its silhouette. In offline play, use Fire for a parachute release or hold Left Alt while releasing for the Retro Kit.
+[Aircraft integration and vehicle IDs](CARGO.md)
 
-When both bays are loaded, release the rear cargo first to clear the exit. [Aircraft instructions, cargo API and silhouettes](CARGO.md)
+## Credits
 
-## Cargo delivery introduced in v0.1.2
+Unofficial community mod by Jp.T. Requires a legitimate copy of Nuclear Option. Developed with substantial generative AI assistance in code, modeling, textures, integration and testing. Thanks to Nuggets for suggesting the supply vehicle and mixed-armament Anvil.
 
-All 20 vehicles have their own side-profile cargo icon. Compatible aircraft mods can load one vehicle per mount and select **[Parachute]** for native airdrop or **[RK]** for the included Type-12 Retro Landing Kit. The aircraft mod decides which vehicles fit and controls the release. [Cargo API, vehicle IDs and silhouettes](CARGO.md)
-
-## Playable Vehicles fixes from v0.1.1
-
-**0.35 compatibility warning** — Playable Vehicles v1.2.6 references removed game APIs. Leave it disabled until a compatible build is available.
-
-- The AFV8 MADGMS 35 mm cannon now shares the turret's horizontal tracking when selected in Playable Vehicles.
-- The FGA-57 Anvil Twin and AeroSentry-57-2 now sustain about 240 rounds per minute in total when the trigger is held, with alternating barrels and a shared 500-round supply.
-
-## Highlights in v0.1
-
-- The MLRADS NL-98 uses the native body and separate folding fins for its stored and in-flight models.
-- Persistent smoke is included for the NL-98 in the MLRADS and Argus and for the stock Stratolance R9 on the Dynamo.
-- The open-deck AFV8 chassis has a recessed platform, restored storage details, and visible wear across the top deck.
-
-## Distribution and credits
-
-This project is an unofficial community modification and is not affiliated with, sponsored by, or endorsed by Shockfront Studios Pty Ltd. Nuclear Option's original game assets and designs are © 2026 Shockfront Studios Pty Ltd. All rights reserved. The game's and studio's names are their trademarks. Contributors retain the applicable rights to their own mod content. [Nuclear Option EULA](https://store.steampowered.com/eula/2168680_eula_0)
-
-The pack is free and requires a legitimate installation of the game. It was developed with substantial generative AI assistance in code, modeling, textures, integration and testing.
-
-[Runtime source and build instructions](runtime/README.md) · [Asset provenance](ASSET-PROVENANCE.md) · [Third-party notices](THIRD-PARTY-NOTICES.md)
+[Source and build instructions](runtime/README.md) · [Asset provenance](ASSET-PROVENANCE.md) · [Third-party notices](THIRD-PARTY-NOTICES.md)

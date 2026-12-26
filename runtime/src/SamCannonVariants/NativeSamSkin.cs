@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Japensou.NuclearOption.Assets;
+using JpT.Mods.NuclearOption.Assets;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Japensou.NuclearOption.GroundUnits
+namespace JpT.Mods.NuclearOption.GroundUnits
 {
     internal static class NativeSamSkin
     {

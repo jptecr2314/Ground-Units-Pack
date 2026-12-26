@@ -1,10 +1,10 @@
 using System;using System.Linq;using System.Collections.Generic;using BepInEx;using HarmonyLib;using Mirage;using UnityEngine;using Object=UnityEngine.Object;
-namespace Japensou.NuclearOption.Dual30 {
- [BepInPlugin("br.japensou.nuclearoption.afv8dual30","AFV8-30 Terminator","0.1.1")]
+namespace JpT.Mods.NuclearOption.Dual30 {
+ [BepInPlugin("br.jpt.mods.nuclearoption.afv8dual30","AFV8-30 Terminator","0.1.1")]
  [BepInDependency("com.nikkorap.blueprinter")]
  public sealed class Dual30Plugin:BaseUnityPlugin {
   public const string Key="jp_afv8_dual30",MountKey="jp_afv8_dual30_mount";static Dual30Plugin instance;Harmony harmony;public static string RegistrationError{get;private set;}
-  void Awake(){instance=this;harmony=new Harmony("br.japensou.nuclearoption.afv8dual30");harmony.Patch(AccessTools.Method(typeof(Turret),"FixedUpdate"),transpiler:new HarmonyMethod(typeof(Dual30FireSafety),nameof(Dual30FireSafety.Transpile)){after=new[]{"br.japensou.nuclearoption.afv8gmc","br.japensou.nuclearoption.afv8spg127"}});harmony.Patch(AccessTools.Method(AccessTools.TypeByName("Blueprinter.Ops.EncyclopediaLoader"),"Load"),postfix:new HarmonyMethod(typeof(Dual30Plugin),nameof(Loaded)){priority=Priority.Last});}
+  void Awake(){instance=this;harmony=new Harmony("br.jpt.mods.nuclearoption.afv8dual30");harmony.Patch(AccessTools.Method(typeof(Turret),"FixedUpdate"),transpiler:new HarmonyMethod(typeof(Dual30FireSafety),nameof(Dual30FireSafety.Transpile)){after=new[]{"br.jpt.mods.nuclearoption.afv8gmc","br.jpt.mods.nuclearoption.afv8spg127"}});harmony.Patch(AccessTools.Method(AccessTools.TypeByName("Blueprinter.Ops.EncyclopediaLoader"),"Load"),postfix:new HarmonyMethod(typeof(Dual30Plugin),nameof(Loaded)){priority=Priority.Last});}
   static void Loaded(Encyclopedia __0){if(__0.weaponMounts==null||!__0.weaponMounts.Any(m=>m&&m.jsonKey==MountKey))return;try{Register(__0);RegistrationError=null;}catch(Exception e){RegistrationError=e.ToString();instance.Logger.LogError("DUAL30_REGISTRATION_FAILED "+e);}}
   static object Get(object o,string f)=>AccessTools.Field(o.GetType(),f).GetValue(o);static void Set(object o,string f,object v)=>AccessTools.Field(o.GetType(),f).SetValue(o,v);
   public static VehicleDefinition Register(Encyclopedia e){

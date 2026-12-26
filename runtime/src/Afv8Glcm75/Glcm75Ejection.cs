@@ -1,5 +1,5 @@
 using UnityEngine;
-namespace Japensou.NuclearOption.Glcm75 {
+namespace JpT.Mods.NuclearOption.Glcm75 {
  // A short launch guide. Only this private GLCM-75 clone delays motor/steering.
  public sealed class Glcm75Ejection:MonoBehaviour {
   public float clearDistance=4.2f,speed=20;

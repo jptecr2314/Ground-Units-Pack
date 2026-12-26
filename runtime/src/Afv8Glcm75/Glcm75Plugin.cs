@@ -6,8 +6,8 @@ using HarmonyLib;
 using Mirage;
 using NuclearOption.SavedMission;
 using UnityEngine;
-namespace Japensou.NuclearOption.Glcm75 {
- [BepInPlugin("br.japensou.nuclearoption.afv8glcm75","AFV8 GLCM-225 Ground AI","0.3.7")]
+namespace JpT.Mods.NuclearOption.Glcm75 {
+ [BepInPlugin("br.jpt.mods.nuclearoption.afv8glcm75","AFV8 GLCM-225 Ground AI","0.3.7")]
  [BepInDependency("com.nikkorap.blueprinter")]
  public sealed class Glcm75Plugin:BaseUnityPlugin {
   public const string MissileDisplayName="GLCM-225";
@@ -20,7 +20,7 @@ namespace Japensou.NuclearOption.Glcm75 {
   internal static void Unbind(Turret turret,Glcm75AiLauncher launcher){if(!ReferenceEquals(turret,null)&&bindings.TryGetValue(turret,out var old)&&ReferenceEquals(old,launcher))bindings.Remove(turret);}
   internal static void AddGuide(Missile missile,Glcm75Ejection guide){if(missile)guides[missile]=guide;}
   internal static void RemoveGuide(Missile missile,Glcm75Ejection guide){if(!ReferenceEquals(missile,null)&&guides.TryGetValue(missile,out var old)&&ReferenceEquals(old,guide))guides.Remove(missile);}
-  void Awake(){instance=this;harmony=new Harmony("br.japensou.nuclearoption.afv8glcm75");var loader=AccessTools.TypeByName("Blueprinter.Ops.EncyclopediaLoader");harmony.Patch(AccessTools.Method(loader,"Load"),postfix:new HarmonyMethod(typeof(Glcm75Plugin),nameof(Loaded)){priority=Priority.Last});harmony.Patch(AccessTools.Method(typeof(Missile),"FixedUpdate"),prefix:new HarmonyMethod(typeof(Glcm75Plugin),nameof(MissileStep)));harmony.Patch(AccessTools.Method(typeof(Spawner),"SpawnMissile",new[]{typeof(MissileDefinition),typeof(Vector3),typeof(Quaternion),typeof(Vector3),typeof(Unit),typeof(Unit)}),postfix:new HarmonyMethod(typeof(Glcm75Plugin),nameof(Spawned)));
+  void Awake(){instance=this;harmony=new Harmony("br.jpt.mods.nuclearoption.afv8glcm75");var loader=AccessTools.TypeByName("Blueprinter.Ops.EncyclopediaLoader");harmony.Patch(AccessTools.Method(loader,"Load"),postfix:new HarmonyMethod(typeof(Glcm75Plugin),nameof(Loaded)){priority=Priority.Last});harmony.Patch(AccessTools.Method(typeof(Missile),"FixedUpdate"),prefix:new HarmonyMethod(typeof(Glcm75Plugin),nameof(MissileStep)));harmony.Patch(AccessTools.Method(typeof(Spawner),"SpawnMissile",new[]{typeof(MissileDefinition),typeof(Vector3),typeof(Quaternion),typeof(Vector3),typeof(Unit),typeof(Unit)}),postfix:new HarmonyMethod(typeof(Glcm75Plugin),nameof(Spawned)));
    harmony.Patch(AccessTools.Method(typeof(OpticalSeekerCruiseMissile),"Initialize"),postfix:new HarmonyMethod(typeof(Glcm75FlightProfile),nameof(Glcm75FlightProfile.Initialized)));
    harmony.Patch(AccessTools.Method(typeof(OpticalSeekerCruiseMissile),"TerrainWaypoint"),prefix:new HarmonyMethod(typeof(Glcm75FlightProfile),nameof(Glcm75FlightProfile.RefreshTerrain)),transpiler:new HarmonyMethod(typeof(Glcm75FlightProfile),nameof(Glcm75FlightProfile.TerrainInstructions)));
    harmony.Patch(AccessTools.Method(typeof(Turret),"AimTurret",new[]{typeof(Vector3)}),prefix:new HarmonyMethod(typeof(Glcm75Plugin),nameof(AimVector)));

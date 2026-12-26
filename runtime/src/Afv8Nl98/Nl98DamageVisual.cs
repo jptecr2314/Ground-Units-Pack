@@ -1,5 +1,5 @@
 using UnityEngine;
-namespace Japensou.NuclearOption.Nl98 {
+namespace JpT.Mods.NuclearOption.Nl98 {
     // Per-part appearance only. Native UnitPart remains the damage authority.
     public sealed class Nl98DamageVisual:MonoBehaviour {
         public UnitPart part;

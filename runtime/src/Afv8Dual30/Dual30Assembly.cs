@@ -1,5 +1,5 @@
 using System;using System.Linq;using UnityEngine;using HarmonyLib;
-namespace Japensou.NuclearOption.Dual30 {
+namespace JpT.Mods.NuclearOption.Dual30 {
  public sealed class Dual30Mount:WeaponMount{}
  [DefaultExecutionOrder(-1900)] public sealed class Dual30Assembly:MonoBehaviour {
   public Transform yaw,pitch,recoil;public Transform[] gunMuzzles,pods,launchMuzzles;public Mesh chassisMesh;public Material[] chassisMaterials;

@@ -1,5 +1,5 @@
 using System;using System.Collections.Generic;using System.Runtime.CompilerServices;using UnityEngine;using HarmonyLib;
-namespace Japensou.NuclearOption.StrategicLaser300M {
+namespace JpT.Mods.NuclearOption.StrategicLaser300M {
  // One selected target per installation. Geometry scan is cached; surface queries
  // are bounded to 10 Hz and never raycast through terrain on the damage path.
  public sealed class StrategicBodyAim {

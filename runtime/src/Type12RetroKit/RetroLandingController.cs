@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-namespace Japensou.NuclearOption.Type12Retro
+namespace JpT.Mods.NuclearOption.Type12Retro
 {
     public sealed class RetroLandingController : MonoBehaviour
     {

@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using HarmonyLib;
 using UnityEngine;
-namespace Japensou.NuclearOption.Glcm75 {
+namespace JpT.Mods.NuclearOption.Glcm75 {
  public sealed class Glcm75Visual:MonoBehaviour {
   static Mesh finishedExhaustMesh;static Material finishedExhaustMaterial;
   public static void FinishExhaust(GameObject root){

@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
-using Japensou.NuclearOption.Assets;
+using JpT.Mods.NuclearOption.Assets;
 using Object=UnityEngine.Object;
 
 namespace Jpt.GroundUnits.Anvil30

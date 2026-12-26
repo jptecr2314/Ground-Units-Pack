@@ -1,6 +1,6 @@
 using System;using System.Linq;using BepInEx;using HarmonyLib;using Mirage;using UnityEngine;
-namespace Japensou.NuclearOption.Mrls {
- [BepInPlugin("br.japensou.nuclearoption.afv8mrls","AFV8 MLRS","0.1.5")]
+namespace JpT.Mods.NuclearOption.Mrls {
+ [BepInPlugin("br.jpt.mods.nuclearoption.afv8mrls","AFV8 MLRS","0.1.5")]
  [BepInDependency("com.nikkorap.blueprinter")]
  public sealed class MrlsPlugin:BaseUnityPlugin {
   public const string Key="jp_afv8_mrls60",MountKey="jp_afv8_mrls60_mount";
@@ -14,7 +14,7 @@ namespace Japensou.NuclearOption.Mrls {
   public static void AddGuide(Missile m,MrlsEjection g){if(m&&g)guides[m]=g;}
   public static void RemoveGuide(Missile m,MrlsEjection g){if(!ReferenceEquals(m,null)&&guides.TryGetValue(m,out var current)&&ReferenceEquals(current,g))guides.Remove(m);}
   public static bool SurfaceEligible(Unit u){return MlrsFireSafety.LandTarget(u);}
-  void Awake(){instance=this;harmony=new Harmony("br.japensou.nuclearoption.afv8mrls");GroundLaunchStop.Install(harmony);harmony.Patch(AccessTools.Method(typeof(Turret),"AssessTargetPriority"),prefix:new HarmonyMethod(typeof(MrlsPlugin),nameof(Assess)));
+  void Awake(){instance=this;harmony=new Harmony("br.jpt.mods.nuclearoption.afv8mrls");GroundLaunchStop.Install(harmony);harmony.Patch(AccessTools.Method(typeof(Turret),"AssessTargetPriority"),prefix:new HarmonyMethod(typeof(MrlsPlugin),nameof(Assess)));
    harmony.Patch(AccessTools.Method(AccessTools.TypeByName("Blueprinter.Ops.EncyclopediaLoader"),"Load"),postfix:new HarmonyMethod(typeof(MrlsPlugin),nameof(Loaded)){priority=Priority.Last});
    harmony.Patch(AccessTools.Method(typeof(Turret),"AimTurret",new[]{typeof(Vector3)}),prefix:new HarmonyMethod(typeof(MrlsPlugin),nameof(AimVector)));
    harmony.Patch(AccessTools.Method(typeof(Turret),"AimTurret",new[]{typeof(WeaponStation)}),prefix:new HarmonyMethod(typeof(MrlsPlugin),nameof(AimStation)));

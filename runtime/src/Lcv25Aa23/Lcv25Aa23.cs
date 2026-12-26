@@ -8,13 +8,13 @@ using Mirage;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Japensou.NuclearOption.Lcv25Aa23
+namespace JpT.Mods.NuclearOption.Lcv25Aa23
 {
     [BepInPlugin(Id, "LCV-25 AA 23 mm", Version)]
     [BepInDependency("com.nikkorap.blueprinter")]
     public sealed class Lcv25Aa23 : BaseUnityPlugin
     {
-        public const string Id = "br.japensou.nuclearoption.lcv25aa23";
+        public const string Id = "br.jpt.mods.nuclearoption.lcv25aa23";
         public const string Version = "0.1.3";
         public const string Key = "jp_lcv25_aa23";
         public static string RegistrationError { get; private set; }

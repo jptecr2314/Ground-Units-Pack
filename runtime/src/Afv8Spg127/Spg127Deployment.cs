@@ -4,7 +4,7 @@ using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 
-namespace Japensou.NuclearOption.Spg127 {
+namespace JpT.Mods.NuclearOption.Spg127 {
  // Pause native steering, not the Rigidbody. Returning None is the native
  // no-route input to GroundVehicle's job and lets its own physics brake.
  // Keeping the route intact also preserves commands received while paused.

@@ -1,7 +1,7 @@
 using System;
 using HarmonyLib;
 using UnityEngine;
-namespace Japensou.NuclearOption.Nl98 {
+namespace JpT.Mods.NuclearOption.Nl98 {
  [DefaultExecutionOrder(150)]
  public sealed class IrmSelfDefenseLauncher:MissileLauncher {
   public Turret defenseTurret;

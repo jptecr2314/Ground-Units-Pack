@@ -8,13 +8,13 @@ using Mirage;
 using Newtonsoft.Json;
 using UnityEngine;
 
-namespace Japensou.NuclearOption.GroundUnits
+namespace JpT.Mods.NuclearOption.GroundUnits
 {
     [BepInPlugin(Id, "Ground Units SAM cannon variants", "0.1.2")]
     [BepInDependency("com.nikkorap.blueprinter")]
     public sealed class SamCannonVariants : BaseUnityPlugin
     {
-        public const string Id = "br.japensou.nuclearoption.groundunits.samcannons";
+        public const string Id = "br.jpt.mods.nuclearoption.groundunits.samcannons";
         public const string AfvKey = "jp_afv8_madgms";
         public const string LinebreakerKey = "jp_linebreaker_sam_t";
         static SamCannonVariants instance;

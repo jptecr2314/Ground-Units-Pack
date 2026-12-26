@@ -8,12 +8,12 @@ using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine;
 
-namespace Japensou.NuclearOption.StrategicLaser300M
+namespace JpT.Mods.NuclearOption.StrategicLaser300M
 {
-    [BepInPlugin("br.japensou.nuclearoption.strategiclaser300m", "Strategic Laser 300 m", "0.1.18")]
+    [BepInPlugin("br.jpt.mods.nuclearoption.strategiclaser300m", "Strategic Laser 300 m", "0.1.18")]
     [BepInDependency("com.nikkorap.blueprinter")]
-    [BepInDependency("br.japensou.nuclearoption.strategiclaser15tj", BepInDependency.DependencyFlags.SoftDependency)]
-    [BepInDependency("br.japensou.nuclearoption.afv8spg127", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("br.jpt.mods.nuclearoption.strategiclaser15tj", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("br.jpt.mods.nuclearoption.afv8spg127", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class StrategicLaserPlugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log;
@@ -26,6 +26,23 @@ namespace Japensou.NuclearOption.StrategicLaser300M
         Harmony harmony;
         void Awake()
         {
+            // Import a single legacy file on first launch. Existing choices take precedence.
+            try {
+                var previous = System.Array.FindAll(System.IO.Directory.GetFiles(BepInEx.Paths.ConfigPath, "*.nuclearoption.strategiclaser300m.cfg"),
+                    f => System.Text.RegularExpressions.Regex.IsMatch(System.IO.Path.GetFileName(f),
+                        @"\Abr\.[a-zA-Z0-9_-]+\.nuclearoption\.strategiclaser300m\.cfg\z") &&
+                        (System.IO.File.GetAttributes(f) & System.IO.FileAttributes.ReparsePoint)==0);
+                if(!System.IO.File.Exists(Config.ConfigFilePath) && previous.Length==1){
+                    string temp=Config.ConfigFilePath+"."+System.Guid.NewGuid().ToString("N")+".tmp";
+                    try {
+                        System.IO.File.Copy(previous[0],temp,false);
+                        System.IO.File.Move(temp,Config.ConfigFilePath);
+                        Config.Reload();
+                        Logger.LogInfo("Imported previous settings for strategiclaser300m.");
+                    } finally { if(System.IO.File.Exists(temp)) System.IO.File.Delete(temp); }
+                }
+            } catch(System.Exception ex){ Logger.LogWarning("Configuration import failed: "+ex.Message); }
+
             Log = Logger;
             EnableVisual=Config.Bind("Visual","ExposureEnabled",true,"Native optical exposure and HDR beam effects.");VisualStrength=Config.Bind("Visual","ExposureStrength",1f,new ConfigDescription("Brightness contribution of this laser;0 disables glare.",new AcceptableValueRange<float>(0,1.5f)));
             SoundVolume=Config.Bind("Audio","Volume",.75f,new ConfigDescription("Master level for this weapon, routed through native heavy SFX. Zero mutes it.",new AcceptableValueRange<float>(0,1)));
@@ -44,7 +61,7 @@ namespace Japensou.NuclearOption.StrategicLaser300M
             FallbackRange = Config.Bind("Weather", "UnavailableWeatherRangeMetres", 60000f, new ConfigDescription("Conservative fallback while the native LevelInfo/CloudLayer weather data is unavailable.", new AcceptableValueRange<float>(1000f, 120000f)));
             MinAircraftLength = Config.Bind("Targeting", "MinimumAircraftLengthMetres", 25f, new ConfigDescription("An aircraft is eligible if its definition meets this length OR the minimum wingspan.", new AcceptableValueRange<float>(1f, 200f)));
             MinAircraftSpan = Config.Bind("Targeting", "MinimumAircraftWingspanMetres", 24f, new ConfigDescription("Minimum width/wingspan alternative for aircraft eligibility. Ships are eligible; ground vehicles and missiles are not.", new AcceptableValueRange<float>(1f, 200f)));
-            harmony = new Harmony("br.japensou.nuclearoption.strategiclaser300m");
+            harmony = new Harmony("br.jpt.mods.nuclearoption.strategiclaser300m");
             InstallPatches(harmony, Logger);
         }
         public static void InstallPatches(Harmony patcher, ManualLogSource logger = null)
@@ -66,7 +83,7 @@ namespace Japensou.NuclearOption.StrategicLaser300M
             var fixedUpdate = AccessTools.Method(typeof(Turret), "FixedUpdate");
             var patches = Harmony.GetPatchInfo(fixedUpdate);
             MethodInfo sharedTrace = null;
-            foreach (var typeName in new[]{"Japensou.NuclearOption.StrategicLaser15TJ.StrategicLaserPatches","Japensou.NuclearOption.Spg127.Spg127FireSafety"}) {
+            foreach (var typeName in new[]{"JpT.Mods.NuclearOption.StrategicLaser15TJ.StrategicLaserPatches","JpT.Mods.NuclearOption.Spg127.Spg127FireSafety"}) {
                 var sharedType=AccessTools.TypeByName(typeName);
                 if(sharedType==null||patches==null)continue;
                 foreach(var patch in patches.Transpilers)if(patch.PatchMethod.DeclaringType==sharedType)sharedTrace=AccessTools.Method(sharedType,"Trace");

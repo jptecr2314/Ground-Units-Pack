@@ -1,5 +1,5 @@
 using UnityEngine;using UnityEngine.Rendering;
-namespace Japensou.NuclearOption.StrategicLaser300M {
+namespace JpT.Mods.NuclearOption.StrategicLaser300M {
  public sealed class StrategicBeamLayers {
   Material core,halo,outer,flare;Texture2D strip,disc;LineRenderer c,h,o;LineRenderer[] filaments;Vector3[][] buffers;Transform lens;Mesh quad;
   static Material Make(Shader shader,Texture2D tex,Color color){var m=new Material(shader);m.name="SL300 additive beam";m.SetFloat("_Surface",1);m.SetFloat("_Blend",2);m.SetInt("_SrcBlend",(int)BlendMode.SrcAlpha);m.SetInt("_DstBlend",(int)BlendMode.One);m.SetInt("_ZWrite",0);m.SetInt("_Cull",0);m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");m.SetOverrideTag("RenderType","Transparent");m.renderQueue=3000;if(m.HasProperty("_BaseMap"))m.SetTexture("_BaseMap",tex);if(m.HasProperty("_MainTex"))m.SetTexture("_MainTex",tex);Colour(m,color);return m;}

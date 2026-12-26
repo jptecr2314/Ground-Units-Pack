@@ -1,5 +1,5 @@
 using System.Collections.Generic;using UnityEngine;using NuclearOption.Effects;
-namespace Japensou.NuclearOption.StrategicLaser300M {
+namespace JpT.Mods.NuclearOption.StrategicLaser300M {
  public sealed class StrategicLaserGrounding:MonoBehaviour {
   public StrategicLaserController controller;GameObject proxy;
   public bool Applied{get;private set;}public bool NativeGrassBlocker=>proxy&&proxy.GetComponent<TerrainHeightMapBlocker>();public float LiftMetres=>0;public string Status{get;private set;}

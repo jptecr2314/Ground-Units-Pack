@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
 #if MLRS_LR
-namespace Japensou.NuclearOption.MrlsLr {
+namespace JpT.Mods.NuclearOption.MrlsLr {
 #else
-namespace Japensou.NuclearOption.Mrls {
+namespace JpT.Mods.NuclearOption.Mrls {
 #endif
  // Compiled separately in each launcher DLL. Cache only these launchers;
  // native routing and physics remain responsible for braking and travel.

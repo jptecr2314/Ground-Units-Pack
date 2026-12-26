@@ -4,18 +4,18 @@ using System.IO;
 using System.Linq;
 using BepInEx;
 using HarmonyLib;
-using Japensou.NuclearOption.Assets;
+using JpT.Mods.NuclearOption.Assets;
 using Newtonsoft.Json;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace Japensou.NuclearOption.GroundUnits
+namespace JpT.Mods.NuclearOption.GroundUnits
 {
     [BepInPlugin(Id, "Ground Units native fittings", "0.1.0")]
     [BepInDependency("com.nikkorap.blueprinter")]
     public sealed class NativeMeshFinishesPlugin : BaseUnityPlugin
     {
-        const string Id = "br.japensou.nuclearoption.groundunits.meshfinishes";
+        const string Id = "br.jpt.mods.nuclearoption.groundunits.meshfinishes";
         const string Recipe = "GroundUnits.meshfinishes";
         static NativeMeshFinishesPlugin instance;
         Harmony harmony;

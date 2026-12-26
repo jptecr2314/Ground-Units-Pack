@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using HarmonyLib;
 using UnityEngine;
-namespace Japensou.NuclearOption.Glcm75 {
+namespace JpT.Mods.NuclearOption.Glcm75 {
  // Independent, fictional Nuclear Option game settings; native code supplies the simulation.
  public static class Glcm75GameplayProfile {
   public const float Blast=225,Penetration=450,Signature=.004f,Cost=.9f,RoundMass=400;

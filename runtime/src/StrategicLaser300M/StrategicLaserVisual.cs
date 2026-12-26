@@ -1,5 +1,5 @@
 using System;using System.Reflection;using UnityEngine;using HarmonyLib;using UnityEngine.Rendering;
-namespace Japensou.NuclearOption.StrategicLaser300M {
+namespace JpT.Mods.NuclearOption.StrategicLaser300M {
  public sealed class StrategicLaserVisual:MonoBehaviour {
   public StrategicLaserController controller;
   public Light Emitter{get;private set;}public Light Beam{get;private set;}public Light Impact{get;private set;}

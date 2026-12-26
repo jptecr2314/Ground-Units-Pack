@@ -8,13 +8,13 @@ using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Japensou.NuclearOption.Assets
+namespace JpT.Mods.NuclearOption.Assets
 {
     [BepInPlugin(Id, "Ground Units Pack native NL-98 visuals", "0.1.0")]
     [BepInDependency("com.nikkorap.blueprinter")]
     public sealed class Nl98NativeArt : BaseUnityPlugin
     {
-        public const string Id = "br.japensou.nuclearoption.groundunits.nativemissile";
+        public const string Id = "br.jpt.mods.nuclearoption.groundunits.nativemissile";
         const string Prefix = "JP_GROUND_UNITS_NL98_MESH_";
         static Nl98NativeArt instance;
         readonly Dictionary<string, Mesh> generated = new Dictionary<string, Mesh>();

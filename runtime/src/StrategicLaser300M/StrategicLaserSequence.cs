@@ -1,5 +1,5 @@
 using System;using System.Linq;using UnityEngine;using UnityEngine.Rendering;
-namespace Japensou.NuclearOption.StrategicLaser300M {
+namespace JpT.Mods.NuclearOption.StrategicLaser300M {
  public sealed class StrategicLaserSequence:MonoBehaviour {
   public StrategicLaserController controller;public bool IsCharging{get;private set;}public Unit PendingTarget{get;private set;}
   public int Preparations{get;private set;}public int AbortedPreparations{get;private set;}public int Releases{get;private set;}public int VentBursts{get;private set;}

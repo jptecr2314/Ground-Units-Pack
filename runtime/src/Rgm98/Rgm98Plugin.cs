@@ -6,13 +6,13 @@ using HarmonyLib;
 using Mirage;
 using UnityEngine;
 
-namespace Japensou.NuclearOption.Rgm98
+namespace JpT.Mods.NuclearOption.Rgm98
 {
     [BepInPlugin(PluginId, "RGM-98", "0.3.0")]
     [BepInDependency("com.nikkorap.blueprinter")]
     public sealed class Rgm98Plugin : BaseUnityPlugin
     {
-        public const string PluginId = "br.japensou.nuclearoption.rgm98";
+        public const string PluginId = "br.jpt.mods.nuclearoption.rgm98";
         public const string MissileKey = "JP_RGM98";
         private const string DisplayName = "RGM-98";
         private const int PrefabHash = 0x49699841;

@@ -1,5 +1,5 @@
 using System;using System.Collections.Generic;using HarmonyLib;using UnityEngine;
-namespace Japensou.NuclearOption.StrategicLaser300M {
+namespace JpT.Mods.NuclearOption.StrategicLaser300M {
  public partial class StrategicLaserController {
   readonly List<Unit> automaticContacts=new List<Unit>();
   static readonly FiringCone[] NoCones=new FiringCone[0];

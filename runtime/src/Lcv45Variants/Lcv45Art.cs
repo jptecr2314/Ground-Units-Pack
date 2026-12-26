@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Japensou.NuclearOption.Lcv45
+namespace JpT.Mods.NuclearOption.Lcv45
 {
     public sealed class Lcv45Mount : WeaponMount { }
 

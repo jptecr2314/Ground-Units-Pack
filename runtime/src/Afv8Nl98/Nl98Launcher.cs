@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using HarmonyLib;
 using UnityEngine;
-namespace Japensou.NuclearOption.Nl98 {
+namespace JpT.Mods.NuclearOption.Nl98 {
     public sealed class Nl98Launcher:MissileLauncher {
         public Transform[] hatches,storedPositions;
         public GameObject previewPrefab;

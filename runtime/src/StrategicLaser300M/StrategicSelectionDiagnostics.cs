@@ -4,7 +4,7 @@ using HarmonyLib;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
-namespace Japensou.NuclearOption.StrategicLaser300M {
+namespace JpT.Mods.NuclearOption.StrategicLaser300M {
  // Bounded diagnostics only while this building is selected. No per-frame scans.
  public static class StrategicSelectionDiagnostics {
   static UnitDebug selectedUI;static StrategicLaserController selected;static double nextReport,totalMs,worstMs,uiMs;static int frames,slowFrames,gcStart;

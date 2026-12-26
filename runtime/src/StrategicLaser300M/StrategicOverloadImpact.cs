@@ -1,5 +1,5 @@
 using System;using System.Collections.Generic;using HarmonyLib;using UnityEngine;using UnityEngine.Rendering;
-namespace Japensou.NuclearOption.StrategicLaser300M {
+namespace JpT.Mods.NuclearOption.StrategicLaser300M {
  // Fictional OP-only impact profile. Not a conversion from joules to TNT.
  public sealed class StrategicOverloadImpact:MonoBehaviour {
   StrategicLaserController controller;int lastRelease=-1;bool pending;GlobalPosition point;float fraction;

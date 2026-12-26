@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using HarmonyLib;
 using UnityEngine;
-namespace Japensou.NuclearOption.Glcm75 {
+namespace JpT.Mods.NuclearOption.Glcm75 {
  // Visual-only emitters; actual motor timing and IR sources remain native.
  public static class Glcm75Exhaust {
   static Material ejectionMaterial;

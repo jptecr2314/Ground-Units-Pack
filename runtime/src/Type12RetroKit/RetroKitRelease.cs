@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Japensou.NuclearOption.Type12Retro
+namespace JpT.Mods.NuclearOption.Type12Retro
 {
     // Owns only the authored cosmetic frame. Vehicle physics and native cargo
     // activation remain the caller's responsibility, independent of this effect.

@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
 
-namespace Japensou.NuclearOption.Rgm98
+namespace JpT.Mods.NuclearOption.Rgm98
 {
     public static class Rgm98Visual
     {

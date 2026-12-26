@@ -1,131 +1,138 @@
 {
+  "version": "0.1.8",
   "package": "jpt.groundunits",
-  "version": "0.1.7",
-  "downloadUrl": "https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.7/Jp.T-Ground-Units-Pack-0.1.7-NOMM.zip",
-  "archiveSha256": "d458bac4f9a9d84d84e5e227828fdc141ec678c7e5ca55c1d98624177c1dbb19",
+  "downloadUrl": "https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.8/Jp.T-Ground-Units-Pack-0.1.8-NOMM.zip",
+  "archiveSha256": "560cb401dbead1a1254a36cb6382907eaeb79c20626caf950141a2a69d6565a5",
+  "artifacts": {
+    "BepInEx/plugins/AFV8/Afv8Dual30.dll": "2e7540cac918ce4514e3f3aa3ef733e4e415e693cfc75d594ef907a2a4bc27fe",
+    "BepInEx/plugins/AFV8/Afv8Glcm75.dll": "f2b3749ea763042a29a3a359b6a5ac749c5e5f27b911a37054dd83606a263b5c",
+    "BepInEx/plugins/AFV8/Afv8Gmc.dll": "ad4df08dff0a38e23056ab5d7c3b49311908679ff08bedb0375f5f859672912e",
+    "BepInEx/plugins/AFV8/Afv8Mrls.dll": "63fcc96eb4d76d2aa4ef47d7f48c803022c560ca0fb5f2ba569ab04529b72ad0",
+    "BepInEx/plugins/AFV8/Afv8MrlsLr.dll": "616cc0f7c4cf0a24315058e89167e78f79cfd5bbb9757c45113e0a3e9eb4b27e",
+    "BepInEx/plugins/AFV8/Afv8NativeChassis.dll": "4ff2de9ed7afd5a777782c8bf7f5148a192f6e9a5f9ae4965e42e24719b96b9e",
+    "BepInEx/plugins/AFV8/Afv8Nl98.dll": "7196af8db0c022810a15f7312066af19d372d694d6d10effd6c23a1d3a44c401",
+    "BepInEx/plugins/AFV8/Afv8Pack.dll": "a01fa9ac33cfe235210088daa037d0177b676058349cccd46e388459a2c178de",
+    "BepInEx/plugins/AFV8/Afv8Spg127.dll": "92479f89eda5a1deeeedf988ff3b4e3e57fa8f99d8fac5ec4a38c5e9e8d467c3",
+    "BepInEx/plugins/AFV8/AnvilTwin57.dll": "a25c2ca1b675361fd4a51d115c2fe7adbb2284a45c8e0c45cb0e7f0b40dcdf81",
+    "BepInEx/plugins/AFV8/GroundUnits.dll": "bd2afe9d3d9217e33d83eb032e3971a115d56c27d7c5891fe98a8b45c5a34485",
+    "BepInEx/plugins/AFV8/GroundUnitsCargoProfiles.dll": "a8d8688371f27fbfc83624435da1967331e83e7a7a4d0cff5469e378b420f8cc",
+    "BepInEx/plugins/AFV8/GroundUnitsNativeMeshFinishes.dll": "c6dc315698cd69f2314b01bbe5529e4ea63941f2436ccff9a4db0f4b080f257d",
+    "BepInEx/plugins/AFV8/Jp.T Ground Units Pack_0.1.7.nobp": "2020e9b10722f6b22d94b9899740f4264d0592c63bdc887ae7915ccd8f4586f3",
+    "BepInEx/plugins/AFV8/Lcv25Aa23.dll": "c17b40f239cbb9c4c52d7fd397c1b181e64f6ad2276014862f275565888243cd",
+    "BepInEx/plugins/AFV8/Lcv25Radar.dll": "56b2fbc67fc3aa23f80d8ad73a5731bd0de7351df7088fc35695647ad0f31dbe",
+    "BepInEx/plugins/AFV8/Lcv45Variants.dll": "c945b5253c7440827bbad9498ad5783cb52695803a1ba269a9bdeceec43eb860",
+    "BepInEx/plugins/AFV8/Nl98NativeArt.dll": "a3e19215f25f2d309b2d77576f95850615f27b97c2722c932e79033fef3276ab",
+    "BepInEx/plugins/AFV8/Nl98Smoke.dll": "cbf78cc7629c9cb108df29c529f97a5ab3f08cfcb40198f2330264a0e67205de",
+    "BepInEx/plugins/AFV8/Rgm98.dll": "79b74754a7b3ae2bef19b4846586ceaffc19ea5f2b0061d0445438e5e1024154",
+    "BepInEx/plugins/AFV8/SamCannonVariants.dll": "426231eff6590ebebf40524d23c380f6f80fb5fdad69311e6a8632693b96e851",
+    "BepInEx/plugins/AFV8/StrategicLaser300M.dll": "92d992fdbefb865f22a30fd72480fc36909ca70e80aee3f4bfb5912af8e217e8",
+    "BepInEx/plugins/AFV8/Type12RetroKit.dll": "b2f771a4c23f63e778696484ad668575edd7774049b2c316d532e7e575419dc0",
+    "BepInEx/plugins/AFV8/Afv8Support.dll": "9acbe6284ca9615258f6c99baa35db90c5c0106f58c9cd5d9e698ad4457d09ab",
+    "BepInEx/plugins/AFV8/Anvil30.dll": "83454cd2b3838f269b7f2f58a1cb5a8137021f2a3f519a0e175246126d32f500"
+  },
+  "checks": [
+    "NOMM 5.6.0 local update from 0.1.7",
+    "Clean installation and disable/enable cycle"
+  ],
+  "multiplayer": "Unverified",
   "gameVersion": "0.35.3",
   "blueprinterVersion": "2.2.1",
-  "scope": "ZIP and tested plugin bytes, 23 local builds and one shared runtime",
   "assemblies": [
     {
       "file": "Afv8Dual30.dll",
-      "sha256": "2e3d72cb6f07f30b3439099b6fd3d960f28ed19b3d045496b3539fa2880538a1",
-      "origin": "compiled-from-source"
+      "sha256": "2e7540cac918ce4514e3f3aa3ef733e4e415e693cfc75d594ef907a2a4bc27fe"
     },
     {
       "file": "Afv8Glcm75.dll",
-      "sha256": "52a508e8ff7919fbc3b6951f09085e4663202410db04b91cf7a2eee0020bb0f1",
-      "origin": "compiled-from-source"
+      "sha256": "f2b3749ea763042a29a3a359b6a5ac749c5e5f27b911a37054dd83606a263b5c"
     },
     {
       "file": "Afv8Gmc.dll",
-      "sha256": "0275e2a7e733d784d7c10791909c4a492166546b5b2d5461860ee279db3139bd",
-      "origin": "compiled-from-source"
+      "sha256": "ad4df08dff0a38e23056ab5d7c3b49311908679ff08bedb0375f5f859672912e"
     },
     {
       "file": "Afv8Mrls.dll",
-      "sha256": "793862b30a93664ea8fccb730b311c7a49745b77bfd686207bd8203aa1658464",
-      "origin": "compiled-from-source"
+      "sha256": "63fcc96eb4d76d2aa4ef47d7f48c803022c560ca0fb5f2ba569ab04529b72ad0"
     },
     {
       "file": "Afv8MrlsLr.dll",
-      "sha256": "6099498214074e413635bac91decce375907f34817571effdb4db2c0e9851d25",
-      "origin": "compiled-from-source"
+      "sha256": "616cc0f7c4cf0a24315058e89167e78f79cfd5bbb9757c45113e0a3e9eb4b27e"
     },
     {
       "file": "Afv8NativeChassis.dll",
-      "sha256": "becd4508fb0d6e3cc08f7d64070168ec0a7ee8b476d9853827cda7f5571a5067",
-      "origin": "compiled-from-source"
+      "sha256": "4ff2de9ed7afd5a777782c8bf7f5148a192f6e9a5f9ae4965e42e24719b96b9e"
     },
     {
       "file": "Afv8Nl98.dll",
-      "sha256": "a2ebc55dc6c99acd6fe5a8a7874ff8b389755aebd0340538e08e8a7c26e5b547",
-      "origin": "compiled-from-source"
+      "sha256": "7196af8db0c022810a15f7312066af19d372d694d6d10effd6c23a1d3a44c401"
     },
     {
       "file": "Afv8Pack.dll",
-      "sha256": "75c186f45517468efc933ae5240067ff1891288d1bf39669cee0dd114f36505c",
-      "origin": "compiled-from-source"
+      "sha256": "a01fa9ac33cfe235210088daa037d0177b676058349cccd46e388459a2c178de"
     },
     {
       "file": "Afv8Spg127.dll",
-      "sha256": "db6783df06cccc75f7a14cfb0f0d0cd9bf8df28757bb9bb165793164adc59358",
-      "origin": "compiled-from-source"
+      "sha256": "92479f89eda5a1deeeedf988ff3b4e3e57fa8f99d8fac5ec4a38c5e9e8d467c3"
     },
     {
       "file": "AnvilTwin57.dll",
-      "sha256": "ccbad26f5ef36e6b3896c9459d48837f17dc2cca50ee3cd11736ddbda2a4ee1e",
-      "origin": "compiled-from-source"
-    },
-    {
-      "file": "GroundUnitsNativeMeshFinishes.dll",
-      "sha256": "f32715b2db17e4edc53f30ae227109d08113ae8ce89ad5bb193ae67396d61ba2",
-      "origin": "compiled-from-source"
-    },
-    {
-      "file": "Lcv25Aa23.dll",
-      "sha256": "492e545d98e424acea85b57c0175ffb7a66a57e76765cbe56835fb953a65d8da",
-      "origin": "compiled-from-source"
-    },
-    {
-      "file": "Lcv25Radar.dll",
-      "sha256": "2aeedea6b240219c4254edafc85baa089dd191f76659a2f0640c56ed8dec29e6",
-      "origin": "compiled-from-source"
-    },
-    {
-      "file": "Lcv45Variants.dll",
-      "sha256": "c85f2b2cefe4952c57f555e32471a0ae1d9a0321f2d1594eeeb77f5268a0abd4",
-      "origin": "compiled-from-source"
-    },
-    {
-      "file": "Nl98NativeArt.dll",
-      "sha256": "b9a7657875878482907887918d4defccd03f5eb38de84162be6e12ebb9729b5c",
-      "origin": "compiled-from-source"
-    },
-    {
-      "file": "Nl98Smoke.dll",
-      "sha256": "f6c7ec3fb064b0f80485a34a52d46b1c25a6436da448a391aff3b0e361b9dbfd",
-      "origin": "compiled-from-source"
-    },
-    {
-      "file": "Rgm98.dll",
-      "sha256": "54982863e3b78086221a1a17731ab3323867a8bfe3455d972db6d6a7c0486926",
-      "origin": "compiled-from-source"
-    },
-    {
-      "file": "SamCannonVariants.dll",
-      "sha256": "c1bb930fdaf1bffadc93c04276487e848bd30e6a264f0432a55e6282a9c223f7",
-      "origin": "compiled-from-source"
-    },
-    {
-      "file": "StrategicLaser300M.dll",
-      "sha256": "70838494b9243a8ce9069cb1152cab52eb0047d61d6e6fc28221428931c220d3",
-      "origin": "compiled-from-source"
+      "sha256": "a25c2ca1b675361fd4a51d115c2fe7adbb2284a45c8e0c45cb0e7f0b40dcdf81"
     },
     {
       "file": "GroundUnits.dll",
-      "sha256": "e739f52d56629666785ecfb11d3cdf5642644c3218c8cd0a5b2af10eec53df92",
-      "origin": "compiled-from-source"
-    },
-    {
-      "file": "Type12RetroKit.dll",
-      "sha256": "866b16d8875e4618c595354ae0e60df8d6e30244dc0119d956b072f25d75524a",
-      "origin": "shared-runtime"
+      "sha256": "bd2afe9d3d9217e33d83eb032e3971a115d56c27d7c5891fe98a8b45c5a34485"
     },
     {
       "file": "GroundUnitsCargoProfiles.dll",
-      "sha256": "22bf52af5053db850e78cf004c889b91b4133efbc358a25588b7aef6e12e80c6",
-      "origin": "compiled-from-source"
+      "sha256": "a8d8688371f27fbfc83624435da1967331e83e7a7a4d0cff5469e378b420f8cc"
+    },
+    {
+      "file": "GroundUnitsNativeMeshFinishes.dll",
+      "sha256": "c6dc315698cd69f2314b01bbe5529e4ea63941f2436ccff9a4db0f4b080f257d"
+    },
+    {
+      "file": "Lcv25Aa23.dll",
+      "sha256": "c17b40f239cbb9c4c52d7fd397c1b181e64f6ad2276014862f275565888243cd"
+    },
+    {
+      "file": "Lcv25Radar.dll",
+      "sha256": "56b2fbc67fc3aa23f80d8ad73a5731bd0de7351df7088fc35695647ad0f31dbe"
+    },
+    {
+      "file": "Lcv45Variants.dll",
+      "sha256": "c945b5253c7440827bbad9498ad5783cb52695803a1ba269a9bdeceec43eb860"
+    },
+    {
+      "file": "Nl98NativeArt.dll",
+      "sha256": "a3e19215f25f2d309b2d77576f95850615f27b97c2722c932e79033fef3276ab"
+    },
+    {
+      "file": "Nl98Smoke.dll",
+      "sha256": "cbf78cc7629c9cb108df29c529f97a5ab3f08cfcb40198f2330264a0e67205de"
+    },
+    {
+      "file": "Rgm98.dll",
+      "sha256": "79b74754a7b3ae2bef19b4846586ceaffc19ea5f2b0061d0445438e5e1024154"
+    },
+    {
+      "file": "SamCannonVariants.dll",
+      "sha256": "426231eff6590ebebf40524d23c380f6f80fb5fdad69311e6a8632693b96e851"
+    },
+    {
+      "file": "StrategicLaser300M.dll",
+      "sha256": "92d992fdbefb865f22a30fd72480fc36909ca70e80aee3f4bfb5912af8e217e8"
+    },
+    {
+      "file": "Type12RetroKit.dll",
+      "sha256": "b2f771a4c23f63e778696484ad668575edd7774049b2c316d532e7e575419dc0"
     },
     {
       "file": "Afv8Support.dll",
-      "sha256": "e30d60b28f2d3a1de3c1fd48db38765f2f2276ce7cb05adbc9afac94a67928ad",
-      "origin": "compiled-from-source"
+      "sha256": "9acbe6284ca9615258f6c99baa35db90c5c0106f58c9cd5d9e698ad4457d09ab"
     },
     {
       "file": "Anvil30.dll",
-      "sha256": "5cc5f5b3317722593d29c71b77ac4d330d807e095a115b5d7d9b9e6999ec137d",
-      "origin": "compiled-from-source"
+      "sha256": "83454cd2b3838f269b7f2f58a1cb5a8137021f2a3f519a0e175246126d32f500"
     }
   ]
 }

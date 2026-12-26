@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Japensou.NuclearOption.Assets;
+using JpT.Mods.NuclearOption.Assets;
 using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
 
-namespace Japensou.NuclearOption.Lcv45
+namespace JpT.Mods.NuclearOption.Lcv45
 {
     public sealed partial class Lcv45Plugin
     {

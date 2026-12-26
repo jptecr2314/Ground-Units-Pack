@@ -4,7 +4,7 @@ using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
 
-namespace Japensou.NuclearOption.Spg127 {
+namespace JpT.Mods.NuclearOption.Spg127 {
  // Gun.Fire only arms a trigger. The final authority belongs at the emission
  // loop, before dequeue, effects, replication and the native ammo decrement.
  public static class Spg127ShotGate {

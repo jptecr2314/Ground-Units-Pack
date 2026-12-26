@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using UnityEngine;
-namespace Japensou.NuclearOption.Glcm75 {
+namespace JpT.Mods.NuclearOption.Glcm75 {
  // Native editable material, baked once for all own previews/projectiles.
  public static class Glcm75BodyPaint {
   static Material graphite;

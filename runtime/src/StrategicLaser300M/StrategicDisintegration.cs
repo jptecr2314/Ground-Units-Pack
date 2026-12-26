@@ -1,5 +1,5 @@
 using System;using System.Runtime.CompilerServices;using HarmonyLib;using UnityEngine;using UnityEngine.Rendering;
-namespace Japensou.NuclearOption.StrategicLaser300M {
+namespace JpT.Mods.NuclearOption.StrategicLaser300M {
  // Only a real, direct OP beam contact may mark a part. Radial overload damage,
  // conducted heat and every other laser keep the native fragmentation path.
  public static class StrategicDisintegration {

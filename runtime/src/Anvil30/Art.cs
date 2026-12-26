@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using HarmonyLib;
 using Newtonsoft.Json;
-using Japensou.NuclearOption.Assets;
+using JpT.Mods.NuclearOption.Assets;
 namespace Jpt.GroundUnits.Anvil30 {
  public sealed partial class Vehicle {
 #pragma warning disable 0649

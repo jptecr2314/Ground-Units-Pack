@@ -3,7 +3,7 @@ using System.Linq;
 using HarmonyLib;
 using UnityEngine;
 
-namespace Japensou.NuclearOption.Mrls {
+namespace JpT.Mods.NuclearOption.Mrls {
  // Private variant only. The original AGR-18 and artillery seeker stay intact.
  public static class Igr18Definition {
   public const string Key="jp_igr18";

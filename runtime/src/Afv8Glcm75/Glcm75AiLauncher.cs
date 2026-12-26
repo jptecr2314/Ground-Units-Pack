@@ -3,7 +3,7 @@ using System.Collections;
 using System.Linq;
 using HarmonyLib;
 using UnityEngine;
-namespace Japensou.NuclearOption.Glcm75 {
+namespace JpT.Mods.NuclearOption.Glcm75 {
  // Native ground WeaponStation/Turret chooses targets and initiates every shot.
  // This class only sequences the already-approved moving launcher and hatch.
  public sealed class Glcm75AiLauncher:MissileLauncher {

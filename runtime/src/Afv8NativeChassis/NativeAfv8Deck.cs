@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Japensou.NuclearOption.Assets
+namespace JpT.Mods.NuclearOption.Assets
 {
     internal static class NativeAfv8Deck
     {

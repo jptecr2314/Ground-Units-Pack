@@ -1,6 +1,6 @@
 using System;
 
-namespace Japensou.NuclearOption.Type12Retro
+namespace JpT.Mods.NuclearOption.Type12Retro
 {
     // Cosmetic response only. Never changes the descent controller or fuel.
     internal struct RetroEffectSample

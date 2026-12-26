@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 
-namespace Japensou.NuclearOption.Type12Retro
+namespace JpT.Mods.NuclearOption.Type12Retro
 {
     // Optional integrations may be absent. Cache misses without Harmony's
     // full-type scan/warning, but retry after a late assembly is loaded.

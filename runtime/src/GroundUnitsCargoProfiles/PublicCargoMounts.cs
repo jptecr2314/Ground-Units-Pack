@@ -8,12 +8,12 @@ using HarmonyLib;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace Japensou.NuclearOption.GroundUnits
+namespace JpT.Mods.NuclearOption.GroundUnits
 {
     public sealed partial class CargoProfilesPlugin
     {
         private const string CargoPrefix = "jp_ground_units_cargo_";
-        private const string RetroPluginId = "br.japensou.nuclearoption.type12retro";
+        private const string RetroPluginId = "br.jpt.mods.nuclearoption.type12retro";
         private const string RetroPrefix = "JP_RDK_";
         private const string NativeDonorId = "6x6_1_APC";
         private static readonly AccessTools.FieldRef<GroundVehicle, GameObject> ParachuteSystem =
@@ -162,7 +162,7 @@ namespace Japensou.NuclearOption.GroundUnits
 
             if (!Chainloader.PluginInfos.TryGetValue(RetroPluginId, out var retroPlugin) || !retroPlugin.Instance)
                 yield break;
-            var api = retroPlugin.Instance.GetType().Assembly.GetType("Japensou.NuclearOption.Type12Retro.RetroKitApi");
+            var api = retroPlugin.Instance.GetType().Assembly.GetType("JpT.Mods.NuclearOption.Type12Retro.RetroKitApi");
             var register = api?.GetMethod("RegisterProvidedCargo", BindingFlags.Public | BindingFlags.Static,
                 null, new[] { typeof(WeaponMount) }, null);
             if (register == null)
@@ -289,7 +289,7 @@ namespace Japensou.NuclearOption.GroundUnits
 
         private static void FoldDefenseArms(GameObject source)
         {
-            var armType = AccessTools.TypeByName("Japensou.NuclearOption.Nl98.IrmSelfDefenseLauncher");
+            var armType = AccessTools.TypeByName("JpT.Mods.NuclearOption.Nl98.IrmSelfDefenseLauncher");
             var rest = armType == null ? null : AccessTools.Method(armType, "ReturnToRest", new[] { typeof(float) });
             var angle = armType == null ? null : AccessTools.Property(armType, "ArmFoldAngle");
             if (rest == null || angle == null) throw new InvalidOperationException("Native IRM transport pose is unavailable.");

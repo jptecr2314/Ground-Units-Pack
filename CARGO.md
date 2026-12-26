@@ -19,7 +19,7 @@ Aircraft authors can use the same definitions with UnitCargo.TryAddUnit. Use the
 | `[Parachute]` | `jp_ground_units_cargo_<vehicle jsonKey in invariant lowercase>` |
 | `[RK]` | `JP_RDK_jp_ground_units_cargo_<vehicle jsonKey in invariant lowercase>` |
 
-For the RGM-98, look up `jp_ground_units_cargo_jp_afv8_rgm98` or `JP_RDK_jp_ground_units_cargo_jp_afv8_rgm98` in `Encyclopedia.WeaponLookup` after the catalogue loads. Each mount carries one vehicle, and `MountedCargo.cargo` points to its original vehicle definition. The pack includes the shared Type-12 Retro Landing Kit 0.5.1 runtime.
+For the RGM-98, look up `jp_ground_units_cargo_jp_afv8_rgm98` or `JP_RDK_jp_ground_units_cargo_jp_afv8_rgm98` in `Encyclopedia.WeaponLookup` after the catalogue loads. Each mount carries one vehicle, and `MountedCargo.cargo` points to its original vehicle definition. The pack includes the shared Type-12 Retro Landing Kit 0.5.2 runtime.
 
 On 0.35, reference Type12RetroKit.dll for the single-load MountedCargo component. Native UnitCargo bays use a separate system. Test cargo offline. Multiplayer release is unsupported.
 
@@ -51,7 +51,7 @@ static Sprite GetGroundUnitsIcon(MountedCargo load)
         !plugin.Instance)
         return null;
 
-    var api = plugin.Instance.GetType().Assembly.GetType("Japensou.NuclearOption.GroundUnits.CargoProfiles");
+    var api = plugin.Instance.GetType().Assembly.GetType("JpT.Mods.NuclearOption.GroundUnits.CargoProfiles");
     var args = new object[] { load.cargo.jsonKey, null };
     return api?.GetMethod("TryGetSprite")?.Invoke(null, args) is true ? (Sprite)args[1] : null;
 }

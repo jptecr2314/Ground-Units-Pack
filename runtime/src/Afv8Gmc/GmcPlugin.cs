@@ -1,12 +1,12 @@
 using System;using System.Linq;using BepInEx;using HarmonyLib;using Mirage;using UnityEngine;
 using Object=UnityEngine.Object;
-namespace Japensou.NuclearOption.Gmc {
- [BepInPlugin("br.japensou.nuclearoption.afv8gmc","AFV8 GMC","0.1.1")]
+namespace JpT.Mods.NuclearOption.Gmc {
+ [BepInPlugin("br.jpt.mods.nuclearoption.afv8gmc","AFV8 GMC","0.1.1")]
  [BepInDependency("com.nikkorap.blueprinter")]
  public sealed class GmcPlugin:BaseUnityPlugin {
   public const string Key="jp_afv8_gmc",MountKey="jp_afv8_gmc_mount";static GmcPlugin instance;Harmony harmony;
   public static string RegistrationError{get;private set;}
-  void Awake(){instance=this;harmony=new Harmony("br.japensou.nuclearoption.afv8gmc");harmony.Patch(AccessTools.Method(typeof(Turret),"FixedUpdate"),transpiler:new HarmonyMethod(typeof(GmcFireSafety),nameof(GmcFireSafety.Transpile)){after=new[]{"br.japensou.nuclearoption.afv8spg127"}});harmony.Patch(AccessTools.Method(AccessTools.TypeByName("Blueprinter.Ops.EncyclopediaLoader"),"Load"),postfix:new HarmonyMethod(typeof(GmcPlugin),nameof(Loaded)){priority=Priority.Last});}
+  void Awake(){instance=this;harmony=new Harmony("br.jpt.mods.nuclearoption.afv8gmc");harmony.Patch(AccessTools.Method(typeof(Turret),"FixedUpdate"),transpiler:new HarmonyMethod(typeof(GmcFireSafety),nameof(GmcFireSafety.Transpile)){after=new[]{"br.jpt.mods.nuclearoption.afv8spg127"}});harmony.Patch(AccessTools.Method(AccessTools.TypeByName("Blueprinter.Ops.EncyclopediaLoader"),"Load"),postfix:new HarmonyMethod(typeof(GmcPlugin),nameof(Loaded)){priority=Priority.Last});}
   static void Loaded(Encyclopedia __0){try{Register(__0);}catch(Exception e){RegistrationError=e.ToString();instance.Logger.LogError("GMC_REGISTRATION_FAILED "+e);}}
   public static VehicleDefinition Register(Encyclopedia e){
    if(Encyclopedia.Lookup.TryGetValue(Key,out var found))return(VehicleDefinition)found;

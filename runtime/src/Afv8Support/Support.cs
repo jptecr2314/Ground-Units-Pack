@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using BepInEx;
@@ -8,9 +8,9 @@ using UnityEngine;
 
 namespace Jpt.GroundUnits.Support
 {
-    [BepInPlugin("jpt.groundunits.support", "Jp.T Ground Units Support", "0.1.7")]
+    [BepInPlugin("jpt.groundunits.support", "Jp.T Ground Units Support", "0.1.8")]
     [BepInDependency("com.nikkorap.blueprinter")]
-    [BepInDependency("br.japensou.nuclearoption.groundunits.nativechassis")]
+    [BepInDependency("br.jpt.mods.nuclearoption.groundunits.nativechassis")]
     public class Support : BaseUnityPlugin
     {
         Harmony patches;
@@ -20,14 +20,30 @@ namespace Jpt.GroundUnits.Support
             patches.Patch(AccessTools.Method("Blueprinter.Ops.EncyclopediaLoader:Load"),
                 postfix: new HarmonyMethod(typeof(Support),nameof(Register)) { priority=Priority.Low });
         }
+        // Resolve after BepInEx has loaded all optional plugins.
+        void Start()
+        {
+            var driver=AccessTools.TypeByName("PlayableVehicles.VehicleDriver");
+            if(driver==null || !typeof(MonoBehaviour).IsAssignableFrom(driver))return;
+            OpticalMast.DriverType=driver;
+            var deploy=AccessTools.TypeByName("PlayableVehicles.VehicleDeploy");
+            var toggle=deploy==null?null:AccessTools.Method(deploy,"Toggle",new[]{typeof(GroundVehicle),driver});
+            if(toggle==null){Logger.LogWarning("Recon: Playable Vehicles deploy action unavailable");return;}
+            patches.Patch(toggle,prefix:new HarmonyMethod(typeof(Support),nameof(DeployRecon)));
+        }
+        static bool DeployRecon(GroundVehicle __0,MonoBehaviour __1)
+        {
+            if(!__0 || !__1 || !__0.TryGetComponent<OpticalMast>(out var mast) || __1.gameObject!=__0.gameObject)return true;
+            mast.ToggleMast();
+            return false;
+        }
         void OnDestroy() => patches?.UnpatchSelf();
         static void Set(object obj,string name,object value) => AccessTools.Field(obj.GetType(),name).SetValue(obj,value);
         // Keep the complete APC sides, rear door, native paint and tangents. Remove
         // only the external bins, whip and bracket under the conformal cabinets.
         static Mesh ClosedHull(Mesh stock)
         {
-            var reader=AccessTools.TypeByName("Japensou.NuclearOption.Assets.NativeMeshCopy");
-            var hull=(Mesh)AccessTools.Method(reader,"Read").Invoke(null,new object[]{stock});
+            var hull=JpT.Mods.NuclearOption.Assets.NativeMeshCopy.Read(stock);
             var points=hull.vertices;
             int Fitting(Vector3 p){
                 if(p.z < -3.60f || p.z > -2.12f || p.y < .24f)return 0;
@@ -156,6 +172,38 @@ namespace Jpt.GroundUnits.Support
     }
     public sealed class OpticalMast : MonoBehaviour
     {
+        internal static Type DriverType;
+        bool driving,handedBack,stowed;
+        float stillTime;
+        bool AtRest()=>unit.rb && unit.rb.linearVelocity.sqrMagnitude<.25f && !unit.IsSlung();
+        internal void ToggleMast(){
+            if(!unit || unit.disabled || !AtRest())return;
+            stowed=!stowed && (extension>0 || stillTime>=1f);
+            stillTime=1f;
+        }
+        bool Parked(){
+            // PV suspends GroundVehicle and clears its job flag even at rest.
+            // Never write that network flag or take over the AI's job.
+            bool player=DriverType!=null && !unit.enabled &&
+                GetComponent(DriverType) is Behaviour driver && driver.isActiveAndEnabled;
+            if(driving && !player){
+                stowed=false;
+                handedBack=true;
+            }
+            driving=player;
+            if(!player && unit.NetworknetworkStationary)handedBack=false;
+            if(!player && !handedBack){
+                stillTime=0;
+                return unit.NetworknetworkStationary && unit.speed<.5f;
+            }
+            if(!AtRest() || unit.disabled){
+                stillTime=0;
+                stowed=handedBack=false;
+                return false;
+            }
+            stillTime+=Time.deltaTime;
+            return !stowed && stillTime>=1f;
+        }
         public GroundVehicle unit;
         public TargetDetector sensor;
         public Transform outer,inner,head,pitch,scanner;
@@ -200,7 +248,7 @@ namespace Jpt.GroundUnits.Support
                 if(sensor)sensor.activated=false;
                 return;
             }
-            bool up=!unit.disabled && unit.NetworknetworkStationary && unit.speed<.5f && sensor.IsOperational();
+            bool up=Parked() && !unit.disabled && sensor.IsOperational();
             float target=up?1:0;
             if(extension!=target){
                 extension=Mathf.MoveTowards(extension,target,Time.deltaTime*.42f);
@@ -222,6 +270,8 @@ namespace Jpt.GroundUnits.Support
             }
         }
         void OnDisable(){
+            driving=handedBack=stowed=false;
+            stillTime=0;
             if(sensor)sensor.activated=false;
             if(pitch)pitch.localRotation=Quaternion.identity;
             angle=phase=resumeAt=0;
@@ -306,3 +356,4 @@ namespace Jpt.GroundUnits.Support
         void OnDisable(){contact=null;heading=0;}
     }
 }
+

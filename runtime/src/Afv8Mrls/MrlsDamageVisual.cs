@@ -1,5 +1,5 @@
 using UnityEngine;
-namespace Japensou.NuclearOption.Mrls {
+namespace JpT.Mods.NuclearOption.Mrls {
     // Per-part appearance only. Native UnitPart remains the damage authority.
     public sealed class MrlsDamageVisual:MonoBehaviour {
         public UnitPart part;

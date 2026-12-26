@@ -9,13 +9,13 @@ using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Japensou.NuclearOption.GroundUnits
+namespace JpT.Mods.NuclearOption.GroundUnits
 {
     [BepInPlugin(Id, "Anvil Twin 57 mm variants", "0.2.3")]
     [BepInDependency("com.nikkorap.blueprinter")]
     public sealed partial class AnvilTwin57Plugin : BaseUnityPlugin
     {
-        public const string Id = "br.japensou.nuclearoption.groundunits.anviltwin57";
+        public const string Id = "br.jpt.mods.nuclearoption.groundunits.anviltwin57";
         public const string Key = "jp_anvil_twin57";
         public const string AeroSentryKey = "jp_aerosentry_57_2";
         static AnvilTwin57Plugin instance;

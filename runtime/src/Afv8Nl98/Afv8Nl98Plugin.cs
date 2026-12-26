@@ -2,8 +2,8 @@ using BepInEx;
 using HarmonyLib;
 using System.Collections.Generic;
 using UnityEngine;
-namespace Japensou.NuclearOption.Nl98 {
-    [BepInPlugin("br.japensou.nuclearoption.afv8nl98","AFV8 MLRADS","0.2.5")]
+namespace JpT.Mods.NuclearOption.Nl98 {
+    [BepInPlugin("br.jpt.mods.nuclearoption.afv8nl98","AFV8 MLRADS","0.2.5")]
     [BepInDependency("com.nikkorap.blueprinter",BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Afv8Nl98Plugin:BaseUnityPlugin {
         Harmony harmony;
@@ -15,7 +15,7 @@ namespace Japensou.NuclearOption.Nl98 {
         internal static void Unbind(Turret turret,Nl98Launcher launcher){if(!ReferenceEquals(turret,null)&&main.TryGetValue(turret,out var old)&&ReferenceEquals(old,launcher))main.Remove(turret);}
         internal static void Unbind(Turret turret,IrmSelfDefenseLauncher launcher){if(!ReferenceEquals(turret,null)&&defenses.TryGetValue(turret,out var old)&&ReferenceEquals(old,launcher))defenses.Remove(turret);}
         void Awake(){
-            harmony=new Harmony("br.japensou.nuclearoption.afv8nl98");
+            harmony=new Harmony("br.jpt.mods.nuclearoption.afv8nl98");
             harmony.Patch(AccessTools.Method(typeof(Turret),"AimTurret",new[]{typeof(WeaponStation)}),prefix:new HarmonyMethod(typeof(Afv8Nl98Plugin),nameof(AimPrefix)));
             Logger.LogInfo("AFV8 NL98 automatic launch attitude ready; content supplied by Blueprinter.");
         }

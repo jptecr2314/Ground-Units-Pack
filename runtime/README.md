@@ -1,17 +1,13 @@
-# Runtime source for Jp.T Ground Units Pack 0.1.7
+# Ground Units Pack source
 
-This directory contains the source and embedded build inputs for all 24 custom DLLs shipped in [release v0.1.7](https://github.com/jptecr2314/Ground-Units-Pack/releases/tag/v0.1.7). See [release verification](verified-release.json) for the public ZIP hash and the corresponding DLL hashes.
+This folder contains the C# sources, resource inputs and component list for Jp.T Ground Units Pack 0.1.8. For normal play, install the NOMM ZIP.
 
-The source is available for inspection and reproduction of the runtime build. Contributors retain the applicable rights to their work. [Third-party notices](../THIRD-PARTY-NOTICES.md) and [asset provenance](../ASSET-PROVENANCE.md) identify the external components and rights holders.
-
-## Build
-
-Use a local Nuclear Option 0.35.3 installation with BepInEx 5 and Blueprinter 2.2.1. Pass the Roslyn `net472` compiler from Microsoft.Net.Compilers.Toolset. The build resolves references from the supplied installation and writes the 24 runtime DLLs to the chosen output directory.
+To build the plugin assemblies on Windows, use PowerShell, the Roslyn C# compiler, Nuclear Option 0.35.4 with BepInEx 5 and Blueprinter 2.2.2. Set the four variables below to the game folder, Blueprinter DLL, compiler executable and an empty output directory.
 
 ```powershell
-./Build.ps1 -GameRoot <installed-game-root> -BlueprinterDll <installed-Blueprinter_2.2.1.dll> -Compiler <path-to-csc.exe> -Output <output-directory>
+./Build.ps1 -GameRoot $game -BlueprinterDll $blueprinter -Compiler $csc -Output $output
 ```
 
-[Component inputs](components.json) lists the exact C# files, embedded resources and compiler flags. The ZIP uses the local build output except for Type12RetroKit.dll, which is shared with the Courier team. The release receipt records the packaged bytes. Most original builds used non-deterministic compiler output, so PE hashes can differ between rebuilds.
+The script builds the DLLs. It does not generate the Blueprinter content bundle or install files. Use the matching .nobp from the release ZIP. See [asset provenance](../ASSET-PROVENANCE.md) and [third-party notices](../THIRD-PARTY-NOTICES.md).
 
-The Blueprinter `.nobp` is distributed as mod content in the release ZIP. The runtime source directory contains no game or dependency DLLs.
+Jp.T

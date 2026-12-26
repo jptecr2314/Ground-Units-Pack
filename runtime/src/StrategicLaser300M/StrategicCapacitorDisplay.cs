@@ -6,7 +6,7 @@ using HarmonyLib;
 using TMPro;
 using UnityEngine;
 
-namespace Japensou.NuclearOption.StrategicLaser300M {
+namespace JpT.Mods.NuclearOption.StrategicLaser300M {
  public static class StrategicCapacitorDisplay {
   sealed class Binding {public StrategicLaserController controller;public float nextRead;public string label,status;public StrategicPulseState state;public bool arming,offline;}
   static readonly ConditionalWeakTable<UnitDebug.WeaponStationDebug,Binding> Bindings=new ConditionalWeakTable<UnitDebug.WeaponStationDebug,Binding>();

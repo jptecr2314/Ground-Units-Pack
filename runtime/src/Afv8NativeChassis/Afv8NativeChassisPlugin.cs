@@ -7,18 +7,18 @@ using HarmonyLib;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Japensou.NuclearOption.Assets
+namespace JpT.Mods.NuclearOption.Assets
 {
     [BepInPlugin(Id, "Ground Units Pack native AFV8 chassis", "0.1.0")]
     [BepInDependency("com.nikkorap.blueprinter")]
     public sealed class Afv8NativeChassisPlugin : BaseUnityPlugin
     {
-        public const string Id = "br.japensou.nuclearoption.groundunits.nativechassis";
+        public const string Id = "br.jpt.mods.nuclearoption.groundunits.nativechassis";
         const string Marker = "JP_GROUND_UNITS_AFV8_DECK_BINDING";
         static readonly string[] assemblyTypes = {
-            "Japensou.NuclearOption.Glcm75.Glcm75Assembly",
-            "Japensou.NuclearOption.Mrls.MrlsAssembly",
-            "Japensou.NuclearOption.MrlsLr.LrAssembly"
+            "JpT.Mods.NuclearOption.Glcm75.Glcm75Assembly",
+            "JpT.Mods.NuclearOption.Mrls.MrlsAssembly",
+            "JpT.Mods.NuclearOption.MrlsLr.LrAssembly"
         };
         static Afv8NativeChassisPlugin instance;
         static Mesh deck;

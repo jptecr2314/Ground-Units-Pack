@@ -1,5 +1,5 @@
 using System;using System.Reflection;using HarmonyLib;using UnityEngine;
-namespace Japensou.NuclearOption.Spg127 {
+namespace JpT.Mods.NuclearOption.Spg127 {
  // Retain the native weapon, muzzle speed, shell physics and damage. Correct
  // the land mount origin, native observation bridge and terminal time scalar.
  public static class Spg127Ballistics {

@@ -9,13 +9,13 @@ using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
-namespace Japensou.NuclearOption.GroundUnits
+namespace JpT.Mods.NuclearOption.GroundUnits
 {
     internal static class IbisCargoDelivery
     {
         private const string Ibis = "UtilityHelo1";
         private const string CargoPrefix = "jp_ground_units_cargo_";
-        private const string RetroPluginId = "br.japensou.nuclearoption.type12retro";
+        private const string RetroPluginId = "br.jpt.mods.nuclearoption.type12retro";
         private const float MinDropHeight = 75f;
         private const float MaxRetroHeight = 350f;
         private const float MaxReleaseSpeed = 40f;
@@ -84,7 +84,7 @@ namespace Japensou.NuclearOption.GroundUnits
         {
             if (armRetro != null && predictRetro != null) return true;
             if (!Chainloader.PluginInfos.TryGetValue(RetroPluginId, out var plugin) || !plugin.Instance) return false;
-            var type = plugin.Instance.GetType().Assembly.GetType("Japensou.NuclearOption.Type12Retro.RetroKitApi");
+            var type = plugin.Instance.GetType().Assembly.GetType("JpT.Mods.NuclearOption.Type12Retro.RetroKitApi");
             var arm = type?.GetMethod("ArmNaturalUnit", new[] { typeof(Unit), typeof(MountedCargo) });
             var predict = type?.GetMethod("Predict");
             if (arm == null || predict == null) return false;

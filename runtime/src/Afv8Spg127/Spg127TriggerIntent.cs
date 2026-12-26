@@ -4,7 +4,7 @@ using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 
-namespace Japensou.NuclearOption.Spg127 {
+namespace JpT.Mods.NuclearOption.Spg127 {
  // Gun's native trigger expires after two rendered Updates, not two physics
  // opportunities. Hold only an already accepted, exact AI trigger until the
  // first native Gun.FixedUpdate can consume it. This never fires a weapon.

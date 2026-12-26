@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
-namespace Japensou.NuclearOption.Afv8Pack {
+namespace JpT.Mods.NuclearOption.Afv8Pack {
  // Feed nearby stationary ground hulls to the native obstacle job. No custom
  // steering, forced positions, world-wide unit scans or per-frame physics casts.
  public static class ParkedVehicleAvoidance {

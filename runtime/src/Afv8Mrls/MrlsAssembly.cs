@@ -1,7 +1,7 @@
 using System.Linq;
 using UnityEngine;
 using HarmonyLib;
-namespace Japensou.NuclearOption.Mrls {
+namespace JpT.Mods.NuclearOption.Mrls {
  [DefaultExecutionOrder(-2000)]
  public sealed class MrlsAssembly:MonoBehaviour {
   public Transform yaw,pitch,ramAxis,ramBase,ramTip,ramRod;

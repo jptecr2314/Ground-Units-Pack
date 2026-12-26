@@ -5,13 +5,13 @@ using HarmonyLib;
 using Mirage;
 using UnityEngine;
 
-namespace Japensou.NuclearOption.Lcv25RadarMod
+namespace JpT.Mods.NuclearOption.Lcv25RadarMod
 {
     [BepInPlugin(Id, "LCV-25 Radar", Version)]
     [BepInDependency("com.nikkorap.blueprinter")]
     public sealed class Lcv25Radar : BaseUnityPlugin
     {
-        public const string Id = "br.japensou.nuclearoption.lcv25radar";
+        public const string Id = "br.jpt.mods.nuclearoption.lcv25radar";
         public const string Key = "jp_lcv25_radar";
         public const string Version = "0.1.1";
         static Lcv25Radar instance;

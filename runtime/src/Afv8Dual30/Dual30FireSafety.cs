@@ -1,5 +1,5 @@
 using System;using System.Collections.Generic;using System.Reflection;using System.Reflection.Emit;using HarmonyLib;using UnityEngine;
-namespace Japensou.NuclearOption.Dual30 {
+namespace JpT.Mods.NuclearOption.Dual30 {
  public static class Dual30FireSafety {
   static readonly MethodInfo NativeLinecast=AccessTools.Method(typeof(Physics),"Linecast",new[]{typeof(Vector3),typeof(Vector3),typeof(RaycastHit).MakeByRefType(),typeof(int)});
   [ThreadStatic]static RaycastHit[] hits;
@@ -13,7 +13,7 @@ namespace Japensou.NuclearOption.Dual30 {
   public static void Unbind(Turret turret){if(!ReferenceEquals(turret,null))bindings.Remove(turret);}
   public static IEnumerable<CodeInstruction> Transpile(IEnumerable<CodeInstruction> source){
    var codes=new List<CodeInstruction>(source);int count=0;prior=null;
-   var compatible=codes.Find(c=>c.operand is MethodInfo m&&(m.DeclaringType?.FullName=="Japensou.NuclearOption.Spg127.Spg127FireSafety"||m.DeclaringType?.FullName=="Japensou.NuclearOption.Gmc.GmcFireSafety")&&m.Name=="Trace");
+   var compatible=codes.Find(c=>c.operand is MethodInfo m&&(m.DeclaringType?.FullName=="JpT.Mods.NuclearOption.Spg127.Spg127FireSafety"||m.DeclaringType?.FullName=="JpT.Mods.NuclearOption.Gmc.GmcFireSafety")&&m.Name=="Trace");
    if(compatible!=null){var method=(MethodInfo)compatible.operand;prior=(PriorTrace)Delegate.CreateDelegate(typeof(PriorTrace),method);compatible.operand=AccessTools.Method(typeof(Dual30FireSafety),nameof(Trace));return codes;}
    foreach(var c in codes)if(c.Calls(NativeLinecast))count++;
    if(count!=1)throw new InvalidOperationException("GMC: unsupported Turret.FixedUpdate obstruction check; expected one Linecast, found "+count);

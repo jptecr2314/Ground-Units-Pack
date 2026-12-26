@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace Japensou.NuclearOption.Type12Retro
+namespace JpT.Mods.NuclearOption.Type12Retro
 {
     // One continuous, native rocket loop per airborne kit, not per nozzle.
     internal sealed class RetroKitAudio : MonoBehaviour

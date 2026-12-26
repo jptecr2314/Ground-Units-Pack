@@ -6,14 +6,14 @@ using BepInEx;
 using HarmonyLib;
 using NuclearOption.SavedMission;
 using UnityEngine;
-namespace Japensou.NuclearOption.Type12Retro
+namespace JpT.Mods.NuclearOption.Type12Retro
 {
     [BepInPlugin(Guid, "Type-12 Retro Landing Kit", Version)]
     [BepInDependency("com.nikkorap.blueprinter")]
     public sealed class Type12RetroKitPlugin : BaseUnityPlugin
     {
-        public const string Guid = "br.japensou.nuclearoption.type12retro";
-        public const string Version = "0.5.1";
+        public const string Guid = "br.jpt.mods.nuclearoption.type12retro";
+        public const string Version = "0.5.2";
         internal const string ProvidedCargoPrefix = "jp_ground_units_cargo_";
         private const string RetroPrefix = "JP_RDK_";
         private const string ParachuteLabel = " [Parachute]";
@@ -50,6 +50,25 @@ namespace Japensou.NuclearOption.Type12Retro
         private static ConstructorInfo courierItemConstructor;
         private readonly HashSet<WeaponMount> reportedSources = new HashSet<WeaponMount>();
         private readonly HashSet<WeaponManager> courierManagers = new HashSet<WeaponManager>();
+
+        // Old logistics builds locate the optional API by its qualified type name.
+        void Start()
+        {
+            foreach (var entry in BepInEx.Bootstrap.Chainloader.PluginInfos.Values)
+            {
+                if (!entry.Instance || entry.Instance.GetType().Assembly.GetName().Name != "NONativeLogisticsAI") continue;
+                var owner = entry.Instance.GetType();
+                var find = owner.GetMethod("FindOptionalType", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic,
+                    null, new[]{typeof(string)}, null);
+                if (find == null || find.ReturnType != typeof(Type)) continue;
+                patches.Patch(find, postfix:new HarmonyMethod(typeof(Type12RetroKitPlugin), nameof(OptionalRetroApi)));
+            }
+        }
+        static void OptionalRetroApi(string __0, ref Type __result)
+        {
+            if (__result == null && __0 != null && __0.EndsWith(".NuclearOption.Type12Retro.RetroKitApi",StringComparison.Ordinal))
+                __result=typeof(RetroKitApi);
+        }
 
         void Awake()
         {
@@ -367,7 +386,7 @@ namespace Japensou.NuclearOption.Type12Retro
         private void InstallCourierBridge()
         {
             if (courierPatched) return;
-            var type = optionalCourierTypes.Find("Japensou.NuclearOption.Superheavy.SuperheavyAirdrop");
+            var type = optionalCourierTypes.Find("JpT.Mods.NuclearOption.Superheavy.SuperheavyAirdrop");
             if (type != null && AccessTools.Method(type,"TryPlanRetro") != null)
             {
                 courierPatched = true;
@@ -414,8 +433,8 @@ namespace Japensou.NuclearOption.Type12Retro
         private void InstallCourierMassBridge()
         {
             if (courierMassPatched) return;
-            var plan = optionalCourierTypes.Find("Japensou.NuclearOption.Superheavy.SuperheavySpatialCargoPlan");
-            var itemType = optionalCourierTypes.Find("Japensou.NuclearOption.Superheavy.CargoItem");
+            var plan = optionalCourierTypes.Find("JpT.Mods.NuclearOption.Superheavy.SuperheavySpatialCargoPlan");
+            var itemType = optionalCourierTypes.Find("JpT.Mods.NuclearOption.Superheavy.CargoItem");
             var measure = plan == null ? null : AccessTools.Method(plan, "Measure", new[] { typeof(WeaponMount) });
             if (measure == null || itemType == null) return;
             courierMeasurementItem = AccessTools.Field(measure.ReturnType, "Item");

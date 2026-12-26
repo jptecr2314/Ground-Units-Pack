@@ -1,5 +1,5 @@
 using System;using UnityEngine;
-namespace Japensou.NuclearOption.Mrls {
+namespace JpT.Mods.NuclearOption.Mrls {
  public sealed class MrlsEjection:MonoBehaviour {
   public static event Action<MrlsEjection> ClearedTube;
   public bool Released{get;private set;}public bool Configured{get;private set;}

@@ -1,5 +1,5 @@
 using System;using System.Reflection;using HarmonyLib;using UnityEngine;
-namespace Japensou.NuclearOption.StrategicLaser300M {
+namespace JpT.Mods.NuclearOption.StrategicLaser300M {
  // Stationary host for the real game capacitor. Its charge/DrawPower/recharge
  // arithmetic stays in PowerSupply; only the aircraft initialization is adapted.
  public sealed class StrategicStationPower:MonoBehaviour,IEngine {

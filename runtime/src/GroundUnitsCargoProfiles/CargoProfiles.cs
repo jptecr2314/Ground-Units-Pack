@@ -4,11 +4,11 @@ using BepInEx;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace Japensou.NuclearOption.GroundUnits
+namespace JpT.Mods.NuclearOption.GroundUnits
 {
     [BepInPlugin(Id, "Jp.T Ground Units Pack Cargo Profiles", "1.1.1")]
     [BepInDependency("com.nikkorap.blueprinter")]
-    [BepInDependency("br.japensou.nuclearoption.type12retro", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("br.jpt.mods.nuclearoption.type12retro", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed partial class CargoProfilesPlugin : BaseUnityPlugin
     {
         public const string Id = "jpt.groundunits.cargoprofiles";

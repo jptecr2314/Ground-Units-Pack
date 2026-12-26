@@ -1,5 +1,5 @@
 using System;using System.Collections.Generic;using UnityEngine;using UnityEngine.SceneManagement;
-namespace Japensou.NuclearOption.StrategicLaser300M {
+namespace JpT.Mods.NuclearOption.StrategicLaser300M {
  // Resolve native assets once, never select a live unit or one of our clones.
  // The actual native textures, materials, shapes and particle curves are reused.
  public static class StrategicNativeEffects {
