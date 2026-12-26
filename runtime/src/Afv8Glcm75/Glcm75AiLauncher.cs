@@ -25,7 +25,7 @@ namespace JpT.Mods.NuclearOption.Glcm75 {
   void StowPreview(){if(cachedPreview){cachedPreview.SetActive(false);cachedPreview.transform.SetParent(transform,false);}preview=null;}
   void OnDestroy(){Glcm75Plugin.Unbind(turret,this);if(cachedPreview)Destroy(cachedPreview);}
   static readonly System.Reflection.FieldInfo Cell=AccessTools.Field(typeof(MissileLauncher),"currentCell");
-  bool Usable(){return attachedUnit && !attachedUnit.disabled && attachedUnit.isActiveAndEnabled && structuralPart && structuralPart.hitPoints>0 && !structuralPart.IsDetached();}
+  bool Usable(){return PlayerFire.Operational(attachedUnit) && structuralPart && structuralPart.hitPoints>0 && !structuralPart.IsDetached();}
   public bool PreparedFor(Unit target){
    if(!target || !assembly || Busy)return false;
    var d=assembly.yaw.parent.InverseTransformDirection(target.transform.position-transform.position);float yaw=Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg;
@@ -40,11 +40,12 @@ namespace JpT.Mods.NuclearOption.Glcm75 {
    if(turret){Traverse.SetValue(turret,Mathf.DeltaAngle(0,assembly.yaw.localEulerAngles.y));Elevation.SetValue(turret,Mathf.DeltaAngle(0,pitch));}
   }
   public override void Fire(Unit owner,Unit target,Vector3 velocity,WeaponStation station,GlobalPosition aimpoint){
-   if(Busy || !isActiveAndEnabled || !Usable() || Safety || !IsAttached() || owner!=attachedUnit || !owner.LocalSim || station==null || ammo<=0 || !Glcm75GameplayProfile.SurfaceEligible(target))return;
-   float range=Vector3.Distance(owner.transform.position,target.transform.position);if(range<info.targetRequirements.minRange || range>info.targetRequirements.maxRange)return;
-   CurrentShot=(8-ammo)%8;Busy=true;LastAbort="";requested=target;pending=StartCoroutine(Sequence(owner,target,velocity,station,aimpoint));
+   var driver=PlayerFire.Control(owner,station);
+   if(Busy || !isActiveAndEnabled || !Usable() || Safety || !IsAttached() || owner!=attachedUnit || !owner.LocalSim || station==null || ammo<=0 || (!driver && !Glcm75GameplayProfile.SurfaceEligible(target)))return;
+   if(!driver){float range=Vector3.Distance(owner.transform.position,target.transform.position);if(range<info.targetRequirements.minRange || range>info.targetRequirements.maxRange)return;}
+   CurrentShot=(8-ammo)%8;Busy=true;LastAbort="";requested=target;pending=StartCoroutine(Sequence(owner,target,velocity,station,aimpoint,driver));
   }
-  IEnumerator Sequence(Unit owner,Unit target,Vector3 velocity,WeaponStation station,GlobalPosition aimpoint){
+  IEnumerator Sequence(Unit owner,Unit target,Vector3 velocity,WeaponStation station,GlobalPosition aimpoint,Behaviour driver){
    if(closed==null)closed=assembly.hatches.Select(x=>x.localRotation).ToArray();
    try{
     if(!turret)Bind();
@@ -52,8 +53,8 @@ namespace JpT.Mods.NuclearOption.Glcm75 {
     lockedYaw=assembly.yaw.localRotation;lockedPitch=assembly.pitch.localRotation;
     ShowPreview();
     yield return new WaitForSeconds(.075f);
-    for(float t=0;t<.35f;t+=Time.deltaTime){if(!Usable() || !target || target.disabled)yield break;Hatch(Mathf.Clamp01(t/.35f));yield return null;}
-    Hatch(1);if(!Usable() || !target || target.disabled)yield break;
+    for(float t=0;t<.35f;t+=Time.deltaTime){if(!Usable() || !PlayerFire.Continue(driver,owner,station,target))yield break;Hatch(Mathf.Clamp01(t/.35f));yield return null;}
+    Hatch(1);if(!Usable() || !PlayerFire.Continue(driver,owner,station,target))yield break;
     Cell.SetValue(this,CurrentShot);int before=ammo;ActiveEjection=null;
     base.Fire(owner,target,owner.rb?owner.rb.GetPointVelocity(transform.position):velocity,station,aimpoint);
     if(ammo==before){LastAbort="Native ground launcher rejected shot";yield break;}

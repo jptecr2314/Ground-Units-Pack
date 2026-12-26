@@ -60,12 +60,33 @@ namespace JpT.Mods.NuclearOption.Spg127 {
   }
   public static bool FirePrefix(Gun __instance,WeaponStation __3){
    var mechanism=ScopedLocal(__instance);if(!mechanism)return true;
+   if(PlayerFire.Control(__instance.attachedUnit,__3))return true;
    if(mechanism.CanCommitShot(__3)&&__3!=null)return true;
    Cancel(__instance);return false;
   }
+  static readonly FieldInfo Sources=AccessTools.Field(typeof(Gun),"sources");
+  static readonly FieldInfo Samples=AccessTools.Field(typeof(Gun),"fireSounds");
+  static readonly FieldInfo StartSample=AccessTools.Field(typeof(Gun),"fireStart");
+  // A second AudioSource selects sustained fire in Gun.ShotSound. The
+  // single-shot 127 has no loop. Keep its original report on the native
+  // one-shot path rather than dereferencing the empty loop after spawning.
+  static void EnsureSingleShotAudio(Gun gun){
+   var channels=Sources?.GetValue(gun) as UnityEngine.AudioSource[];
+   if(channels==null || channels.Length<2 || !channels[0] || (channels[1] && channels[1].clip))return;
+   var clips=Samples?.GetValue(gun) as UnityEngine.AudioClip[];
+   if(clips==null || clips.Length==0 || !clips[0]){
+    var start=StartSample?.GetValue(gun) as UnityEngine.AudioClip;
+    if(!start || Samples==null)return;
+    Samples.SetValue(gun,new[]{start});
+   }
+   Sources.SetValue(gun,new[]{channels[0]});
+  }
   public static bool BeforeEmission(Gun gun){
    var mechanism=ScopedLocal(gun);if(!mechanism)return true;
+   EnsureSingleShotAudio(gun);
    var station=Station.GetValue(gun)as WeaponStation;
+   // Gun.Fire already checked Safety. PV reasserts it after a single click before FixedUpdate.
+   if(PlayerFire.Control(gun.attachedUnit,station))return gun.IsAttached() && gun.ammo>0;
    if(!mechanism.CanCommitShot(station)||station==null){Cancel(gun);return false;}
    Spg127TriggerIntent.Cancel(gun);mechanism.OnShotCommitted();return true;
   }

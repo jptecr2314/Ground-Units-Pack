@@ -22,6 +22,7 @@
     "sources": [
       "src/Afv8Glcm75/Glcm75Plugin.cs",
       "src/Afv8Glcm75/Glcm75Assembly.cs",
+      "src/Shared/PlayerFire.cs",
       "src/Afv8Glcm75/Glcm75AiLauncher.cs",
       "src/Afv8Glcm75/Glcm75Ejection.cs",
       "src/Afv8Glcm75/Glcm75Visual.cs",
@@ -57,6 +58,7 @@
     "compiledAs": "Afv8Mrls",
     "sources": [
       "src/Afv8Mrls/Igr18Definition.cs",
+      "src/Shared/PlayerFire.cs",
       "src/Afv8Mrls/MrlsAiLauncher.cs",
       "src/Afv8Mrls/MrlsAssembly.cs",
       "src/Afv8Mrls/MrlsDamageVisual.cs",
@@ -80,6 +82,7 @@
     ],
     "compiledAs": "Afv8MrlsLr",
     "sources": [
+      "src/Shared/PlayerFire.cs",
       "src/Afv8MrlsLr/LrRuntime.cs",
       "tools/shared/GroundLaunchStop.cs",
       "tools/shared/MlrsFireSafety.cs"
@@ -114,6 +117,7 @@
       "src/Afv8Nl98/IrmSelfDefenseLauncher.cs",
       "src/Afv8Nl98/LaunchCycle.cs",
       "src/Afv8Nl98/Nl98DamageVisual.cs",
+      "src/Shared/PlayerFire.cs",
       "src/Afv8Nl98/Nl98Launcher.cs"
     ],
     "resources": [],
@@ -145,6 +149,7 @@
     "sources": [
       "src/Afv8Spg127/Spg127Plugin.cs",
       "src/Afv8Spg127/Spg127NativeBallistics.cs",
+      "src/Shared/PlayerFire.cs",
       "src/Afv8Spg127/Spg127ShotGate.cs",
       "src/Afv8Spg127/Spg127TriggerIntent.cs",
       "src/Afv8Spg127/Spg127Deployment.cs"

@@ -1,17 +1,17 @@
-# Jp.T Ground Units Pack 0.1.8.1
+# Jp.T Ground Units Pack 0.1.8.2
 
-## Wheel steering with Playable Vehicles
+## Manual fire with Playable Vehicles
 
-The 16 wheeled variants now use the steering profiles of their original chassis when you take control with Playable Vehicles. Both front axles steer on the AFV8. On the LCV-25 and LCV45, the front axle steers. Wheels roll as you drive and straighten when you release the steering controls.
+With Playable Vehicles installed, select a weapon station and use the normal fire control. The SPG 127, MLRADS, RGM-98, MLRS, MLRS (LR) and GLCM-225 now accept manual fire without an AI target. Ammo, reload times and launcher animations still apply. A shot without a lock does not guarantee guidance.
 
-This also fixes missing wheel animation on the MLRADS and RGM-98 and restores second-axle steering on the SPG 127. Playable Vehicles is optional and installed separately. Explicit vehicle profiles take priority.
+Switching stations or returning control to the AI cancels pending manual launches. The AI uses its own targeting rules.
 
-Tested offline with Nuclear Option 0.35.4, Blueprinter 2.2.2 and Playable Vehicles 1.2.7. Multiplayer has not been verified.
+Offline tests with Nuclear Option 0.35.4, Blueprinter 2.2.2 and Playable Vehicles 1.2.7 confirmed a shot and an ammo deduction at all 10 tested stations. Eight resumed autonomous fire after handoff. The two RGM-98 IRM-S1 stations fired manually, but autonomous fire was not observed on either the returned vehicle or an AI-only control. Multiplayer remains untested.
 
 ## Installation
 
 1. Close Nuclear Option. Install BepInEx 5 and Blueprinter 2.2.1 or later.
-2. In NOMM, update **Jp.T Ground Units Pack** or import `Jp.T-Ground-Units-Pack-0.1.8.1-NOMM.zip` and enable it. Keep only one copy active. Disable any separate AFV8 pack or standalone copies of included units.
+2. In NOMM, update **Jp.T Ground Units Pack** or import `Jp.T-Ground-Units-Pack-0.1.8.2-NOMM.zip` and enable it. Keep only one copy active. Disable any separate AFV8 pack or standalone copies of included units.
 3. Start the game. Open **Mission Editor** and look under **Vehicles** for mobile units and **Buildings** for the two laser sites.
 
 The pack targets Nuclear Option 0.35.4. The vehicle roster and laser sites were also checked in the 0.35.4 editor with BepInEx 5.4.23.6 and Blueprinter 2.2.2.

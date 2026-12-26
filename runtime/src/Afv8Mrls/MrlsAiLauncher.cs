@@ -47,12 +47,13 @@ namespace JpT.Mods.NuclearOption.Mrls {
    if(turret){TraverseAngle.SetValue(turret,Mathf.DeltaAngle(0,assembly.yaw.localEulerAngles.y));ElevationAngle.SetValue(turret,Mathf.DeltaAngle(0,pitch));}
   }
   public override void Fire(Unit owner,Unit target,Vector3 velocity,WeaponStation station,GlobalPosition aimpoint){
-   if(!stop.Ready() || Busy || !gameObject.activeInHierarchy || !Usable() || Safety || !IsAttached() || owner!=attachedUnit || !owner.LocalSim || station==null || ammo<=0 || !MrlsPlugin.SurfaceEligible(target))return;
-   float range=Vector3.Distance(owner.transform.position,target.transform.position);if(range<info.targetRequirements.minRange || range>info.targetRequirements.maxRange)return;
+   var driver=PlayerFire.Control(owner,station);
+   if((!driver && !stop.Ready()) || Busy || !gameObject.activeInHierarchy || !Usable() || Safety || !IsAttached() || owner!=attachedUnit || !owner.LocalSim || station==null || ammo<=0 || (!driver && !MrlsPlugin.SurfaceEligible(target)))return;
+   if(!driver){float range=Vector3.Distance(owner.transform.position,target.transform.position);if(range<info.targetRequirements.minRange || range>info.targetRequirements.maxRange)return;}
    ShotOrdinal=MrlsMagazine.Capacity-ammo;if(ShotOrdinal<0 || ShotOrdinal>=MrlsMagazine.Capacity)return;
-   CurrentShot=MrlsMagazine.CellAt(ShotOrdinal);CurrentRound=MrlsMagazine.RoundAt(ShotOrdinal);Busy=true;LastAbort="";requested=target;pending=StartCoroutine(Sequence(owner,target,velocity,station,aimpoint));
+   CurrentShot=MrlsMagazine.CellAt(ShotOrdinal);CurrentRound=MrlsMagazine.RoundAt(ShotOrdinal);Busy=true;LastAbort="";requested=target;pending=StartCoroutine(Sequence(owner,target,velocity,station,aimpoint,driver));
   }
-  IEnumerator Sequence(Unit owner,Unit target,Vector3 velocity,WeaponStation station,GlobalPosition aimpoint){
+  IEnumerator Sequence(Unit owner,Unit target,Vector3 velocity,WeaponStation station,GlobalPosition aimpoint,Behaviour driver){
    if(closed==null)closed=assembly.hatches.Select(x=>x.localRotation).ToArray();
    try{
     if(!turret)BindTurret();
@@ -62,8 +63,8 @@ namespace JpT.Mods.NuclearOption.Mrls {
     ShowPreview(ref preview,Vector3.zero);
     if(CurrentRound==0)ShowPreview(ref reservePreview,Vector3.back*(frontOffset-rearOffset));
     yield return new WaitForSeconds(.075f);
-    for(float t=0;t<.35f;t+=Time.deltaTime){if(!Usable() || !target || target.disabled || !stop.Ready())yield break;Hatch(Mathf.Clamp01(t/.35f));yield return null;}
-    Hatch(1);if(!Usable() || !target || target.disabled || !stop.Ready() || !fireSafety.Ready(owner,target,shiftedAnchor,true)){LastAbort=fireSafety.Reason;yield break;}
+    for(float t=0;t<.35f;t+=Time.deltaTime){if(!Usable() || !PlayerFire.Continue(driver,owner,station,target) || (!driver && !stop.Ready()))yield break;Hatch(Mathf.Clamp01(t/.35f));yield return null;}
+    Hatch(1);if(!Usable() || !PlayerFire.Continue(driver,owner,station,target) || (!driver && !stop.Ready()) || (!driver && !fireSafety.Ready(owner,target,shiftedAnchor,true))){LastAbort=fireSafety.Reason;yield break;}
     Cell.SetValue(this,CurrentShot);int before=ammo;ActiveEjection=null;
     base.Fire(owner,target,owner.rb?owner.rb.GetPointVelocity(transform.position):velocity,station,aimpoint);
     if(ammo==before){LastAbort="Native ground launcher rejected shot";yield break;}

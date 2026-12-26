@@ -38,12 +38,13 @@ namespace JpT.Mods.NuclearOption.Nl98 {
         static readonly System.Reflection.FieldInfo NativeFireInterval=AccessTools.Field(typeof(MissileLauncher),"fireInterval");
         public override void Fire(Unit owner,Unit target,Vector3 inheritedVelocity,WeaponStation station,GlobalPosition aimpoint) {
             if(!isActiveAndEnabled || owner==null || owner!=attachedUnit || Safety || !IsAttached() || Time.time<nextRequest || !Usable())return;
-            if(preparing || cycle.Busy || pending!=null || target==null || target.disabled)return;
+            var driver=PlayerFire.Control(owner,station);
+            if(preparing || cycle.Busy || pending!=null || (!driver && (!target || target.disabled)))return;
             if(hatches==null || hatches.Length!=8 || storedPositions==null || storedPositions.Length!=8 || !previewPrefab)return;
             if(ammo<=0)return;
             requestedTarget=target;preparing=true;
             if(closed==null) {closed=new Quaternion[8];for(int i=0;i<8;i++)closed[i]=hatches[i].localRotation;}
-            pending=StartCoroutine(Sequence(owner,target,inheritedVelocity,station,aimpoint));
+            pending=StartCoroutine(Sequence(owner,target,inheritedVelocity,station,aimpoint,driver));
         }
         bool AimSettings(Unit target,out float yaw,out float elevation,out float range) {
             if(!aimTurret)Bind();yaw=elevation=range=0;
@@ -81,10 +82,10 @@ namespace JpT.Mods.NuclearOption.Nl98 {
             Nl98Pose.Local(aimTurret.transform,Quaternion.Euler(0,y,0));Nl98Pose.Local(transform,Quaternion.Euler(p,0,0));
             TraverseAngle.SetValue(aimTurret,Mathf.DeltaAngle(0,y));ElevationAngle.SetValue(aimTurret,Mathf.DeltaAngle(0,p));TargetRange.SetValue(aimTurret,range);
         }
-        bool Usable(){return attachedUnit!=null && !attachedUnit.disabled && attachedUnit.isActiveAndEnabled && (structuralPart==null || (!structuralPart.IsDetached() && structuralPart.hitPoints>0));}
-        IEnumerator Sequence(Unit owner,Unit target,Vector3 velocity,WeaponStation station,GlobalPosition aimpoint) {
+        bool Usable(){return PlayerFire.Operational(attachedUnit) && (structuralPart==null || (!structuralPart.IsDetached() && structuralPart.hitPoints>0));}
+        IEnumerator Sequence(Unit owner,Unit target,Vector3 velocity,WeaponStation station,GlobalPosition aimpoint,Behaviour driver) {
             int ticket=generation;
-            while(!PreparedFor(target)){
+            while(ReferenceEquals(driver,null) && !PreparedFor(target)){
                 if(ticket!=generation || !owner || !Usable() || !target || target.disabled || ammo<=0){Cancel();yield break;}
                 yield return null;
             }
@@ -94,10 +95,10 @@ namespace JpT.Mods.NuclearOption.Nl98 {
             // Stored anchors remain active: native OnEnable disables launchTransforms.
             ShowPreview(cell);
             while(cycle.Busy && ticket==generation) {
-                if(!owner || !Usable() || !IsAttached() || ammo<=0 || !target || target.disabled){Cancel();yield break;}
+                if(!owner || !Usable() || !IsAttached() || ammo<=0 || !PlayerFire.Continue(driver,owner,station,target)){Cancel();yield break;}
                 double now=Time.timeAsDouble;
                 hatches[cell].localRotation=closed[cell]*Quaternion.AngleAxis(-110*cycle.Open(now),Vector3.up);
-                if(cycle.Release(now,preview!=null) && PreparedFor(target))break;
+                if(cycle.Release(now,preview!=null) && (driver || PreparedFor(target)))break;
                 yield return null;
             }
             if(ticket!=generation || !cycle.Busy || !owner || !Usable())yield break;
@@ -114,7 +115,7 @@ namespace JpT.Mods.NuclearOption.Nl98 {
         }
         void LateUpdate(){
             if(!aimTurret)Bind();
-            if(Usable() && aimTurret && (aimTurret.enabled || preparing || cycle.Busy || DefenseHasPriority()))AimTowards(requestedTarget?requestedTarget:aimTurret.GetTarget(),Time.deltaTime);
+            if(Usable() && aimTurret && !PlayerFire.Driving(attachedUnit) && (aimTurret.enabled || preparing || cycle.Busy || DefenseHasPriority()))AimTowards(requestedTarget?requestedTarget:aimTurret.GetTarget(),Time.deltaTime);
             if(Usable() && ramAxis && ramBase && ramTip){
                 var bp=ramBase.localPosition;var tp=ramTip.localPosition;
                 bool moved=!rigValid || !aimTurret || !Nl98Pose.Same(lastYaw,aimTurret.transform.localRotation) || !Nl98Pose.Same(lastPitch,transform.localRotation) || (bp-lastBase).sqrMagnitude>1e-10f || (tp-lastTip).sqrMagnitude>1e-10f || !Nl98Pose.Same(lastRamRotation,ramAxis.localRotation) || (ramRod && (ramRod.localPosition-lastRod).sqrMagnitude>1e-10f);

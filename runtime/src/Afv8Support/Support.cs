@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace Jpt.GroundUnits.Support
 {
-    [BepInPlugin("jpt.groundunits.support", "Jp.T Ground Units Support", "0.1.8.1")]
+    [BepInPlugin("jpt.groundunits.support", "Jp.T Ground Units Support", "0.1.8.2")]
     [BepInDependency("com.nikkorap.blueprinter")]
     [BepInDependency("br.jpt.mods.nuclearoption.groundunits.nativechassis")]
     public class Support : BaseUnityPlugin

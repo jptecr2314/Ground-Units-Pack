@@ -68,7 +68,7 @@ namespace JpT.Mods.NuclearOption.Nl98 {
    return !Physics.Raycast(p.position,p.forward,2.5f,~PhysicsLayers.ExclusionZonesMask,QueryTriggerInteraction.Ignore);
   }
   public override void Fire(Unit owner,Unit target,Vector3 velocity,WeaponStation station,GlobalPosition aimpoint) {
-   if(owner!=attachedUnit || Safety || !isActiveAndEnabled || !Healthy() || !IsThreat(target) || !PreparedFor(target) || !ExitClear())return;
+   if(owner!=attachedUnit || Safety || !isActiveAndEnabled || !Healthy() || !IsAttached() || ammo<=0 || (!PlayerFire.Control(owner,station) && (!IsThreat(target) || !PreparedFor(target) || !ExitClear())))return;
    base.Fire(owner,target,velocity,station,aimpoint);SyncVisuals();
   }
   void SyncVisuals(){
@@ -84,6 +84,7 @@ namespace JpT.Mods.NuclearOption.Nl98 {
    if(registered!=defenseTurret)Bind();
    SyncVisuals();
    if(!Healthy() || !baseYaw || !seat || !bank)return;
+   if(PlayerFire.Driving(attachedUnit)){settled=false;MoveArm(false,Time.deltaTime);return;}
    if(HasActionableThreat()){
     settled=false;
     lastEngagedAt=Time.time;MoveArm(false,Time.deltaTime);
