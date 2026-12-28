@@ -1,12 +1,14 @@
 # Vehicle cargo integration
 
-Jp.T Ground Units Pack provides a side-profile cargo icon and two single-vehicle mounts for each of its 20 vehicles. The two mounts share the same icon. A compatible aircraft mod selects the loads that fit its hold and controls placement and release.
+Jp.T Ground Units Pack provides a side-profile cargo icon and two single-vehicle mounts for each of its 21 vehicles. The two mounts share the same icon. A compatible aircraft mod selects the loads that fit its hold and controls placement and release.
 
 ![Side profiles for the original 16 vehicles](media/cargo-profiles.png)
 
 ## Native cargo in Nuclear Option 0.35
 
-On the C-75 Mercator, choose **Unit Cargo** and open **Manage Cargo**. The game reads all 20 pack vehicle definitions from the encyclopedia. It checks the remaining space, payload, mission permissions, vehicle depot and faction inventory. A mission with no stock can have an empty vehicle list. Assign vehicles to the faction in the mission editor or use a scenario with unrestricted supply.
+On the C-75 Mercator, choose **Unit Cargo** and open **Manage Cargo**. The game reads all 21 pack vehicle definitions from the encyclopedia. It checks the remaining space, payload, mission permissions, vehicle depot and faction inventory. A mission with no stock can have an empty vehicle list. Assign vehicles to the faction in the mission editor or use a scenario with unrestricted supply.
+
+The C-75 carries one VXT-42 Warlord at 64 t. Its six-canopy rig is mass-adjusted by the vehicle itself.
 
 On the VL-49 Tarantula, use the native cargo selector for parachute delivery. The front and rear short bays also offer separate **[RK]** loads for the LCV-25 Radar and AA 23. Unload the rear bay first. The single-load retro rails are for offline play. The pack leaves the native bay, other vehicles and supply rules intact.
 
@@ -76,6 +78,7 @@ static Sprite GetGroundUnitsIcon(MountedCargo load)
 | AFV8 LSV | `jp_afv8_lsv` |
 | AFV8 Recon | `jp_afv8_recon` |
 | AFV8 EW | `jp_afv8_ew` |
+| VXT-42 Warlord Phalanx Mk.III | `jp_vxt42_warlord` |
 | FGA-30 Anvil | `jp_anvil_30` |
 | FGA-57 Anvil Twin | `jp_anvil_twin57` |
 | AeroSentry-57-2 | `jp_aerosentry_57_2` |

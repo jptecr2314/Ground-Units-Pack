@@ -51,6 +51,8 @@ namespace JpT.Mods.NuclearOption.GroundUnits
         {
             if (__0 is not GroundVehicle vehicle || !vehicle.definition ||
                 vehicle.definition.mass <= 10000f ||
+                // The Warlord scales its own private rig once in ConfigureDrop.
+                vehicle.definition.jsonKey == "jp_vxt42_warlord" ||
                 !CargoProfiles.VehicleIds.Contains(vehicle.definition.jsonKey, StringComparer.OrdinalIgnoreCase)) return;
             var chutes = Parachutes(__instance);
             if (chutes == null || chutes.Count != 6) return;

@@ -1,21 +1,21 @@
 {
-  "version": "0.1.8",
+  "version": "0.1.8.3",
   "package": "jpt.groundunits",
-  "downloadUrl": "https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.8/Jp.T-Ground-Units-Pack-0.1.8-NOMM.zip",
-  "archiveSha256": "560cb401dbead1a1254a36cb6382907eaeb79c20626caf950141a2a69d6565a5",
+  "downloadUrl": "https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.8.3/Jp.T-Ground-Units-Pack-0.1.8.3-NOMM.zip",
+  "archiveSha256": "8a5b4c44dccde7fc319736d5f64b687c313ddd312935bfaf7a518f4f00011b86",
   "artifacts": {
     "BepInEx/plugins/AFV8/Afv8Dual30.dll": "2e7540cac918ce4514e3f3aa3ef733e4e415e693cfc75d594ef907a2a4bc27fe",
-    "BepInEx/plugins/AFV8/Afv8Glcm75.dll": "f2b3749ea763042a29a3a359b6a5ac749c5e5f27b911a37054dd83606a263b5c",
+    "BepInEx/plugins/AFV8/Afv8Glcm75.dll": "71c76020f86e2cc427132178f4185d232501a688d30001d27e00048f30ccc2ad",
     "BepInEx/plugins/AFV8/Afv8Gmc.dll": "ad4df08dff0a38e23056ab5d7c3b49311908679ff08bedb0375f5f859672912e",
-    "BepInEx/plugins/AFV8/Afv8Mrls.dll": "63fcc96eb4d76d2aa4ef47d7f48c803022c560ca0fb5f2ba569ab04529b72ad0",
-    "BepInEx/plugins/AFV8/Afv8MrlsLr.dll": "616cc0f7c4cf0a24315058e89167e78f79cfd5bbb9757c45113e0a3e9eb4b27e",
+    "BepInEx/plugins/AFV8/Afv8Mrls.dll": "1340625c0a9b98d2abdde1c19e8a1b9f39dfb8f532cd78ad65dbef7046b7831f",
+    "BepInEx/plugins/AFV8/Afv8MrlsLr.dll": "ff31a4825f48eb294bd2fe8740fff7c6a99f7a5ecb6de6f3fba2d7208829ee22",
     "BepInEx/plugins/AFV8/Afv8NativeChassis.dll": "4ff2de9ed7afd5a777782c8bf7f5148a192f6e9a5f9ae4965e42e24719b96b9e",
-    "BepInEx/plugins/AFV8/Afv8Nl98.dll": "7196af8db0c022810a15f7312066af19d372d694d6d10effd6c23a1d3a44c401",
+    "BepInEx/plugins/AFV8/Afv8Nl98.dll": "ca08edf21df1668109c0ea8f2604e3dbfbda67e835b8582e9d7d11b6a9a5fc3a",
     "BepInEx/plugins/AFV8/Afv8Pack.dll": "a01fa9ac33cfe235210088daa037d0177b676058349cccd46e388459a2c178de",
-    "BepInEx/plugins/AFV8/Afv8Spg127.dll": "92479f89eda5a1deeeedf988ff3b4e3e57fa8f99d8fac5ec4a38c5e9e8d467c3",
+    "BepInEx/plugins/AFV8/Afv8Spg127.dll": "18918ad158c4a404d6e9fed6d1131bf618a2e1337bcce70bf1427ae697a4282f",
     "BepInEx/plugins/AFV8/AnvilTwin57.dll": "a25c2ca1b675361fd4a51d115c2fe7adbb2284a45c8e0c45cb0e7f0b40dcdf81",
     "BepInEx/plugins/AFV8/GroundUnits.dll": "bd2afe9d3d9217e33d83eb032e3971a115d56c27d7c5891fe98a8b45c5a34485",
-    "BepInEx/plugins/AFV8/GroundUnitsCargoProfiles.dll": "a8d8688371f27fbfc83624435da1967331e83e7a7a4d0cff5469e378b420f8cc",
+    "BepInEx/plugins/AFV8/GroundUnitsCargoProfiles.dll": "f0d759cdd3ced84cf800d9cb88584c1778f29e984f1a866d08e4aa058793c2a0",
     "BepInEx/plugins/AFV8/GroundUnitsNativeMeshFinishes.dll": "c6dc315698cd69f2314b01bbe5529e4ea63941f2436ccff9a4db0f4b080f257d",
     "BepInEx/plugins/AFV8/Jp.T Ground Units Pack_0.1.7.nobp": "2020e9b10722f6b22d94b9899740f4264d0592c63bdc887ae7915ccd8f4586f3",
     "BepInEx/plugins/AFV8/Lcv25Aa23.dll": "c17b40f239cbb9c4c52d7fd397c1b181e64f6ad2276014862f275565888243cd",
@@ -27,16 +27,19 @@
     "BepInEx/plugins/AFV8/SamCannonVariants.dll": "426231eff6590ebebf40524d23c380f6f80fb5fdad69311e6a8632693b96e851",
     "BepInEx/plugins/AFV8/StrategicLaser300M.dll": "92d992fdbefb865f22a30fd72480fc36909ca70e80aee3f4bfb5912af8e217e8",
     "BepInEx/plugins/AFV8/Type12RetroKit.dll": "b2f771a4c23f63e778696484ad668575edd7774049b2c316d532e7e575419dc0",
-    "BepInEx/plugins/AFV8/Afv8Support.dll": "9acbe6284ca9615258f6c99baa35db90c5c0106f58c9cd5d9e698ad4457d09ab",
-    "BepInEx/plugins/AFV8/Anvil30.dll": "83454cd2b3838f269b7f2f58a1cb5a8137021f2a3f519a0e175246126d32f500"
+    "BepInEx/plugins/AFV8/Afv8Support.dll": "fbb1832f033dc9f3c2bb7ff60237306eb63d4b02015bc3640543afbb05c7dcee",
+    "BepInEx/plugins/AFV8/Anvil30.dll": "83454cd2b3838f269b7f2f58a1cb5a8137021f2a3f519a0e175246126d32f500",
+    "BepInEx/plugins/AFV8/VXT42.dll": "8162198e832b652e5df6d6bd638231ac341e8b682e635a4fb08e01464e6b20db"
   },
   "checks": [
-    "NOMM 5.6.0 local update from 0.1.7",
-    "Clean installation and disable/enable cycle"
+    "Offline registration of 21 vehicles, paired cargo profiles and two strategic laser sites",
+    "VXT-42 autonomous fire and separate roof targeting",
+    "C-75 single vehicle fit, six parachutes and post-landing movement",
+    "Retro drop via ArmNaturalUnit in a separate offline test"
   ],
   "multiplayer": "Unverified",
-  "gameVersion": "0.35.3",
-  "blueprinterVersion": "2.2.1",
+  "gameVersion": "0.35.4",
+  "blueprinterVersion": "2.2.2",
   "assemblies": [
     {
       "file": "Afv8Dual30.dll",
@@ -44,7 +47,7 @@
     },
     {
       "file": "Afv8Glcm75.dll",
-      "sha256": "f2b3749ea763042a29a3a359b6a5ac749c5e5f27b911a37054dd83606a263b5c"
+      "sha256": "71c76020f86e2cc427132178f4185d232501a688d30001d27e00048f30ccc2ad"
     },
     {
       "file": "Afv8Gmc.dll",
@@ -52,11 +55,11 @@
     },
     {
       "file": "Afv8Mrls.dll",
-      "sha256": "63fcc96eb4d76d2aa4ef47d7f48c803022c560ca0fb5f2ba569ab04529b72ad0"
+      "sha256": "1340625c0a9b98d2abdde1c19e8a1b9f39dfb8f532cd78ad65dbef7046b7831f"
     },
     {
       "file": "Afv8MrlsLr.dll",
-      "sha256": "616cc0f7c4cf0a24315058e89167e78f79cfd5bbb9757c45113e0a3e9eb4b27e"
+      "sha256": "ff31a4825f48eb294bd2fe8740fff7c6a99f7a5ecb6de6f3fba2d7208829ee22"
     },
     {
       "file": "Afv8NativeChassis.dll",
@@ -64,7 +67,7 @@
     },
     {
       "file": "Afv8Nl98.dll",
-      "sha256": "7196af8db0c022810a15f7312066af19d372d694d6d10effd6c23a1d3a44c401"
+      "sha256": "ca08edf21df1668109c0ea8f2604e3dbfbda67e835b8582e9d7d11b6a9a5fc3a"
     },
     {
       "file": "Afv8Pack.dll",
@@ -72,7 +75,7 @@
     },
     {
       "file": "Afv8Spg127.dll",
-      "sha256": "92479f89eda5a1deeeedf988ff3b4e3e57fa8f99d8fac5ec4a38c5e9e8d467c3"
+      "sha256": "18918ad158c4a404d6e9fed6d1131bf618a2e1337bcce70bf1427ae697a4282f"
     },
     {
       "file": "AnvilTwin57.dll",
@@ -84,7 +87,7 @@
     },
     {
       "file": "GroundUnitsCargoProfiles.dll",
-      "sha256": "a8d8688371f27fbfc83624435da1967331e83e7a7a4d0cff5469e378b420f8cc"
+      "sha256": "f0d759cdd3ced84cf800d9cb88584c1778f29e984f1a866d08e4aa058793c2a0"
     },
     {
       "file": "GroundUnitsNativeMeshFinishes.dll",
@@ -128,11 +131,15 @@
     },
     {
       "file": "Afv8Support.dll",
-      "sha256": "9acbe6284ca9615258f6c99baa35db90c5c0106f58c9cd5d9e698ad4457d09ab"
+      "sha256": "fbb1832f033dc9f3c2bb7ff60237306eb63d4b02015bc3640543afbb05c7dcee"
     },
     {
       "file": "Anvil30.dll",
       "sha256": "83454cd2b3838f269b7f2f58a1cb5a8137021f2a3f519a0e175246126d32f500"
+    },
+    {
+      "file": "VXT42.dll",
+      "sha256": "8162198e832b652e5df6d6bd638231ac341e8b682e635a4fb08e01464e6b20db"
     }
   ]
 }

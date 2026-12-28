@@ -1,4 +1,4 @@
-# Asset provenance for v0.1.8
+# Asset provenance for v0.1.8.3
 
 | Area | Source and distribution |
 | --- | --- |
@@ -13,3 +13,7 @@
 ## Support vehicles and FGA-30
 
 The three AFV8 support vehicles use equipment geometry built in code with original UV layouts and finish maps. FGA-30 uses the installed Anvil chassis, stock weapons, selected donor mesh indices and an authored assembly layout. The mod supplies the optics, mounting hardware, pod housings and markings. The runtime reads the native materials locally. The four new silhouettes and five gameplay screenshots illustrate these variants. Original Nuclear Option vehicle designs and game artwork belong to Shockfront Studios. Thanks to Nuggets for the supply carrier and mixed-armament Anvil suggestions.
+
+## VXT-42
+
+The original Brick Rigs design is credited to VXCOM in the supplied vehicle metadata. Adapted for Nuclear Option by Jp.T. The custom geometry and Forest atlas are embedded in VXT42.dll. The game supplies the donor vehicle, tracks and native weapon components at runtime. The side profile was rasterized from the assembled vehicle. The catalogue photo shows the same exterior from the standalone preview.

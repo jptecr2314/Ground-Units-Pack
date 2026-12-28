@@ -1,8 +1,10 @@
-# Jp.T Ground Units Pack 0.1.8.2
+# Jp.T Ground Units Pack 0.1.8.3
 
-With the optional Playable Vehicles mod, all 16 wheeled variants now steer and roll under player control.
+The VXT-42 joins the pack as its 21st vehicle. The 130 mm cannon carries 42 rounds in three-round magazines. Its coaxial 12.7 mm gun follows the main sight. The 20 mm rotary cannon and 12.7 mm roof gun can each engage a separate target. Phalanx carries two defensive charges per side.
 
-Build a mobile air defense network, escort an armored column or keep a rocket battery supplied. Jp.T Ground Units Pack adds 20 vehicles and two strategic laser sites to the Nuclear Option Mission Editor.
+Find the Warlord under **Vehicles** in the Mission Editor. For air delivery, select **Unit Cargo** on the C-75 Mercator and open **Manage Cargo**. One 64 t Warlord fits per flight.
+
+Build a mobile air defense network, escort an armored column or keep a rocket battery supplied. Jp.T Ground Units Pack adds 21 vehicles and two strategic laser sites to the Nuclear Option Mission Editor.
 
 [Vehicle catalogue](#vehicle-catalogue) · [Installation](#installation) · [Cargo](#cargo)
 
@@ -65,6 +67,7 @@ With the optional Playable Vehicles 1.2.7 add-on, stop the AFV8 Recon for one se
 | **AFV8-30 Terminator** | Armored support vehicle with twin 30 mm cannon barrels and four AT-145 missiles. | [View](media/vehicles/jp-afv8-dual30.webp) |
 | **LCV45 Anvil 57 mm** | Light wheeled fire support with the FGA-57 Anvil turret and reduced chassis recoil. | [View](media/vehicles/jp-lcv45-anvil57.webp) |
 | **FGA-57 Anvil Twin** | Tracked platform with two alternating 57 mm barrels feeding from a shared 500-round supply. | [View](media/vehicles/jp-anvil-twin57.webp) |
+| **VXT-42 Warlord Phalanx Mk.III** | Tracked assault tank with a 130 mm autoloader and two independent roof turrets. | [View](media/vehicles/jp-vxt42-warlord.png) |
 
 ## Strategic structures
 
@@ -77,20 +80,22 @@ With the optional Playable Vehicles 1.2.7 add-on, stop the AFV8 Recon for one se
 ## Installation
 
 1. Close Nuclear Option. Install BepInEx 5 and Blueprinter 2.2.1 or later.
-2. In NOMM, update **Jp.T Ground Units Pack** or import `Jp.T-Ground-Units-Pack-0.1.8.2-NOMM.zip` and enable it. Keep only one copy active. Disable any separate AFV8 pack or standalone copies of included units.
+2. In NOMM, update **Jp.T Ground Units Pack** or import `Jp.T-Ground-Units-Pack-0.1.8.3-NOMM.zip` and enable it. Keep only one copy active. Disable the standalone VXT-42, any separate AFV8 pack or standalone copies of included units.
 3. Start the game. Open **Mission Editor** and look under **Vehicles** for mobile units and **Buildings** for the two laser sites.
 
-The pack targets Nuclear Option 0.35.4. The vehicle roster and laser sites were also checked in the 0.35.4 editor with BepInEx 5.4.23.6 and Blueprinter 2.2.2.
+The pack targets Nuclear Option 0.35.4. Use Blueprinter 2.2.2 for the tested configuration.
 
 ## Cargo
 
-All 20 vehicles have side-profile cargo icons. In the C-75 Mercator, choose **Unit Cargo** and open **Manage Cargo**. The list depends on bay space, mass limits, mission permissions and available stock. If a vehicle is missing, check the faction depot in the Mission Editor.
+All 21 vehicles have side-profile cargo icons. In the C-75 Mercator, choose **Unit Cargo** and open **Manage Cargo**. The list depends on bay space, mass limits, mission permissions and available stock. If a vehicle is missing, check the faction depot in the Mission Editor.
 
 The pack includes Type-12 Retro Landing Kit 0.5.2. No separate kit download is needed. Compatible aircraft determine which loads and delivery modes are available. Use retro drops in single-player.
 
 [Aircraft integration and vehicle IDs](CARGO.md)
 
 ## Credits
+
+The original Brick Rigs design is credited to VXCOM in the supplied vehicle metadata. Adapted for Nuclear Option by Jp.T.
 
 Unofficial community mod by Jp.T. Requires a legitimate copy of Nuclear Option. Developed with substantial generative AI assistance in code, modeling, textures, integration and testing. Thanks to Nuggets for suggesting the supply vehicle and mixed-armament Anvil.
 
