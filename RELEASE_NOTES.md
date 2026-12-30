@@ -1,19 +1,21 @@
-# Jp.T Ground Units Pack 0.1.8.3
+# Jp.T Ground Units Pack 0.1.8.4
 
-## VXT-42 Warlord Phalanx Mk.III
+## Dedicated server startup
 
-The VXT-42 joins the pack as its 21st vehicle. The 130 mm cannon carries 42 rounds in three-round magazines. Its coaxial 12.7 mm gun follows the main sight. The 20 mm rotary cannon and 12.7 mm roof gun can each engage a separate target. Phalanx carries two defensive charges per side.
+Dedicated servers can now register the AFV8 LSV, Recon, EW and RGM-98 without a graphics device. Clients keep the custom hulls, missile nose and optics.
 
-Find the Warlord under **Vehicles** in the Mission Editor. For air delivery, select **Unit Cargo** on the C-75 Mercator and open **Manage Cargo**. One 64 t Warlord fits per flight.
+The pack tried to read graphics buffers while building the AFV8 hull and both versions of the RGM-98 model. On a headless server this could stop Blueprinter during startup or leave the launcher out of the vehicle list.
 
-In offline tests, the Warlord deployed six parachutes and drove away after landing. A separate test confirmed a retro landing through the cargo API. The aircraft controls which delivery modes you can select. Multiplayer remains untested.
+Update the server and all clients to 0.1.8.4 before joining. This patch keeps the existing vehicle IDs, weapons and cargo options.
 
-The original Brick Rigs design is credited to VXCOM in the supplied vehicle metadata. Adapted for Nuclear Option by Jp.T.
+## Verification
+
+Offline startup checks with and without graphics returned matching catalogue indices for all 21 vehicles and the RGM-98 missile. Both configurations registered 21 parachute and 21 retro cargo profiles. A live multiplayer session has not been tested.
 
 ## Installation
 
 1. Close Nuclear Option. Install BepInEx 5 and Blueprinter 2.2.1 or later.
-2. In NOMM, update **Jp.T Ground Units Pack** or import `Jp.T-Ground-Units-Pack-0.1.8.3-NOMM.zip` and enable it. Keep only one copy active. Disable the standalone VXT-42, any separate AFV8 pack or standalone copies of included units.
+2. In NOMM, update **Jp.T Ground Units Pack** or import `Jp.T-Ground-Units-Pack-0.1.8.4-NOMM.zip` and enable it. Keep only one copy active. Disable the standalone VXT-42, any separate AFV8 pack or standalone copies of included units.
 3. Start the game. Open **Mission Editor** and look under **Vehicles** for mobile units and **Buildings** for the two laser sites.
 
 The pack targets Nuclear Option 0.35.4. Use Blueprinter 2.2.2 for the tested configuration.

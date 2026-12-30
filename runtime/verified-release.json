@@ -1,8 +1,8 @@
 {
-  "version": "0.1.8.3",
+  "version": "0.1.8.4",
   "package": "jpt.groundunits",
-  "downloadUrl": "https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.8.3/Jp.T-Ground-Units-Pack-0.1.8.3-NOMM.zip",
-  "archiveSha256": "8a5b4c44dccde7fc319736d5f64b687c313ddd312935bfaf7a518f4f00011b86",
+  "downloadUrl": "https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.8.4/Jp.T-Ground-Units-Pack-0.1.8.4-NOMM.zip",
+  "archiveSha256": "2c7f6c8bd02f0494b90905c8ce4170ddc0e33bfd61cc1c89ff882561a4344936",
   "artifacts": {
     "BepInEx/plugins/AFV8/Afv8Dual30.dll": "2e7540cac918ce4514e3f3aa3ef733e4e415e693cfc75d594ef907a2a4bc27fe",
     "BepInEx/plugins/AFV8/Afv8Glcm75.dll": "71c76020f86e2cc427132178f4185d232501a688d30001d27e00048f30ccc2ad",
@@ -14,7 +14,7 @@
     "BepInEx/plugins/AFV8/Afv8Pack.dll": "a01fa9ac33cfe235210088daa037d0177b676058349cccd46e388459a2c178de",
     "BepInEx/plugins/AFV8/Afv8Spg127.dll": "18918ad158c4a404d6e9fed6d1131bf618a2e1337bcce70bf1427ae697a4282f",
     "BepInEx/plugins/AFV8/AnvilTwin57.dll": "a25c2ca1b675361fd4a51d115c2fe7adbb2284a45c8e0c45cb0e7f0b40dcdf81",
-    "BepInEx/plugins/AFV8/GroundUnits.dll": "bd2afe9d3d9217e33d83eb032e3971a115d56c27d7c5891fe98a8b45c5a34485",
+    "BepInEx/plugins/AFV8/GroundUnits.dll": "a527fd011e7a19ef457d45b076f15f3c18877a7671388eccbae52d1631d6c041",
     "BepInEx/plugins/AFV8/GroundUnitsCargoProfiles.dll": "f0d759cdd3ced84cf800d9cb88584c1778f29e984f1a866d08e4aa058793c2a0",
     "BepInEx/plugins/AFV8/GroundUnitsNativeMeshFinishes.dll": "c6dc315698cd69f2314b01bbe5529e4ea63941f2436ccff9a4db0f4b080f257d",
     "BepInEx/plugins/AFV8/Jp.T Ground Units Pack_0.1.7.nobp": "2020e9b10722f6b22d94b9899740f4264d0592c63bdc887ae7915ccd8f4586f3",
@@ -23,19 +23,22 @@
     "BepInEx/plugins/AFV8/Lcv45Variants.dll": "c945b5253c7440827bbad9498ad5783cb52695803a1ba269a9bdeceec43eb860",
     "BepInEx/plugins/AFV8/Nl98NativeArt.dll": "a3e19215f25f2d309b2d77576f95850615f27b97c2722c932e79033fef3276ab",
     "BepInEx/plugins/AFV8/Nl98Smoke.dll": "cbf78cc7629c9cb108df29c529f97a5ab3f08cfcb40198f2330264a0e67205de",
-    "BepInEx/plugins/AFV8/Rgm98.dll": "79b74754a7b3ae2bef19b4846586ceaffc19ea5f2b0061d0445438e5e1024154",
+    "BepInEx/plugins/AFV8/Rgm98.dll": "109aba3b93187a0c7816fc23b919ef050b69791a137b606249360fece3c5961c",
     "BepInEx/plugins/AFV8/SamCannonVariants.dll": "426231eff6590ebebf40524d23c380f6f80fb5fdad69311e6a8632693b96e851",
     "BepInEx/plugins/AFV8/StrategicLaser300M.dll": "92d992fdbefb865f22a30fd72480fc36909ca70e80aee3f4bfb5912af8e217e8",
     "BepInEx/plugins/AFV8/Type12RetroKit.dll": "b2f771a4c23f63e778696484ad668575edd7774049b2c316d532e7e575419dc0",
-    "BepInEx/plugins/AFV8/Afv8Support.dll": "fbb1832f033dc9f3c2bb7ff60237306eb63d4b02015bc3640543afbb05c7dcee",
+    "BepInEx/plugins/AFV8/meta.json": "93a65ff7f933dc60599703a6b79974529876469e6227d4a3d4b99d0522a1be7c",
+    "BepInEx/plugins/AFV8/README.txt": "bdbd1bc2ce771fa7509c97cca01c019780bb831f366161b59287f7c66ebc5c84",
+    "BepInEx/plugins/AFV8/NOTICE.txt": "93fc16d535d3a2420812c6153c71ad37a4deb0750bf6dea974e72c9415c85eef",
+    "BepInEx/plugins/AFV8/Afv8Support.dll": "23ffbe19e64fcb0d2582643d7822a998a8531d5904f8bed1543d6a23c979ad52",
     "BepInEx/plugins/AFV8/Anvil30.dll": "83454cd2b3838f269b7f2f58a1cb5a8137021f2a3f519a0e175246126d32f500",
     "BepInEx/plugins/AFV8/VXT42.dll": "8162198e832b652e5df6d6bd638231ac341e8b682e635a4fb08e01464e6b20db"
   },
   "checks": [
-    "Offline registration of 21 vehicles, paired cargo profiles and two strategic laser sites",
-    "VXT-42 autonomous fire and separate roof targeting",
-    "C-75 single vehicle fit, six parachutes and post-landing movement",
-    "Retro drop via ArmNaturalUnit in a separate offline test"
+    "Offline startup with a null graphics device and Direct3D 11 on Nuclear Option 0.35.4",
+    "Matching lookup indices for 21 vehicles and the RGM-98 missile",
+    "21 parachute and 21 retro cargo profiles registered on both paths",
+    "All runtime files match the tested build byte for byte"
   ],
   "multiplayer": "Unverified",
   "gameVersion": "0.35.4",
@@ -83,7 +86,7 @@
     },
     {
       "file": "GroundUnits.dll",
-      "sha256": "bd2afe9d3d9217e33d83eb032e3971a115d56c27d7c5891fe98a8b45c5a34485"
+      "sha256": "a527fd011e7a19ef457d45b076f15f3c18877a7671388eccbae52d1631d6c041"
     },
     {
       "file": "GroundUnitsCargoProfiles.dll",
@@ -115,7 +118,7 @@
     },
     {
       "file": "Rgm98.dll",
-      "sha256": "79b74754a7b3ae2bef19b4846586ceaffc19ea5f2b0061d0445438e5e1024154"
+      "sha256": "109aba3b93187a0c7816fc23b919ef050b69791a137b606249360fece3c5961c"
     },
     {
       "file": "SamCannonVariants.dll",
@@ -131,7 +134,7 @@
     },
     {
       "file": "Afv8Support.dll",
-      "sha256": "fbb1832f033dc9f3c2bb7ff60237306eb63d4b02015bc3640543afbb05c7dcee"
+      "sha256": "23ffbe19e64fcb0d2582643d7822a998a8531d5904f8bed1543d6a23c979ad52"
     },
     {
       "file": "Anvil30.dll",

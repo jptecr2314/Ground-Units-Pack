@@ -125,7 +125,9 @@ namespace JpT.Mods.NuclearOption.Rgm98
             missile.definition = definition;
             missile.unitName = DisplayName;
             identity.PrefabHash = PrefabHash;
-            Rgm98Visual.Apply(prefab, bundles);
+            // Only the client needs the reshaped nose, paint and optic mesh.
+            if (SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
+                Rgm98Visual.Apply(prefab, bundles);
             prefab.SetActive(true);
 
             ((INetworkDefinition)definition).LookupIndex = catalog.IndexLookup.Count;

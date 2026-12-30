@@ -96,11 +96,16 @@ namespace JpT.Mods.NuclearOption.GroundUnits
             var preview=new GameObject("RGM-98 folded preview");
             preview.transform.SetParent(templates,false);
             var roll=Instantiate(source.axialRoll,preview.transform,false);
-            var body=roll.GetComponentsInChildren<MeshFilter>(true).Single(f=>f.name.Contains("body and fixed strakes"));
-            body.sharedMesh=Rgm98Visual.ShapeNose(body.sharedMesh);
-            foreach(var renderer in roll.GetComponentsInChildren<MeshRenderer>(true))
-                renderer.sharedMaterial=oldBody.sharedMaterial;
-            Instantiate(optic,roll,false);
+            // Keep the launcher preview and fin hierarchy on both peers. Only the client has an optic.
+            bool render=SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null;
+            if(render)
+            {
+                var body=roll.GetComponentsInChildren<MeshFilter>(true).Single(f=>f.name.Contains("body and fixed strakes"));
+                body.sharedMesh=Rgm98Visual.ShapeNose(body.sharedMesh);
+                foreach(var renderer in roll.GetComponentsInChildren<MeshRenderer>(true))
+                    renderer.sharedMaterial=oldBody.sharedMaterial;
+                Instantiate(optic,roll,false);
+            }
             var activeRoll=Instantiate(roll,root,false);
             var activeHinges=source.hinges.Select(hinge=>activeRoll.GetComponentsInChildren<Transform>(true)
                 .Single(t=>t.name==hinge.name)).ToArray();
@@ -111,7 +116,7 @@ namespace JpT.Mods.NuclearOption.GroundUnits
             deployed.clearDistance=source.clearDistance;
             deployed.openingDistance=source.openingDistance;
             oldBody.enabled=false;
-            optic.gameObject.SetActive(false);
+            if(render)optic.gameObject.SetActive(false);
             return preview;
         }
     }

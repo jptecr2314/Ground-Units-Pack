@@ -180,8 +180,14 @@ namespace Jpt.GroundUnits.Support
                     var f=AccessTools.Field(typeof(SetGlobalParticles),"systems");
                     f.SetValue(setter,((List<ParticleSystem>)f.GetValue(setter)).Where(p=>p).ToList());
                 }
-                if(!hull)hull=ClosedHull(root.GetComponent<MeshFilter>().sharedMesh);
-                root.GetComponent<MeshFilter>().sharedMesh=hull;
+                // The closed deck is visual only. Keep the APC mesh on a null graphics device.
+                // All three variants still need their colliders, sensors and network registration.
+                if(SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
+                {
+                    var filter=root.GetComponent<MeshFilter>();
+                    if(!hull)hull=ClosedHull(filter.sharedMesh);
+                    filter.sharedMesh=hull;
+                }
                 var def=Instantiate(apc);
                 def.name=def.jsonKey=key;
                 def.code=cargo?"LSV":ew?"EW":"REC";
