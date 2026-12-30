@@ -54,17 +54,29 @@ namespace JpT.Mods.NuclearOption.Assets
             }
             if (filters.Length == 0 && mountFields.Count == 0) return;
 
+            // Dedicated builds strip render meshes. Only a rendering client needs
+            // a specific vertex layout for the deck edits. Colliders are separate.
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+            {
+                var apc = Encyclopedia.Lookup["AFV8_APC"].unitPrefab;
+                var shell = apc.GetComponent<MeshFilter>();
+                if (shell && shell.sharedMesh)
+                {
+                    foreach (var filter in filters) filter.sharedMesh = shell.sharedMesh;
+                    foreach (var (assembly, field) in mountFields) field.SetValue(assembly, shell.sharedMesh);
+                }
+                instance.Logger.LogInfo("AFV8 headless registration using native collision geometry.");
+                return;
+            }
+
             var donor = Resources.FindObjectsOfTypeAll<Mesh>()
                 .SingleOrDefault(mesh => mesh.name == "AFV8_chassis" && mesh.vertexCount == 2356);
             if (!donor) throw new InvalidOperationException("The installed AFV8 chassis could not be resolved");
-            bool headless = SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null;
-            // Headless simulation retains the visual reference and all native colliders.
-            // Only the rendered shell needs a graphics-device readback.
-            if (!deck) deck = headless ? donor : NativeAfv8Deck.Create(donor);
+            if (!deck) deck = NativeAfv8Deck.Create(donor);
             foreach (var filter in filters) filter.sharedMesh = deck;
             foreach (var (assembly, field) in mountFields) field.SetValue(assembly, deck);
             instance.Logger.LogInfo($"AFV8_NATIVE_DECK_BOUND filters={filters.Length} mounts={mountFields.Count} donor={donor.name} " +
-                                    $"triangles={deck.GetIndexCount(0)/3} headless={headless}");
+                                    $"triangles={deck.GetIndexCount(0)/3} headless=False");
         }
     }
 }

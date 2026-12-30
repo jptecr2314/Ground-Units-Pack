@@ -141,12 +141,13 @@ namespace JpT.Mods.NuclearOption.Lcv25Aa23
         static void TrimStockMesh(MeshFilter target, string label, int vertexCount, int keptFaces,
             Func<Vector3, bool> remove)
         {
+            // A dedicated server has no visible mesh to trim and no GPU buffers to read.
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) return;
+
             var stock = target.sharedMesh;
             if (!stock || stock.vertexCount != vertexCount || stock.subMeshCount != 1 ||
                 stock.GetTopology(0) != MeshTopology.Triangles)
                 throw new InvalidDataException("Incompatible stock mesh for " + label);
-            // A dedicated server has no visible mesh to trim and no GPU buffers to read.
-            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) return;
 
             var mesh = ReadableCopy(stock);
             var vertices = mesh.vertices;

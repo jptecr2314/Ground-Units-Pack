@@ -1,15 +1,15 @@
 {
-  "version": "0.1.8.4",
+  "version": "0.1.8.5",
   "package": "jpt.groundunits",
-  "downloadUrl": "https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.8.4/Jp.T-Ground-Units-Pack-0.1.8.4-NOMM.zip",
-  "archiveSha256": "2c7f6c8bd02f0494b90905c8ce4170ddc0e33bfd61cc1c89ff882561a4344936",
+  "downloadUrl": "https://github.com/jptecr2314/Ground-Units-Pack/releases/download/v0.1.8.5/Jp.T-Ground-Units-Pack-0.1.8.5-NOMM.zip",
+  "archiveSha256": "5ad0838fb7b75aed2c6abd0c4c9f1426dde47156ed7557426c32d4552fe87e16",
   "artifacts": {
     "BepInEx/plugins/AFV8/Afv8Dual30.dll": "2e7540cac918ce4514e3f3aa3ef733e4e415e693cfc75d594ef907a2a4bc27fe",
     "BepInEx/plugins/AFV8/Afv8Glcm75.dll": "71c76020f86e2cc427132178f4185d232501a688d30001d27e00048f30ccc2ad",
     "BepInEx/plugins/AFV8/Afv8Gmc.dll": "ad4df08dff0a38e23056ab5d7c3b49311908679ff08bedb0375f5f859672912e",
     "BepInEx/plugins/AFV8/Afv8Mrls.dll": "1340625c0a9b98d2abdde1c19e8a1b9f39dfb8f532cd78ad65dbef7046b7831f",
     "BepInEx/plugins/AFV8/Afv8MrlsLr.dll": "ff31a4825f48eb294bd2fe8740fff7c6a99f7a5ecb6de6f3fba2d7208829ee22",
-    "BepInEx/plugins/AFV8/Afv8NativeChassis.dll": "4ff2de9ed7afd5a777782c8bf7f5148a192f6e9a5f9ae4965e42e24719b96b9e",
+    "BepInEx/plugins/AFV8/Afv8NativeChassis.dll": "b689ae38a835dbd963088f3152aad445a3448e1de0647a9175f2c179b2abf015",
     "BepInEx/plugins/AFV8/Afv8Nl98.dll": "ca08edf21df1668109c0ea8f2604e3dbfbda67e835b8582e9d7d11b6a9a5fc3a",
     "BepInEx/plugins/AFV8/Afv8Pack.dll": "a01fa9ac33cfe235210088daa037d0177b676058349cccd46e388459a2c178de",
     "BepInEx/plugins/AFV8/Afv8Spg127.dll": "18918ad158c4a404d6e9fed6d1131bf618a2e1337bcce70bf1427ae697a4282f",
@@ -18,27 +18,28 @@
     "BepInEx/plugins/AFV8/GroundUnitsCargoProfiles.dll": "f0d759cdd3ced84cf800d9cb88584c1778f29e984f1a866d08e4aa058793c2a0",
     "BepInEx/plugins/AFV8/GroundUnitsNativeMeshFinishes.dll": "c6dc315698cd69f2314b01bbe5529e4ea63941f2436ccff9a4db0f4b080f257d",
     "BepInEx/plugins/AFV8/Jp.T Ground Units Pack_0.1.7.nobp": "2020e9b10722f6b22d94b9899740f4264d0592c63bdc887ae7915ccd8f4586f3",
-    "BepInEx/plugins/AFV8/Lcv25Aa23.dll": "c17b40f239cbb9c4c52d7fd397c1b181e64f6ad2276014862f275565888243cd",
+    "BepInEx/plugins/AFV8/Lcv25Aa23.dll": "14225df3c24d4c1183d95f22918e07ea7638ca717c9c4fa25b7d675379283cff",
     "BepInEx/plugins/AFV8/Lcv25Radar.dll": "56b2fbc67fc3aa23f80d8ad73a5731bd0de7351df7088fc35695647ad0f31dbe",
-    "BepInEx/plugins/AFV8/Lcv45Variants.dll": "c945b5253c7440827bbad9498ad5783cb52695803a1ba269a9bdeceec43eb860",
+    "BepInEx/plugins/AFV8/Lcv45Variants.dll": "57f924212311e20f9888e7c980548b28b3d636186d655afe2c3d7c107c55aced",
     "BepInEx/plugins/AFV8/Nl98NativeArt.dll": "a3e19215f25f2d309b2d77576f95850615f27b97c2722c932e79033fef3276ab",
     "BepInEx/plugins/AFV8/Nl98Smoke.dll": "cbf78cc7629c9cb108df29c529f97a5ab3f08cfcb40198f2330264a0e67205de",
     "BepInEx/plugins/AFV8/Rgm98.dll": "109aba3b93187a0c7816fc23b919ef050b69791a137b606249360fece3c5961c",
     "BepInEx/plugins/AFV8/SamCannonVariants.dll": "426231eff6590ebebf40524d23c380f6f80fb5fdad69311e6a8632693b96e851",
     "BepInEx/plugins/AFV8/StrategicLaser300M.dll": "92d992fdbefb865f22a30fd72480fc36909ca70e80aee3f4bfb5912af8e217e8",
     "BepInEx/plugins/AFV8/Type12RetroKit.dll": "b2f771a4c23f63e778696484ad668575edd7774049b2c316d532e7e575419dc0",
-    "BepInEx/plugins/AFV8/meta.json": "93a65ff7f933dc60599703a6b79974529876469e6227d4a3d4b99d0522a1be7c",
-    "BepInEx/plugins/AFV8/README.txt": "bdbd1bc2ce771fa7509c97cca01c019780bb831f366161b59287f7c66ebc5c84",
+    "BepInEx/plugins/AFV8/meta.json": "25683f6c03d43f48df3d8e6f4f0a50d0142107562e3c11a6693b98d363b99b21",
+    "BepInEx/plugins/AFV8/README.txt": "950dacd2ceb56bdc93e5eb2a5097e25809d417c566aa7d7dd0ef8c992c446f07",
     "BepInEx/plugins/AFV8/NOTICE.txt": "93fc16d535d3a2420812c6153c71ad37a4deb0750bf6dea974e72c9415c85eef",
     "BepInEx/plugins/AFV8/Afv8Support.dll": "23ffbe19e64fcb0d2582643d7822a998a8531d5904f8bed1543d6a23c979ad52",
     "BepInEx/plugins/AFV8/Anvil30.dll": "83454cd2b3838f269b7f2f58a1cb5a8137021f2a3f519a0e175246126d32f500",
     "BepInEx/plugins/AFV8/VXT42.dll": "8162198e832b652e5df6d6bd638231ac341e8b682e635a4fb08e01464e6b20db"
   },
   "checks": [
-    "Offline startup with a null graphics device and Direct3D 11 on Nuclear Option 0.35.4",
-    "Matching lookup indices for 21 vehicles and the RGM-98 missile",
-    "21 parachute and 21 retro cargo profiles registered on both paths",
-    "All runtime files match the tested build byte for byte"
+    "Offline startup on NuclearOptionServer for Windows build 27636054 and Direct3D 11 client build 27635720",
+    "Matching lookup indices for 21 vehicles and JP_RGM98",
+    "Identical collider counts per vehicle, 93 in total",
+    "21 parachute and 21 retro cargo profiles registered on both builds",
+    "All 27 non-metadata payload files match the tested candidate"
   ],
   "multiplayer": "Unverified",
   "gameVersion": "0.35.4",
@@ -66,7 +67,7 @@
     },
     {
       "file": "Afv8NativeChassis.dll",
-      "sha256": "4ff2de9ed7afd5a777782c8bf7f5148a192f6e9a5f9ae4965e42e24719b96b9e"
+      "sha256": "b689ae38a835dbd963088f3152aad445a3448e1de0647a9175f2c179b2abf015"
     },
     {
       "file": "Afv8Nl98.dll",
@@ -98,7 +99,7 @@
     },
     {
       "file": "Lcv25Aa23.dll",
-      "sha256": "c17b40f239cbb9c4c52d7fd397c1b181e64f6ad2276014862f275565888243cd"
+      "sha256": "14225df3c24d4c1183d95f22918e07ea7638ca717c9c4fa25b7d675379283cff"
     },
     {
       "file": "Lcv25Radar.dll",
@@ -106,7 +107,7 @@
     },
     {
       "file": "Lcv45Variants.dll",
-      "sha256": "c945b5253c7440827bbad9498ad5783cb52695803a1ba269a9bdeceec43eb860"
+      "sha256": "57f924212311e20f9888e7c980548b28b3d636186d655afe2c3d7c107c55aced"
     },
     {
       "file": "Nl98NativeArt.dll",

@@ -105,9 +105,11 @@ namespace JpT.Mods.NuclearOption.Lcv45
 
         static Mesh EditNative(Mesh donor, Piece part, bool visible = true)
         {
+            // Server meshes retain their names and bounds but can have zero vertices.
+            if (!visible) return donor;
             if (donor.vertexCount != part.nativeVertices)
                 throw new InvalidDataException("Incompatible native LCV45 mesh: " + donor.name);
-            if (!visible || (part.name != "hull" && part.name != "pedestal")) return donor;
+            if (part.name != "hull" && part.name != "pedestal") return donor;
             var mesh = NativeMeshCopy.Read(donor);
             mesh.name = donor.name + " | LCV45 variant";
             var positions = mesh.vertices;

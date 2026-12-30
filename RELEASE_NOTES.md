@@ -1,21 +1,23 @@
-# Jp.T Ground Units Pack 0.1.8.4
+# Jp.T Ground Units Pack 0.1.8.5
 
-## Dedicated server startup
+## Windows dedicated server fix
 
-Dedicated servers can now register the AFV8 LSV, Recon, EW and RGM-98 without a graphics device. Clients keep the custom hulls, missile nose and optics.
+This update fixes the AFV8 chassis error that stopped Blueprinter from starting the Windows dedicated server. It also restores the LCV-25 AA and both LCV-45 variants to the server catalogue.
 
-The pack tried to read graphics buffers while building the AFV8 hull and both versions of the RGM-98 model. On a headless server this could stop Blueprinter during startup or leave the launcher out of the vehicle list.
+The dedicated server keeps the bounds of some meshes but strips their vertices. The pack now checks those vertices only when it needs to draw the vehicles. The client keeps the existing models and textures.
 
-Update the server and all clients to 0.1.8.4 before joining. This patch keeps the existing vehicle IDs, weapons and cargo options.
+Update the server and all clients to 0.1.8.5. Use one copy of the pack per installation.
 
 ## Verification
 
-Offline startup checks with and without graphics returned matching catalogue indices for all 21 vehicles and the RGM-98 missile. Both configurations registered 21 parachute and 21 retro cargo profiles. A live multiplayer session has not been tested.
+We reproduced the startup failure on the official Windows dedicated server and tested the fix on both the server and the Direct3D 11 client. All 21 vehicles and the RGM-98 missile registered at matching indices. The collider count matched for each vehicle, and both builds registered all 21 parachute and 21 retro landing profiles.
+
+These were offline startup tests. Player connections and live multiplayer gameplay remain untested.
 
 ## Installation
 
 1. Close Nuclear Option. Install BepInEx 5 and Blueprinter 2.2.1 or later.
-2. In NOMM, update **Jp.T Ground Units Pack** or import `Jp.T-Ground-Units-Pack-0.1.8.4-NOMM.zip` and enable it. Keep only one copy active. Disable the standalone VXT-42, any separate AFV8 pack or standalone copies of included units.
+2. In NOMM, update **Jp.T Ground Units Pack** or import `Jp.T-Ground-Units-Pack-0.1.8.5-NOMM.zip` and enable it. Keep only one copy active. Disable the standalone VXT-42, any separate AFV8 pack or standalone copies of included units.
 3. Start the game. Open **Mission Editor** and look under **Vehicles** for mobile units and **Buildings** for the two laser sites.
 
 The pack targets Nuclear Option 0.35.4. Use Blueprinter 2.2.2 for the tested configuration.
